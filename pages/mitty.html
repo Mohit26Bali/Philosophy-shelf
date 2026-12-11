@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Secret Life of Walter Mitty (2013) — The Philosophy of Imagination, Courage, Identity and Truly Living</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Archivo+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1214;--bg2:#16262b;--card:#eef3ef;--ink:#15201d;--gold:#ff8a3d;--goldd:#a2490f;--ice:#7fe3b6;--frost:#d7ebe0;--mt:#7f93a0;--line:#c9d9d0;
+--head:'Fraunces',Georgia,serif;--body:'Newsreader',Georgia,serif;--lab:'Archivo Narrow',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.66;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 600px at 50% -5%,#173a36,transparent 65%),var(--bg);background-attachment:fixed}
+.pg{position:fixed;top:0;left:0;right:0;height:24px;z-index:60;background:#2b3438;border-bottom:2px solid #11171a}
+.pf{position:absolute;left:0;top:0;bottom:0;width:0;background-color:#3b474c;background-image:linear-gradient(90deg,#ffd28a 0 10px,transparent 10px);background-size:24px 3px;background-repeat:repeat-x;background-position:0 11px}
+.pm{position:absolute;top:5px;width:26px;height:14px;margin-left:-13px}.pm i{position:absolute;left:0;top:2px;width:26px;height:5px;border-radius:2px;background:#ff8a3d}.pm b{position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#e8f3ee}.pm b:nth-child(2){left:3px}.pm b:nth-child(3){right:3px}
+.pe{position:absolute;right:6px;top:5px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#d8ffe9,#5ee0a0 60%,transparent 70%)}
+.pn{position:absolute;left:8px;top:4px;font:700 11px var(--lab);color:#e8f3ee;letter-spacing:.08em;z-index:2}
+.bar{position:fixed;top:24px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:rgba(12,18,20,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2b4044}
+.brand{font:700 18px var(--head);letter-spacing:.06em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{flex:none;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font:700 12px var(--lab);cursor:pointer;letter-spacing:.06em}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(370px,88vw);background:#090e10;border-left:2px solid var(--gold);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:#c3d6cc;padding:8px 10px;font-size:17px;line-height:1.35;border-radius:4px}
+.drawer a:hover{background:rgba(255,138,61,.14);color:#fff}
+.drawer a span{font:700 12px var(--lab);color:var(--gold);margin-right:8px}
+.drawer h4{font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(2,6,12,.7);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:100px 20px 44px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(30px,110vh)}}
+.ward{position:relative;z-index:1;max-width:340px;margin:0 auto 10px;width:100%;cursor:pointer}
+.ward svg{width:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.dl,.dr{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.hint{position:relative;z-index:1;text-align:center;font:700 11px var(--lab);letter-spacing:.2em;color:var(--ice);text-transform:uppercase;margin-bottom:8px}
+.hero .in{position:relative;z-index:1;max-width:760px;margin:0 auto;width:100%}
+.lt{display:inline-block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:#1a0e05;background:var(--gold);padding:3px 12px;border-radius:999px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,12vw,76px);line-height:1;margin:14px 0 8px;color:#fff;animation:rs 1.6s ease-out both}
+.hero h1 small{display:block;font:italic 600 clamp(20px,5.2vw,30px)/1.2 var(--head);color:var(--gold);margin-top:8px}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,23px)/1.4 var(--body);color:#d2e0ec;animation:rs 1.6s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border-radius:6px;border-top:5px solid var(--gold);background:var(--card);font:600 clamp(18px,4.3vw,21px)/1.5 var(--body);max-width:700px;animation:rs 1.6s .8s ease-out both}
+.cq b{display:block;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.scroll{margin-top:14px;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{margin:0 0 20px;padding:12px 16px;border:1px dashed var(--goldd);background:rgba(255,138,61,.14);font:15px/1.5 var(--lab);color:#6a300a}
+.big{font-family:var(--head);font-weight:700;font-size:clamp(23px,5.6vw,29px);line-height:1.25;color:#1f6b55;border-left:4px solid var(--gold);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:30px 24px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-weight:700;font-size:130px;color:var(--bg2);opacity:.08;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,6vw,32px);line-height:1.15;margin:0 0 20px}
+.q h2 em{display:inline-block;font:700 11px var(--lab);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--bg2);padding:3px 11px;border-radius:999px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:24px;margin:26px 0 10px;color:#1f6b55}
+.q p{margin:0 0 15px}
+.q ul.l,.card ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li,.card ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(255,138,61,.16);border:1px solid #d9843f;border-radius:6px;font-style:italic;font-size:21px;line-height:1.5}
+.deep b{display:block;font:700 11px var(--lab);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#0c1b1d;color:#e8f3ee;padding:14px;border-radius:10px;border:1px solid #2b4a4c}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#d6e8de;font-size:17px;margin-top:8px;line-height:1.45}
+.vt2{font:700 9.5px var(--lab);fill:#9fbdb0;text-anchor:middle}
+.vt3{font:700 10px var(--lab);fill:#9fbdb0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#d6e3ee;border:1px solid rgba(215,230,242,.35);border-radius:999px;padding:6px;font:700 12px var(--lab);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a0e05;border-color:var(--gold)}
+.tb .A,.tb .B,.tb .C{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B,.tb[data-m="C"] .C{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px;font:700 13px var(--lab);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--gold);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:700 10px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:#9fbdb0}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px;color:#fff}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(27px,6.2vw,35px);margin:0 0 12px;line-height:1.15}
+.sec h2 em{font:700 12px var(--lab);font-style:normal;letter-spacing:.14em;color:var(--gold);margin-right:10px}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:8px;background:var(--card);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+table{border-collapse:collapse;width:100%;font-size:17.5px;min-width:480px}
+th{background:var(--bg2);color:#fff;text-align:left;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(255,138,61,.16)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 340px;overflow:hidden;color:#e8f3ee;background:linear-gradient(180deg,rgba(12,18,20,0) 0,#090e10 140px,#090e10 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.thaw{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:0}
+.thaw svg{width:100%;height:100%;display:block}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,36px);margin:0 0 20px;line-height:1.15;color:#fff}
+.finale p{margin:0 0 15px;font-size:21px}
+.finale .hl{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,30px);line-height:1.25;color:#fff;border-left:4px solid rgba(255,138,61,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gold);text-shadow:0 0 22px rgba(255,138,61,.55)}
+.after{background:linear-gradient(180deg,#090e10 0,rgba(12,18,20,0) 340px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,34px);margin:10px 0 12px;line-height:1.15;color:#fff}
+.fc{margin:10px 0;border-radius:8px;background:var(--card);box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:700 22px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:700 20px var(--lab);font-style:normal;color:var(--goldd);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:360px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px;border-radius:8px;border-top:6px solid var(--gold);background:var(--card);color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.note b.t{display:block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--goldd);margin-bottom:8px}
+.note p{margin:0 0 12px}.note p:last-child{margin-bottom:0}
+.note p.bg{font:700 clamp(22px,5.4vw,27px)/1.25 var(--head);color:#1f6b55}
+footer{text-align:center;color:var(--ice);font:700 11px var(--lab);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:19.5px}.q{padding:26px 16px 26px 18px}.q::after{font-size:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><div class="pf" id="pf"></div><div class="pm" id="pm"><i></i><b></b><b></b></div><div class="pe"></div><span class="pn" id="pn">0%</span></div>
+<div class="bar"><div class="brand">The Secret Life of Walter Mitty</div><button id="menuBtn">INDEX ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero" id="hero">
+<div class="snow" id="snow"></div>
+<div class="ward" id="ward" aria-label="An office grid that dissolves into an aurora sky. Tap to switch between the two."><svg id="wsvg" viewBox="0 0 300 250"></svg></div>
+<div class="hint" id="hint">tap to daydream</div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>The Secret Life of Walter Mitty<small>(2013)</small></h1>
+<span class="sub">The Philosophy of Imagination, Courage, Identity and Truly Living</span>
+<div class="cq"><b>Central philosophical question</b>What happens when someone spends so much time imagining the life they want to live that they forget to actually live it?</div>
+<div class="scroll">↓ read on</div>
+</div>
+</header>
+
+<main>
+<section class="card" id="intro"></section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="sym"><h2><em>10</em>Symbolism in The Secret Life of Walter Mitty</h2>
+<div class="tw"><table><thead><tr><th>Symbol</th><th>Deeper meaning</th></tr></thead><tbody><tr><td>The wallet</td><td>Walter's connection to identity, memory and the photograph he is searching for.</td></tr><tr><td>Negative number 25</td><td>The unseen value of Walter's life and contribution.</td></tr><tr><td>The Life magazine motto</td><td>A philosophy of engagement with the world rather than passive observation.</td></tr><tr><td>The skateboard</td><td>Freedom, spontaneity and the willingness to embrace uncertainty.</td></tr><tr><td>The helicopter</td><td>A turning point from hesitation to action.</td></tr><tr><td>The snow leopard</td><td>The importance of presence and appreciating experiences without needing to possess them.</td></tr><tr><td>The Himalayas</td><td>The distance Walter has travelled, both physically and psychologically.</td></tr><tr><td>The final photograph</td><td>Recognition that an apparently ordinary person can be extraordinary through the life they have lived.</td></tr></tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="thaw" aria-hidden="true"><svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18334a"/><stop offset=".6" stop-color="#2a8f7a"/><stop offset="1" stop-color="#ffb066"/></linearGradient></defs>
+<rect x="150" y="10" width="300" height="270" rx="6" fill="#050809" stroke="#2b3438" stroke-width="3"/>
+<g fill="#1b2326"><rect x="156" y="22" width="10" height="16" rx="2"/><rect x="434" y="22" width="10" height="16" rx="2"/><rect x="156" y="52" width="10" height="16" rx="2"/><rect x="434" y="52" width="10" height="16" rx="2"/><rect x="156" y="82" width="10" height="16" rx="2"/><rect x="434" y="82" width="10" height="16" rx="2"/><rect x="156" y="112" width="10" height="16" rx="2"/><rect x="434" y="112" width="10" height="16" rx="2"/><rect x="156" y="142" width="10" height="16" rx="2"/><rect x="434" y="142" width="10" height="16" rx="2"/><rect x="156" y="172" width="10" height="16" rx="2"/><rect x="434" y="172" width="10" height="16" rx="2"/><rect x="156" y="202" width="10" height="16" rx="2"/><rect x="434" y="202" width="10" height="16" rx="2"/><rect x="156" y="232" width="10" height="16" rx="2"/><rect x="434" y="232" width="10" height="16" rx="2"/><rect x="156" y="262" width="10" height="16" rx="2"/><rect x="434" y="262" width="10" height="16" rx="2"/></g>
+<rect id="skyr" x="170" y="30" width="260" height="220" fill="url(#sk)" opacity="0"/>
+<path id="au" d="M170 120C220 70 260 150 310 100S400 60 430 110V150C390 110 350 170 300 130S210 90 170 160Z" fill="#7fe3b6" opacity="0"/>
+<path id="au2" d="M170 150C230 110 270 170 330 130S410 100 430 140V170C400 140 350 190 300 160S220 130 170 190Z" fill="#9b7cf0" opacity="0"/>
+<polygon id="mt" points="170,250 230,150 262,196 322,96 392,200 430,160 430,250" fill="#0d1a1c" opacity="0"/>
+<polygon id="mt2" points="322,96 340,126 322,118 306,128" fill="#e8f3ee" opacity="0"/>
+<circle id="sun" cx="236" cy="82" r="14" fill="#ffe2b0" opacity="0"/>
+<text x="300" y="272" text-anchor="middle" font-family="Archivo Narrow" font-weight="700" font-size="14" fill="#ffb066" id="neg" opacity="0">25</text>
+</svg></div>
+<div class="fin-in">
+<h2>Conclusion. Stop imagining the life you want and start participating in the life you have.</h2>
+<p>What makes The Secret Life of Walter Mitty meaningful is that it does not tell us to become famous, travel the world or perform extraordinary acts.</p>
+<p>It asks something much more personal.</p>
+<div class="hl">Are you actually participating in your life?</div>
+<p>Walter initially believes that his life is unremarkable.</p>
+<p>He compares his reality with the extraordinary person he imagines himself to be.</p>
+<p>But the problem is not that he lacks opportunities.</p>
+<p>It is that he has become accustomed to postponing his own participation.</p>
+<p>His journey changes this.</p>
+<p>He learns to act without complete certainty.</p>
+<p>He learns that courage develops through experience.</p>
+<p>He learns that relationships require real engagement rather than imagined conversations.</p>
+<p>And he learns that an ordinary person can live a deeply meaningful life.</p>
+<p>Sean O'Connell provides perhaps the most important lesson.</p>
+<p>When he encounters the snow leopard, he does not immediately reach for his camera.</p>
+<p>He watches.</p>
+<p>He allows himself to experience something without trying to turn it into an achievement.</p>
+<p>That scene captures the film's philosophy beautifully.</p>
+<p>We spend so much time thinking about what our lives should look like that we sometimes forget to experience what they actually are.</p>
+<p>We worry about how we appear.</p>
+<p>We compare ourselves with others.</p>
+<p>We imagine future success.</p>
+<p>We postpone conversations and opportunities.</p>
+<p>And meanwhile, life continues happening.</p>
+<p>Walter's transformation is not about becoming a completely different person.</p>
+<div class="hl">It is about becoming present enough to participate in his own existence.</div>
+<div class="hl">The film's central message is that life does not become meaningful only when something extraordinary happens. It becomes meaningful when you stop treating your ordinary experiences as though they are merely preparation for a better life that has not yet begun.</div>
+
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>Questions worth thinking about</h2>
+<div class="fc"><button><span>Imagination</span><i>+</i></button><div class="a">Does imagining a better version of yourself motivate you, or can it become a substitute for actually changing?</div></div>
+<div class="fc"><button><span>Courage</span><i>+</i></button><div class="a">Why do we often wait for circumstances to force us into doing things we already know we want to do?</div></div>
+<div class="fc"><button><span>Identity</span><i>+</i></button><div class="a">Are we defined by our past behaviour, or by the choices we make today?</div></div>
+<div class="fc"><button><span>Adventure</span><i>+</i></button><div class="a">Does living an extraordinary life require extraordinary experiences?</div></div>
+<div class="fc"><button><span>Presence</span><i>+</i></button><div class="a">Are we genuinely experiencing our lives, or are we constantly thinking about how those experiences will look to others?</div></div>
+<div class="fc"><button><span>Relationships</span><i>+</i></button><div class="a">How often do we replace real conversations with imagined ones because we fear rejection?</div></div>
+<div class="fc"><button><span>Work</span><i>+</i></button><div class="a">Does meaningful work need to be publicly recognised to have value?</div></div>
+<div class="fc"><button><span>Failure</span><i>+</i></button><div class="a">Is the fear of making mistakes sometimes more damaging than the mistakes themselves?</div></div>
+<div class="fc"><button><span>Happiness</span><i>+</i></button><div class="a">Are we waiting for a future version of our lives to become happy instead of recognising what is already meaningful?</div></div>
+<div class="fc"><button><span>The final photograph</span><i>+</i></button><div class="a">If someone documented your life, what would make it worth remembering?</div></div>
+
+<div class="note"><b class="t">My final thought</b>
+<p>There is one distinction in Walter's story that I find particularly important.</p>
+<p>At the beginning, Walter has a rich imagination but a limited experience of life.</p>
+<p>By the end, he has fewer reasons to imagine himself as someone else.</p>
+<p>He has actually experienced the things he once only dreamed about.</p>
+<p>But the greatest change is not that he has travelled across the world.</p>
+<p>It is that he has stopped treating himself as a spectator.</p>
+<p>And perhaps that is the real danger of postponing life.</p>
+<p>You can spend years preparing to become someone, waiting for the right opportunity, the right confidence or the right circumstances.</p>
+<p class="bg">But eventually, you may discover that the life you were waiting to begin was already happening.</p>
+<p class="bg">Don't spend your entire life imagining who you could be. Give yourself the opportunity to discover who you become when you actually start living.</p>
+</div>
+</div>
+</section>
+<footer>THE SECRET LIFE OF WALTER MITTY · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const W='#e8f3ee',GD='#ff8a3d',IC='#5ee0a0',RS='#9b7cf0',MT='#7f93a0';
+const S={},B={},V={};
+const NS='http://www.w3.org/2000/svg';
+
+const bar=(y,lab,cls,col)=>`<text class="vt3" x="14" y="${y+12}">${lab}</text><rect x="120" y="${y}" width="160" height="14" fill="#173035"/><rect class="${cls}" x="120" y="${y}" height="14" fill="${col}"/>`;
+/* 1 imagining is not choosing */
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><ellipse cx="62" cy="52" rx="48" ry="34" fill="none" stroke="${RS}" stroke-dasharray="4 5"/><text class="vt2" x="62" y="104">imagined</text><path d="M120 76H290" stroke="${MT}" stroke-width="3" stroke-dasharray="14 8"/><text class="vt2" x="230" y="104">chosen</text><circle class="dt" cx="62" cy="52" r="9" fill="${W}"/></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>in the daydream</span><span>on the road</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{const x=62+t*190,y=52+Math.max(0,(t-.35)/.65)*22-Math.sin(Math.min(t,.35)/.35*Math.PI)*8;A($(r,'.dt'),{cx:x,cy:y,fill:t>.5?GD:W});cp(r,t<.5?`Imagining yourself doing something is not the same as choosing to do it.`:`He possesses qualities and desires that he struggles to express in reality.`)};
+/* 1b substitute */
+V.v1b=`<div class="viz"><svg viewBox="0 0 300 70">${bar(8,'in the mind','m',RS)}${bar(40,'in reality','rl',GD)}</svg><button class="btn" data-b="v1b" data-t="Let fantasy replace action|Let imagination lead to action">Let fantasy replace action</button><small class="cp"></small></div>`;
+B.v1b=(on,r)=>{A($(r,'.m'),{width:on?160:70});A($(r,'.rl'),{width:on?8:110});cp(r,on?`His fantasies become a comfortable substitute for participation.`:`But imagination becomes limiting when it replaces action.`)};
+/* 2 existence precedes essence */
+V.v2=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="es" cx="150" cy="56" r="10" fill="rgba(94,224,160,.25)" stroke="${IC}" stroke-width="2"/>${Array.from({length:12},(_,i)=>`<circle class="ch" cx="${28+i*22.5}" cy="104" r="5" fill="#173035"/>`).join('')}<text class="vt2" x="150" y="20">who he becomes</text></svg><input type="range" class="rng" data-s="v2" value="0"><div class="lab"><span>few choices</span><span>many choices</span></div><small class="cp"></small></div>`;
+S.v2=(t,r)=>{r.querySelectorAll('.ch').forEach((c,i)=>A(c,{fill:i<t*12?GD:'#173035'}));A($(r,'.es'),{r:10+t*38});cp(r,t<.5?`We develop through our actions and choices.`:`His identity changes because his behaviour changes.`)};
+/* 2b action then confidence */
+V.v2b=`<div class="viz"><svg viewBox="0 0 300 70">${bar(8,'acting','a',GD)}${bar(40,'confidence','c',IC)}</svg><input type="range" class="rng" data-s="v2b" value="0"><div class="lab"><span>first step</span><span>after many</span></div><small class="cp"></small></div>`;
+S.v2b=(t,r)=>{A($(r,'.a'),{width:6+154*t});A($(r,'.c'),{width:4+150*Math.max(0,t-.25)/.75*Math.min(1,t*1.2)});cp(r,t<.4?`Sometimes the action comes first, and the confidence develops afterward.`:`He becomes more confident because he repeatedly acts despite uncertainty.`)};
+/* 3 act despite fear */
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="120" cy="60" r="26" fill="rgba(155,124,240,.28)" stroke="${RS}"/><text class="vt2" x="120" y="64">fear</text><path d="M20 100H290" stroke="${MT}" stroke-width="2"/><circle class="dt" cx="30" cy="90" r="9" fill="${W}"/></svg><input type="range" class="rng" data-s="v3" value="0"><div class="lab"><span>safe</span><span>the leap</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{A($(r,'.dt'),{cx:30+t*250,cy:90-Math.sin(t*Math.PI)*34,fill:t>.5?GD:W});cp(r,t<.5?`Courage is not the absence of fear.`:`It is the ability to act appropriately despite fear.`)};
+/* 3b courage at different scales */
+const stair=n=>`<svg viewBox="0 0 300 100">${[0,1,2,3,4].map(i=>`<rect x="${40+i*44}" y="${78-i*14}" width="40" height="${14+i*14}" fill="${i===n?GD:'#173035'}"/>`).join('')}</svg>`;
+V.v3b=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Conversation</button><button data-m="B">Applying</button><button data-m="C">Admitting</button></div><div class="tb" data-m="A"><div class="A">${stair(1)}<small>Courage can involve having a difficult conversation.</small></div><div class="B">${stair(2)}<small>Courage can involve applying for a job.</small></div><div class="C">${stair(3)}<small>Courage can involve admitting a mistake.</small></div></div><small style="margin-top:2px">The scale of the action is not what makes it meaningful.</small></div>`;
+/* 4 events vs presence */
+V.v4=`<div class="viz"><svg viewBox="0 0 300 70">${bar(8,'extraordinary events','e',MT)}${bar(40,'being present','p',IC)}</svg><input type="range" class="rng" data-s="v4" value="0"><div class="lab"><span>events</span><span>presence</span></div><small class="cp"></small></div>`;
+S.v4=(t,r)=>{A($(r,'.e'),{width:150-120*t});A($(r,'.p'),{width:12+148*t});cp(r,t<.5?`A person can travel across twenty countries and still remain emotionally disconnected.`:`Someone else can live in the same city for decades and experience a deeply meaningful life.`)};
+/* 5 watch or capture */
+V.v5=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="mo" cx="150" cy="60" r="30" fill="rgba(94,224,160,.35)"/><circle cx="150" cy="60" r="12" fill="${IC}"/><g class="vf" opacity="0" fill="none" stroke="${W}" stroke-width="3"><path d="M90 24H112M90 24V42M210 24H188M210 24V42M90 96H112M90 96V78M210 96H188M210 96V78"/></g></svg><button class="btn" data-b="v5" data-t="Raise the camera|Lower the camera">Raise the camera</button><small class="cp"></small></div>`;
+B.v5=(on,r)=>{A($(r,'.vf'),{opacity:on?1:0});A($(r,'.mo'),{r:on?14:30,opacity:on?.5:1});cp(r,on?`We begin living for the record of the moment rather than the moment itself.`:`He simply watches.`)};
+/* 6 imagined or real conversation */
+const two=(real)=>`<svg viewBox="0 0 300 100"><circle cx="70" cy="50" r="12" fill="${W}"/><circle cx="230" cy="50" r="12" fill="${real?W:'none'}" stroke="${real?W:RS}" stroke-dasharray="${real?0:'3 4'}"/>${real?`<path d="M90 44H210M210 56H90" stroke="${GD}" stroke-width="2"/>`:`<path d="M90 50H210" stroke="${RS}" stroke-dasharray="3 6"/>`}</svg>`;
+V.v6=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Imagined</button><button data-m="B">Real</button></div><div class="tb" data-m="A"><div class="A">${two(false)}<small>He imagines how she might respond rather than allowing the relationship to develop through actual interaction.</small></div><div class="B">${two(true)}<small>It is to approach her honestly and allow her to make her own choices.</small></div></div></div>`;
+/* 7 seen */
+V.v7=`<div class="viz"><svg viewBox="0 0 300 110"><circle class="hl" cx="150" cy="55" r="40" fill="rgba(255,138,61,.3)" opacity="0" style="transition:opacity .8s"/><circle cx="150" cy="55" r="12" fill="${W}" class="dd"/></svg><button class="btn" data-b="v7" data-t="Let him be seen|Back">Let him be seen</button><small class="cp"></small></div>`;
+B.v7=(on,r)=>{A($(r,'.hl'),{opacity:on?1:0});A($(r,'.dd'),{opacity:on?1:.35});cp(r,on?`He recognises Walter's dedication, consistency and quiet contribution.`:`Walter spends much of his life feeling invisible.`)};
+/* 8 waiting for certainty */
+V.v8=`<div class="viz"><svg viewBox="0 0 300 100"><path d="M20 70H290" stroke="${MT}" stroke-width="2" stroke-dasharray="12 7"/><circle class="dt" cx="30" cy="60" r="9" fill="${GD}"/><text class="vt2" x="30" y="92">start</text></svg><input type="range" class="rng" data-s="v8" value="0"><div class="lab"><span>act without every answer</span><span>wait until completely ready</span></div><small class="cp"></small></div>`;
+S.v8=(t,r)=>{A($(r,'.dt'),{cx:30+(1-t)*240,fill:t>.6?MT:GD});cp(r,t<.5?`At some point, you must act without possessing every answer.`:`Waiting until you feel completely ready can become a way of ensuring that you never begin.`)};
+/* 9 fantasy to reality */
+V.v9=`<div class="viz"><svg viewBox="0 0 300 130">${['courage','romance','adventure','recognition'].map((n,i)=>`<circle class="fc2" cx="${50+i*66}" cy="50" r="14" fill="none" stroke="${RS}" stroke-dasharray="3 4" style="transition:all .8s"/><text class="vt2" x="${50+i*66}" y="100">${n}</text>`).join('')}<path d="M20 112H290" stroke="${MT}" stroke-width="2" stroke-dasharray="12 7"/></svg><button class="btn" data-b="v9" data-t="Move from fantasy to reality|Back to the fantasy">Move from fantasy to reality</button><small class="cp"></small></div>`;
+B.v9=(on,r)=>{r.querySelectorAll('.fc2').forEach(c=>{A(c,{fill:on?GD:'none',stroke:on?GD:RS,'stroke-dasharray':on?'0':'3 4',cy:on?64:50})});cp(r,on?`The secret life is no longer an imaginary alternative.`:`Walter's secret life initially consists of fantasies.`)};
+
+/* ---------- content ---------- */
+const INTRO=[["h", "The Secret Life of Walter Mitty (2013). The Philosophy of Imagination, Courage, Identity and Truly Living"], "There is something unusually relatable about Walter Mitty.", "He is not a superhero, a revolutionary or someone born with extraordinary abilities. He is an ordinary man working an ordinary job, living an ordinary life and quietly struggling with the feeling that he has not become the person he once imagined he could be.", "He daydreams about being courageous, adventurous, admired and important.", "In his imagination, he is the person who takes risks, saves others and experiences extraordinary things.", "But in reality, he hesitates.", "He avoids uncomfortable conversations, struggles to express his feelings and finds himself watching life rather than participating in it.", "Then circumstances force him to leave his familiar environment.", "His search for a missing photograph takes him across Greenland, Iceland and the Himalayas.", "But the real journey is not about finding a photograph.", "It is about finding himself.", "The film explores several profound questions:", ["ul", ["Are we defined by who we are or by who we imagine ourselves becoming?", "Why are we so afraid of taking risks?", "Is courage something we are born with, or something we develop through action?", "Can an ordinary life be extraordinary?", "What is the difference between imagining happiness and actually experiencing it?"]]];
+const Q1=[{"n": 1, "t": "Walter's daydreams. Are we living our lives or watching imaginary versions of them?", "b": ["Walter spends much of his life imagining alternative versions of himself.", "He imagines confronting people who intimidate him.", "He imagines performing extraordinary acts of bravery.", "He imagines being adventurous, confident and romantically successful.", "These fantasies are not necessarily signs that Walter dislikes his entire life.", "They reveal something more specific.", "He possesses qualities and desires that he struggles to express in reality.", "He wants courage, adventure, connection and recognition, but he has not developed the confidence to pursue them.", ["h", "Jean-Paul Sartre and bad faith"], "Sartre's concept of bad faith describes how people deceive themselves to avoid confronting their freedom and responsibility.", "Sometimes we convince ourselves that we cannot change because of our circumstances, personality or social position.", "We turn our current identity into a permanent definition of who we are.", "Walter behaves as though he is simply an unadventurous person.", "He has accepted a version of himself that leaves little room for change.", "His daydreams allow him to experience the emotions of being courageous without confronting the risks involved in actually becoming courageous.", "This is an important distinction.", "Imagining yourself doing something is not the same as choosing to do it.", ["v1"], ["h", "The danger of imaginary achievement"], "There is nothing inherently wrong with imagination.", "It can help us explore possibilities, develop ambition and understand our desires.", "But imagination becomes limiting when it replaces action.", "Walter repeatedly experiences the satisfaction of accomplishing something in his mind.", "As a result, he has fewer reasons to challenge himself in reality.", ["v1b"], "His fantasies become a comfortable substitute for participation.", ["deep", "The person you imagine becoming has no value unless you begin making choices that move you toward that person."]]}, {"n": 2, "t": "Existentialism. You are not permanently defined by the person you have been", "b": ["At the beginning of the film, Walter has a fairly fixed understanding of himself.", "He works at Life magazine.", "He lives a predictable routine.", "He struggles to approach Cheryl.", "He rarely takes risks.", "But as his journey progresses, he discovers that his identity is not as fixed as he believed.", "The man who initially struggles to complete an online dating profile eventually takes enormous risks in unfamiliar environments.", ["h", "Sartre and existence preceding essence"], "Sartre argues that existence precedes essence.", "In simple terms, human beings are not born with a completely predetermined identity.", "We develop through our actions and choices.", "Walter's transformation illustrates this idea.", "He does not suddenly discover that he was secretly an adventurer all along.", "He gradually becomes more adventurous by acting in ways that challenge his previous limitations.", "He jumps into unfamiliar situations.", "He makes decisions without having complete certainty.", "He accepts discomfort.", "His identity changes because his behaviour changes.", ["v2"], ["h", "The important distinction"], "There is a tendency to describe Walter as someone who finally discovers his \"true self.\"", "That interpretation is partly correct, but it misses something important.", "Walter is not simply uncovering a personality that was hidden inside him.", "He is creating a different version of himself through experience.", "He becomes more confident because he repeatedly acts despite uncertainty.", ["v2b"], ["deep", "You do not have to wait until you feel like a courageous person before doing something courageous. Sometimes the action comes first, and the confidence develops afterward."]]}, {"n": 3, "t": "Courage. Why do we wait until life forces us to change?", "b": ["One of the film's most important moments occurs when Walter decides to jump into a helicopter to pursue Sean O'Connell.", "He is inexperienced, uncertain and genuinely afraid.", "The situation is completely outside his comfort zone.", "Yet he does it.", "This is significant because Walter's transformation does not happen through a sudden change in personality.", "It happens through a series of decisions.", "He repeatedly finds himself in situations where he must choose between returning to safety and taking a risk.", ["h", "Aristotle and courage as a virtue"], "Aristotle believed that virtues are developed through practice.", "A person becomes courageous by performing courageous actions.", "Courage is not the absence of fear.", "It is the ability to act appropriately despite fear.", "Walter's journey reflects this.", ["v3"], "He does not become fearless.", "He learns that fear does not necessarily have to determine his decisions.", ["h", "Kierkegaard and the anxiety of possibility"], "Søren Kierkegaard described anxiety as closely connected to freedom.", "When we recognise that multiple possibilities are available to us, we also recognise that our choices matter.", "This can be frightening.", "Choosing one direction means accepting that other possibilities may remain unexplored.", "Walter initially avoids this anxiety by staying within familiar routines.", "But once he begins travelling, he encounters a world of possibilities that requires him to make decisions.", "He discovers that uncertainty is not necessarily a reason to stop.", ["h", "A necessary qualification"], "The film should not be interpreted as saying that everyone must travel, take extreme risks or abandon a stable life to become courageous.", "That would be a superficial reading.", "Courage can involve having a difficult conversation, applying for a job, admitting a mistake, leaving an unhealthy situation or beginning something you have been postponing.", "The scale of the action is not what makes it meaningful.", ["v3b"], ["deep", "Courage is not about having no fear. It is about refusing to let fear make every important decision for you."]]}, {"n": 4, "t": "The ordinary versus the extraordinary. Does an extraordinary life require extraordinary experiences?", "b": ["The film contains some spectacular imagery.", "Walter travels through Iceland, rides across beautiful landscapes and eventually reaches the Himalayas.", "These scenes create the impression that an extraordinary life must involve extraordinary destinations.", "But the film's deeper message is more subtle.", "Walter's transformation is not simply the result of visiting beautiful places.", "It comes from becoming fully engaged with his experiences.", ["h", "Aristotle and eudaimonia"], "Aristotle's concept of eudaimonia is often translated as happiness, but human flourishing is a more accurate interpretation.", "It is not simply a pleasant emotional state.", "It involves living well through meaningful activity, relationships and the development of human capacities.", "Walter's initial life is not necessarily meaningless because he works in an office.", "The problem is that he has become disconnected from his own possibilities.", "His work, relationships and daily routine no longer seem to involve much deliberate participation.", "His journey changes this.", "He begins engaging with the world rather than merely observing it.", ["h", "The danger of romanticising adventure"], "There is an important counterpoint.", "A person can travel across twenty countries and still remain emotionally disconnected.", "Someone else can live in the same city for decades and experience a deeply meaningful life.", "Adventure is not automatically equivalent to flourishing.", "The film uses travel as a narrative device to make Walter's internal transformation visible.", "But its message is not that ordinary responsibilities are inferior to extraordinary experiences.", "It is that ordinary life deserves to be experienced consciously.", ["v4"], ["deep", "An extraordinary life is not necessarily one filled with extraordinary events. It is one in which you are genuinely present in the experiences you have."]]}, {"n": 5, "t": "Sean O'Connell. The difference between experiencing life and collecting experiences", "b": ["Sean O'Connell is an interesting contrast to Walter.", "He is a photographer who travels the world documenting extraordinary moments.", "He is adventurous, independent and comfortable with uncertainty.", "But his philosophy is not simply about travelling.", "One of his most important statements concerns the importance of being present.", "When Sean encounters a rare snow leopard, he chooses not to take the photograph immediately.", "He simply watches.", "Walter asks why he does not photograph it.", "Sean explains that sometimes he likes to let a moment happen without capturing it.", "This is one of the most meaningful scenes in the film.", ["h", "Martin Heidegger and being-in-the-world"], "Heidegger argued that human beings are not detached observers standing outside reality.", "We exist through our involvement with the world.", "Our lives are shaped by relationships, activities, environments and experiences.", "Sean's decision to watch the leopard reflects this kind of engagement.", "He is not concerned with turning every experience into an object he can possess.", "He is willing to let the moment exist without converting it into a photograph.", ["h", "The modern obsession with documenting life"], "There is a contemporary connection here.", "People increasingly experience events while simultaneously thinking about how to photograph, record or share them.", "Sometimes the desire to preserve an experience becomes stronger than the desire to experience it.", "We begin living for the record of the moment rather than the moment itself.", "Sean challenges this instinct.", "He reminds Walter that some experiences do not need to become achievements or possessions.", ["h", "Why this matters to Walter"], "Walter has spent much of his life watching himself in imaginary scenarios.", "Sean demonstrates a different possibility.", "Stop watching yourself.", "Stop worrying about how the experience will look.", "Be present in it.", ["v5"], ["deep", "Not every meaningful experience needs to be captured, displayed or remembered as an achievement. Sometimes the value lies simply in being there."]]}, {"n": 6, "t": "Cheryl. Why do we sometimes overlook the connections already available to us?", "b": ["Walter is interested in Cheryl, but struggles to express his feelings.", "He spends time thinking about approaching her, imagining conversations and wondering how she sees him.", "But he repeatedly hesitates.", "Their relationship reveals something important about Walter's internal world.", "He has become so occupied with imagined possibilities that he struggles to participate in a real relationship.", ["h", "Erich Fromm and the art of loving"], "In The Art of Loving, Erich Fromm argues that love is not simply an emotion that happens to us.", "It is also an active capacity involving care, responsibility, respect and knowledge.", "Love requires engagement with another person as an independent individual.", "Walter initially approaches Cheryl partly through fantasy.", "He imagines how she might respond rather than allowing the relationship to develop through actual interaction.", "As he becomes more comfortable with himself, he begins communicating more openly.", ["h", "Simone de Beauvoir and the freedom of others"], "Simone de Beauvoir emphasised that genuine relationships must recognise the freedom of other people.", "We cannot treat another person as a character in a story we have written for ourselves.", "Cheryl has her own life, preferences and responsibilities.", "Walter's challenge is not to become someone she will automatically love.", "It is to approach her honestly and allow her to make her own choices.", ["v6"], ["deep", "A meaningful relationship cannot be built entirely in your imagination. It requires the courage to encounter another person as they actually are."]]}, {"n": 7, "t": "The Life magazine photograph. Why does Walter's ordinary work matter?", "b": ["The central mystery of the film revolves around negative number 25.", "Sean O'Connell has sent Walter a photograph intended for the final printed cover of Life magazine.", "But the negative is missing.", "Walter's search for it eventually takes him across the world.", "The photograph is particularly significant because Sean has chosen Walter as its subject.", "The man who considers himself unremarkable has unknowingly become the person Sean considers worthy of representing the magazine's final print issue.", ["h", "The meaning of recognition"], "Walter spends much of his life feeling invisible.", "He believes that his experiences are ordinary and that other people are more interesting than he is.", "But Sean sees something different.", "He recognises Walter's dedication, consistency and quiet contribution.", "Walter has spent years preserving other people's photographs.", "He has helped ensure that important moments are not lost.", "Yet he struggles to recognise the value of his own life.", ["v7"], ["h", "Aristotle and the dignity of ordinary work"], "Aristotle's concept of flourishing helps us understand why Walter's job matters.", "Human value is not determined exclusively by public recognition or extraordinary achievement.", "Meaningful work can contribute to a good life even when it is not glamorous.", "Walter's work is important because it serves a purpose.", "He preserves images that allow people to remember experiences and events.", "His job is not insignificant simply because it happens behind the scenes.", ["h", "The final photograph"], "The final cover reveals Walter sitting outside the Life magazine office, examining a photograph.", "The irony is beautiful.", "He has spent the film searching for the missing photograph, only to discover that he himself is the photograph.", "The person who thought he was merely observing life has been part of something meaningful all along.", ["deep", "You do not need to become famous or extraordinary to have a meaningful life. Sometimes the value of your contribution is visible to others long before you recognise it yourself."]]}, {"n": 8, "t": "The fear of failure. Why is an imperfect attempt better than a perfect fantasy?", "b": ["Walter's transformation is not a smooth journey.", "He makes mistakes.", "He misunderstands situations.", "He encounters danger and uncertainty.", "He cannot control everything that happens.", "But he gradually stops treating imperfection as a reason not to act.", ["h", "Søren Kierkegaard and the leap"], "Kierkegaard explored the importance of commitment in situations where certainty is impossible.", "Human beings frequently want complete assurance before making important decisions.", "But many meaningful decisions cannot be made with absolute certainty.", "You cannot know exactly how a relationship will develop.", "You cannot guarantee that a career change will succeed.", "You cannot predict whether a new experience will make you happy.", "At some point, you must act without possessing every answer.", ["v8"], "Walter's journey reflects this idea.", "He does not receive a guarantee that everything will work out.", "He simply begins moving.", ["h", "The perfectionism trap"], "There is a common psychological pattern in which people delay action because they want the ideal conditions.", "They want more confidence, more knowledge, more money, more time or a clearer plan.", "Preparation is useful.", "But endless preparation can become avoidance.", "Walter's daydreams represent an extreme version of this problem.", "In his imagination, everything happens perfectly.", "In reality, meaningful experiences are unpredictable.", ["deep", "Waiting until you feel completely ready can become a way of ensuring that you never begin."]]}, {"n": 9, "t": "The meaning of the title. What is the secret life Walter has been living?", "b": ["The title is deliberately interesting.", "Walter's secret life initially consists of fantasies.", "He imagines himself as someone more confident and capable than the person he believes himself to be.", "But by the end, his real life becomes more interesting than his fantasies.", "He no longer needs to imagine himself jumping into helicopters or crossing dangerous landscapes.", "He has actually done these things.", "More importantly, he has discovered that his value does not depend on performing extraordinary acts.", ["h", "The transition from fantasy to reality"], "At the beginning:", ["ul", ["Walter imagines courage.", "Walter imagines romance.", "Walter imagines adventure.", "Walter imagines recognition."]], "By the end:", ["ul", ["He acts despite fear.", "He develops a real connection with Cheryl.", "He experiences unfamiliar places.", "He recognises the value of his work and identity."]], "The secret life is no longer an imaginary alternative.", "It becomes the life he is actually living.", ["v9"], ["deep", "The goal is not to build a more impressive imaginary life. It is to make your real life meaningful enough that you no longer need to escape into one."]]}];
+
+/* ---------- render ---------- */
+function rb(bs){let s='';bs.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});return s}
+document.getElementById('intro').innerHTML=`<div class="warn">Spoiler warning: This analysis covers the entire film, including Walter's journey and the final photograph.</div>`+rb(INTRO);
+document.getElementById('questions').innerHTML=Q1.map(q=>`<article class="q" id="q${q.n}" data-n="${q.n}"><h2><em>Part ${q.n} of ${Q1.length}</em><br>${q.t}</h2>${rb(q.b)}</article>`).join('');
+const drawer=document.getElementById('drawer');
+drawer.innerHTML='<h4>The parts</h4>'+Q1.map(q=>`<a href="#q${q.n}"><span>${String(q.n).padStart(2,'0')}</span>${q.t}</a>`).join('')+`<h4>More</h4><a href="#sym"><span>10</span>Symbolism</a><a href="#finale"><span>✦</span>Conclusion</a><a href="#fq"><span>?</span>Questions worth thinking about</a>`;
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* hero: office grid that dissolves into an aurora sky */
+const ws=document.getElementById('wsvg'),hint=document.getElementById('hint');
+let wins='';for(let r=0;r<5;r++)for(let c=0;c<6;c++)wins+=`<rect x="${34+c*38}" y="${34+r*34}" width="28" height="22" fill="#2f3b40"/>`;
+ws.innerHTML=`<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2438"/><stop offset=".6" stop-color="#1f7f6c"/><stop offset="1" stop-color="#ffa45c"/></linearGradient></defs><rect x="20" y="10" width="260" height="230" rx="6" fill="#10181b" stroke="#2b3b3f" stroke-width="3"/><g id="real" style="transition:opacity 1.4s">${wins}<rect x="20" y="214" width="260" height="26" fill="#1b2529"/></g><g id="dream" opacity="0" style="transition:opacity 1.4s"><rect x="26" y="16" width="248" height="218" fill="url(#hg)"/><path d="M26 90C80 40 120 120 170 70S250 30 274 80V120C240 70 200 130 160 100S80 70 26 130Z" fill="#7fe3b6" opacity=".55"/><path d="M26 120C90 80 130 140 190 100S250 80 274 110V140C250 110 200 160 160 130S90 110 26 160Z" fill="#9b7cf0" opacity=".45"/><polygon points="26,234 90,150 120,190 180,100 240,185 274,150 274,234" fill="#0b1618"/><polygon points="180,100 194,126 180,120 168,128" fill="#e8f3ee"/></g>`;
+const rl=ws.querySelector('#real'),dm=ws.querySelector('#dream');let dream=false;
+function setD(o){dream=o;rl.style.opacity=o?0:1;dm.style.opacity=o?1:0;hint.textContent=o?'tap to return to the office':'tap to daydream'}
+document.getElementById('ward').onclick=()=>setD(!dream);setTimeout(()=>setD(true),1800);
+const snow=document.getElementById('snow');
+for(let i=0;i<30;i++){const f=document.createElement('i'),s=2+(i*7)%3;f.style.left=((i*29)%100)+'%';f.style.width=f.style.height=s+'px';f.style.background=i%3?'#7fe3b6':'#cdb8ff';f.style.opacity=.55;f.style.animationDuration=(10+(i*5)%9)+'s';f.style.animationDelay=-((i*3)%11)+'s';snow.appendChild(f)}
+/* finale: the negative develops */
+const fin=document.getElementById('finale');const g=id=>document.getElementById(id);
+const pf=g('pf'),pm=g('pm'),pn=g('pn');
+function onScroll(){const hh=document.documentElement,max=hh.scrollHeight-hh.clientHeight,sp=max>0?hh.scrollTop/max:0;
+pf.style.width=(sp*100)+'%';pm.style.left=(sp*100)+'%';pn.textContent=Math.round(sp*100)+'%';
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.8));
+g('skyr').setAttribute('opacity',cl(w*1.8-.1).toFixed(2));g('au').setAttribute('opacity',(cl(w*2-.5)*.6).toFixed(2));g('au2').setAttribute('opacity',(cl(w*2-.6)*.5).toFixed(2));
+g('mt').setAttribute('opacity',cl(w*2-.3).toFixed(2));g('mt2').setAttribute('opacity',cl(w*2-.5).toFixed(2));g('sun').setAttribute('opacity',cl(w*2-.7).toFixed(2));g('neg').setAttribute('opacity',cl(w*2.2-.9).toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+</script>
+</body>
+</html>

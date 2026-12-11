@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Perks of Being a Wallflower (2012) — The Philosophy of Loneliness, Trauma, Friendship and Learning to Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Serif+Display:ital@0;1&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0b1a1e;--deep:#0d2025;--card:#f5ecd6;--ink:#1f2b2b;--am:#ffb23e;--rs:#e98a9c;--rd:#a8435d;--tl:#5fb3ad;--cr:#f5ecd6;--muted:#6a7873;--line:#d8c9a6;
+--head:'DM Serif Display',Georgia,serif;--body:'Literata',Georgia,serif;--type:'Special Elite','Courier New',monospace;--hand:'Caveat',cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.72;-webkit-font-smoothing:antialiased;background:radial-gradient(1200px 700px at 50% -10%,#18343a,transparent 60%),#0b1a1e;background-attachment:fixed}
+/* tape progress */
+.tp{position:fixed;top:0;left:0;right:0;height:32px;z-index:60;background:#081417;border-bottom:1px solid #27454b}
+.tw0{position:absolute;left:34px;right:34px;top:15px;height:2px;background:rgba(255,178,62,.22)}
+.tf{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--am);box-shadow:0 0 8px var(--am)}
+.rl{position:absolute;top:50%;border-radius:50%;background:#3a2a1a;border:2px solid var(--cr);transform:translateY(-50%)}
+.rl::after{content:"";position:absolute;inset:25%;border-radius:50%;background:conic-gradient(var(--cr) 0 12%,transparent 0 33%,var(--cr) 0 45%,transparent 0 66%,var(--cr) 0 78%,transparent 0);}
+#rlL{left:6px;width:24px;height:24px}
+#rlR{right:6px;width:12px;height:12px}
+.pn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:11px var(--type);color:var(--cr);background:#081417;padding:0 8px;letter-spacing:.08em}
+.bar{position:fixed;top:32px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:rgba(11,26,30,.95);backdrop-filter:blur(8px);border-bottom:1px solid #27454b}
+.brand{font:17px var(--head);color:var(--cr);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{flex:none;background:transparent;color:var(--am);border:1px solid var(--am);border-radius:3px;padding:5px 14px;font:12px var(--type);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#0a181c;border-left:2px solid var(--am);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:#c9d6d2;padding:8px 10px;font-size:15.5px;line-height:1.35;border-radius:3px}
+.drawer a:hover{background:rgba(255,178,62,.14);color:#fff}
+.drawer a span{font:12px var(--type);color:var(--am);margin-right:8px}
+.drawer h4{font:10px var(--type);letter-spacing:.2em;text-transform:uppercase;color:var(--tl);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(2,8,10,.7);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero: the tunnel */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:110px 20px 44px;--d:.6s}
+.hero.fast{--d:.28s}
+.tun{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 36%,rgba(255,200,110,.20),transparent 70%);cursor:pointer}
+.rg{position:absolute;left:50%;top:36%;width:min(70vw,520px);height:min(46vw,340px);border-radius:50%;border:2px solid rgba(255,178,62,.9);box-shadow:0 0 18px rgba(255,178,62,.55),inset 0 0 18px rgba(255,178,62,.28);transform:translate(-50%,-50%) scale(.04);opacity:0;animation:rush calc(var(--d)*9) cubic-bezier(.55,0,1,.8) infinite;animation-delay:calc(var(--i)*var(--d)*-1)}
+.rg::before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#ffe3a6;box-shadow:0 0 14px 6px rgba(255,200,90,.8)}
+@keyframes rush{0%{transform:translate(-50%,-50%) scale(.04);opacity:0}12%{opacity:1}100%{transform:translate(-50%,-50%) scale(3.4);opacity:0}}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 36%,transparent 25%,rgba(5,12,14,.85) 78%),linear-gradient(180deg,transparent 40%,rgba(11,26,30,.95) 92%)}
+.hand{position:absolute;top:21%;left:0;right:0;text-align:center;font:600 clamp(40px,12vw,70px) var(--hand);color:var(--am);text-shadow:0 0 26px rgba(255,178,62,.65);opacity:0;animation:fh 3.4s 1.2s ease-out forwards;pointer-events:none}
+@keyframes fh{to{opacity:1}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.lt{display:inline-block;font:11px var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--night);background:var(--cr);padding:3px 12px;border-radius:2px}
+.hero h1{font-family:var(--head);font-weight:400;font-size:clamp(40px,12vw,76px);line-height:1.02;margin:14px 0 8px;color:#fff;animation:rs 1.6s ease-out both}
+.hero h1 small{display:block;font:22px var(--type);color:var(--am);letter-spacing:.12em;margin-top:6px}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(17px,4.5vw,22px)/1.45 var(--body);color:#d9e4e0;animation:rs 1.6s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border-radius:4px;border-top:6px solid var(--rs);background:var(--card);color:var(--ink);font:600 clamp(17px,4.2vw,20px)/1.5 var(--body);max-width:680px;animation:rs 1.6s .8s ease-out both}
+.cq b{display:block;font:11px var(--type);letter-spacing:.2em;text-transform:uppercase;color:var(--rd);margin-bottom:4px}
+.scroll{margin-top:14px;font:11px var(--type);letter-spacing:.2em;text-transform:uppercase;color:var(--tl);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border-radius:6px;border-top:8px solid var(--rs);padding:28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{margin:0 0 20px;padding:12px 16px;border:1px dashed var(--rd);background:rgba(233,138,156,.15);font:14px/1.5 var(--type);color:#5a2434}
+.big{font-family:var(--head);font-size:clamp(22px,5.6vw,29px);line-height:1.3;color:var(--rd);border-left:4px solid var(--am);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border-radius:6px;border-top:8px solid var(--rs);padding:30px 24px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:130px;color:var(--am);opacity:.2;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:400;font-size:clamp(25px,6vw,32px);line-height:1.18;margin:0 0 20px}
+.q h2 em{display:inline-block;font:11px var(--type);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--cr);background:var(--ink);padding:2px 10px;margin-bottom:10px;border-radius:2px}
+.q h3{font-family:var(--head);font-weight:400;font-size:23px;margin:26px 0 10px;color:var(--rd)}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(255,178,62,.16);border:1px dashed #b97a12;border-radius:4px;font-style:italic;font-size:19px;line-height:1.55}
+.deep b{display:block;font:11px var(--type);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8a5a08;margin-bottom:4px}
+.viz{margin:16px 0 20px;background:var(--deep);color:var(--cr);padding:14px;border-radius:10px;border:1px solid #27454b}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#d9e4e0;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:9.5px var(--type);fill:#a8c2c0;text-anchor:middle}
+.vt3{font:10px var(--type);fill:#a8c2c0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#d9e4e0;border:1px solid rgba(245,236,214,.35);border-radius:3px;padding:6px;font:11px var(--type);cursor:pointer}
+.tabs button.on{background:var(--am);color:var(--night);border-color:var(--am)}
+.tb .A,.tb .B,.tb .C{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B,.tb[data-m="C"] .C{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--am);border:1px solid var(--am);border-radius:3px;padding:10px;font:12.5px var(--type);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--am);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:10px var(--type);letter-spacing:.1em;text-transform:uppercase;color:#a8c2c0}
+.cw{animation:bb 2s ease-in-out infinite}
+@keyframes bb{50%{transform:translateY(-5px)}}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px;color:#fff}
+.sec h2{font-family:var(--head);font-weight:400;font-size:clamp(26px,6vw,34px);margin:0 0 12px;line-height:1.15}
+.sec h2 em{font:12px var(--type);font-style:normal;letter-spacing:.14em;color:var(--am);margin-right:10px}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:6px;background:var(--card);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th{background:var(--ink);color:var(--cr);text-align:left;font:11px var(--type);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(255,178,62,.14)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 310px;overflow:hidden;--lw:0;color:var(--cr);background:linear-gradient(180deg,rgba(11,26,30,0) 0,#091519 140px,#050c0e 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.tunx{position:absolute;left:0;right:0;bottom:0;height:250px;z-index:0}
+.tunx svg{width:100%;height:100%;display:block}
+.finale h2{font-family:var(--head);font-weight:400;font-size:clamp(28px,6.4vw,38px);margin:0 0 20px;line-height:1.15;color:#fff}
+.finale p{margin:0 0 15px;font-size:19px}
+.finale .hl{font-family:var(--head);font-size:clamp(23px,5.4vw,28px);line-height:1.3;color:#fff;border-left:4px solid rgba(255,178,62,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--am);text-shadow:0 0 22px rgba(255,178,62,.6)}
+.after{background:linear-gradient(180deg,#050c0e 0,rgba(11,26,30,0) 340px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:400;font-size:clamp(26px,6vw,34px);margin:10px 0 12px;line-height:1.15;color:#fff}
+.fc{margin:10px 0;border-radius:6px;background:var(--card);color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.35);overflow:hidden}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:20px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:20px var(--type);font-style:normal;color:var(--rd);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:320px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px;border-radius:6px;border-top:6px solid var(--rs);background:var(--card);color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.note b.t{display:block;font:11px var(--type);letter-spacing:.14em;text-transform:uppercase;color:var(--rd);margin-bottom:8px}
+.note p{margin:0 0 12px}.note p:last-child{margin-bottom:0}
+.note p.bg{font:clamp(21px,5vw,26px)/1.3 var(--head);color:var(--rd)}
+.fr{margin:26px 0 0;padding:14px 16px;border:1px dashed rgba(245,236,214,.35);border-radius:4px;color:#d9e4e0;font-size:15.5px;line-height:1.6}
+.fr a{color:var(--am)}
+footer{text-align:center;color:var(--tl);font:11px var(--type);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:17.5px}.q{padding:26px 16px 26px 18px}.q::after{font-size:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}.hand{opacity:1}.rg{transform:translate(-50%,-50%) scale(calc(.3 + var(--i)*.28));opacity:.55}}
+</style>
+</head>
+<body>
+<div class="tp"><div class="tw0"><div class="tf" id="tf"></div></div><div class="rl" id="rlL"></div><div class="rl" id="rlR"></div><span class="pn" id="pn">0%</span></div>
+<div class="bar"><div class="brand">The Perks of Being a Wallflower</div><button id="menuBtn">INDEX ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero" id="hero">
+<div class="tun" id="tun" aria-label="Streetlights rushing past. Tap to change the speed."></div>
+<div class="vig"></div>
+<div class="hand">we are infinite</div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>The Perks of Being a Wallflower<small>(2012)</small></h1>
+<span class="sub">The Philosophy of Loneliness, Trauma, Friendship and Learning to Live</span>
+<div class="cq"><b>Central philosophical question</b>What does it mean to feel alive when you have spent so much of your life merely trying to survive?</div>
+<div class="scroll">↓ tap the lights to change speed · scroll to read</div>
+</div>
+</header>
+
+<main>
+<section class="card">
+<div class="warn">Spoiler warning: This analysis discusses the film's major revelations, including Charlie's childhood trauma.</div>
+<p>There is something unusually intimate about The Perks of Being a Wallflower.</p>
+<p>It is not a story about becoming popular, winning someone's affection or discovering that you were extraordinary all along.</p>
+<p>It is about a boy who watches life happen around him because he does not quite know how to participate in it.</p>
+<p>Charlie is observant, sensitive and thoughtful. He notices things other people overlook. He remembers conversations, pays attention to people's emotions and often understands the pain of others better than he understands his own.</p>
+<p>But there is a contradiction in him.</p>
+<p>He wants to connect with people, yet struggles to let them get close. He wants to make others happy, yet cannot recognise when he himself is suffering. He wants to be loved, yet carries experiences that make intimacy frightening.</p>
+<p>Through Sam, Patrick and their friends, Charlie begins discovering what it means to belong somewhere.</p>
+<p>But the film eventually reveals that his isolation is not simply teenage awkwardness. It is connected to a much deeper trauma that he has not been able to confront.</p>
+<p>The film asks us to consider something important:</p>
+<div class="big">How much of our personality is genuinely who we are, and how much is the version of ourselves we developed to survive what happened to us?</div>
+<p>Let's explore its philosophical ideas.</p>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="sym">
+<h2><em>11</em>Symbolism in the film</h2>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Philosophical meaning</th></tr></thead>
+<tbody>
+<tr><td>The tunnel</td><td>Transition from observing life to participating in it.</td></tr>
+<tr><td>Charlie's letters</td><td>His need to express feelings he cannot easily share with people around him.</td></tr>
+<tr><td>Books</td><td>Self-discovery, reflection and the possibility of finding oneself in someone else's words.</td></tr>
+<tr><td>Music</td><td>Emotional connection and experiences that language cannot always express.</td></tr>
+<tr><td>The Rocky Horror Picture Show</td><td>Self-expression, freedom and finding a community outside conventional expectations.</td></tr>
+<tr><td>The wallflower</td><td>The distance between observing the world and belonging to it.</td></tr>
+<tr><td>The photograph and memories of Aunt Helen</td><td>The relationship between love, memory, guilt and unresolved trauma.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="chars">
+<h2><em>12</em>The philosophical portrait of the characters</h2>
+<div class="tw"><table>
+<thead><tr><th>Character</th><th>Central philosophical theme</th></tr></thead>
+<tbody>
+<tr><td>Charlie</td><td>Trauma, identity, guilt and the struggle to participate in life.</td></tr>
+<tr><td>Sam</td><td>Self-worth, emotional vulnerability and being understood.</td></tr>
+<tr><td>Patrick</td><td>Rejection, identity and the loneliness hidden behind confidence.</td></tr>
+<tr><td>Brad</td><td>Social conformity, fear and the consequences of prejudice.</td></tr>
+<tr><td>Mr. Anderson</td><td>Education, intellectual curiosity and recognising another person's potential.</td></tr>
+<tr><td>Charlie's sister, Candace</td><td>Family responsibility, vulnerability and the need for support.</td></tr>
+<tr><td>Aunt Helen</td><td>The betrayal of trust and the lasting consequences of abuse.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="tunx" aria-hidden="true"><svg viewBox="0 0 600 220" preserveAspectRatio="xMidYMax meet">
+<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb23e" stop-opacity="0"/><stop offset=".5" stop-color="#fff3c8"/><stop offset="1" stop-color="#ffb23e" stop-opacity="0"/></linearGradient></defs>
+<rect x="0" y="40" width="600" height="140" fill="url(#bg1)" id="band" opacity="0"/>
+<polygon id="wl" points="0,0 290,80 290,140 0,220" fill="#050c0e"/>
+<polygon id="wr" points="600,0 310,80 310,140 600,220" fill="#050c0e"/>
+<path id="lp" d="M300 110C330 60 410 60 410 110C410 160 330 160 300 110C270 60 190 60 190 110C190 160 270 160 300 110" fill="none" stroke="#0b1a1e" stroke-width="3.5" stroke-linecap="round"/>
+</svg></div>
+<div class="fin-in">
+<h2>Conclusion. We are infinite, even when life makes us feel small</h2>
+<p>At its heart, The Perks of Being a Wallflower is not really about high school.</p>
+<p>It is about the complicated process of becoming comfortable with your own existence.</p>
+<p>Charlie begins as someone who feels disconnected from the world.</p>
+<p>He watches people, remembers their words and tries to understand their emotions, but struggles to recognise his own needs.</p>
+<p>Through Sam and Patrick, he discovers friendship.</p>
+<p>Through Sam, he begins confronting his insecurities about love.</p>
+<p>Through Patrick, he sees that even confident people can experience rejection and loneliness.</p>
+<p>Through his own memories, he eventually confronts the truth about his childhood.</p>
+<p>And through professional help and the support of people who care about him, he begins to understand that what happened to him was not his fault.</p>
+<p>But perhaps the most important thing about Charlie's journey is that he does not become a different person.</p>
+<p>He remains sensitive.</p>
+<p>He remains thoughtful.</p>
+<p>He remains someone who notices the little things.</p>
+<p>What changes is his relationship with himself and the world around him.</p>
+<p>He begins to understand that being sensitive is not the same as being weak, that being quiet does not mean being unimportant and that his past does not make him undeserving of love.</p>
+<p>There is also a lesson about the people around us.</p>
+<p>We rarely know the full story of another person's life.</p>
+<p>Someone who makes everyone laugh might be desperately lonely.</p>
+<p>Someone who seems distant might be struggling with experiences they cannot explain.</p>
+<p>Someone who appears to have everything might still feel unworthy of affection.</p>
+<p>The film reminds us to approach people with a little more patience and a little less judgment.</p>
+<p>And that brings us back to the tunnel.</p>
+<div class="hl">Charlie is not infinite because his problems have disappeared.</div>
+<div class="hl">He is infinite because, for one brief moment, he is no longer defined by them.</div>
+<div class="hl">He is simply living.</div>
+<p>Perhaps being infinite does not mean living forever or escaping the limitations of life. Perhaps it means finding moments in which we are so genuinely present that we forget to measure our existence by everything that has hurt us.</p>
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>Questions worth thinking about</h2>
+<div class="fc"><button><span>Identity</span><i>+</i></button><div class="a">Are we defined more by what happens to us or by how we respond to it?</div></div>
+<div class="fc"><button><span>Loneliness</span><i>+</i></button><div class="a">Can someone be surrounded by people and still feel completely alone?</div></div>
+<div class="fc"><button><span>Love</span><i>+</i></button><div class="a">Do we sometimes accept unhealthy relationships because they confirm what we already believe about ourselves?</div></div>
+<div class="fc"><button><span>Trauma</span><i>+</i></button><div class="a">How much of our personality is a genuine expression of who we are, and how much is a defence mechanism?</div></div>
+<div class="fc"><button><span>Friendship</span><i>+</i></button><div class="a">Can someone change your life without even realising how much they have helped you?</div></div>
+<div class="fc"><button><span>Self-worth</span><i>+</i></button><div class="a">Why is it sometimes easier to recognise the value of other people than our own?</div></div>
+<div class="fc"><button><span>The tunnel</span><i>+</i></button><div class="a">Are the most meaningful moments in life meaningful because they last, or because they eventually end?</div></div>
+<div class="fc"><button><span>Growing up</span><i>+</i></button><div class="a">Does becoming an adult mean leaving your past behind, or learning how to carry it without allowing it to control you?</div></div>
+<div class="note"><b class="t">My final thought</b>
+<p>There is one distinction I would take away from this film:</p>
+<p class="bg">Being alive and actually feeling alive are not always the same thing.</p>
+<p>Charlie spends much of his life existing around other people without feeling that he truly belongs.</p>
+<p>His journey is about discovering that he does not have to earn the right to exist, that he is not responsible for the harm inflicted upon him and that he deserves to experience life rather than merely observe it.</p>
+<p>And perhaps that is why the film resonates so deeply.</p>
+<p>It does not promise that everything will eventually become perfect.</p>
+<p>It simply reminds us that even after loneliness, mistakes, heartbreak and painful memories, there is still a life waiting to be experienced.</p></div>
+<p class="fr">Further reading and context: The film is based on Stephen Chbosky's novel and was directed by Chbosky himself. Its treatment of trauma, friendship and adolescence is discussed in the <a href="https://britfilms.de/assets/uploads/StudyGuides/BF11/bf_11_perks_of_being_a_wallflower.pdf" target="_blank" rel="noopener">British Film Institute study guide</a> and <a href="https://www.rogerebert.com/reviews/the-perks-of-being-a-wallflower-2012" target="_blank" rel="noopener">Roger Ebert's review</a>.</p>
+</div>
+</section>
+<footer>THE PERKS OF BEING A WALLFLOWER · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const W='#f5ecd6',AM='#ffb23e',RS='#e98a9c',TL='#5fb3ad';
+const S={},B={},V={};
+
+/* 1 behind the glass */
+V.v1=`<div class="viz"><svg viewBox="0 0 300 130"><g>${[0,1,2,3,4,5,6,7].map(i=>`<circle class="cw" style="animation-delay:${i*.18}s" cx="${204+(i%4)*24}" cy="${45+Math.floor(i/4)*36}" r="8" fill="${TL}"/>`).join('')}</g><rect class="gl" x="128" y="10" width="7" height="100" rx="2" fill="rgba(143,200,196,.28)" stroke="${TL}"/><circle class="dt" cx="50" cy="62" r="10" fill="${RS}"/><text class="vt2" x="60" y="126">the sidelines</text><text class="vt2" x="240" y="126">everyone else</text></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>watching</span><span>taking part</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{const x=50+t*130;A($(r,'.dt'),{cx:x,fill:x>135?AM:RS});A($(r,'.gl'),{opacity:x>135?.35:1});cp(r,t<.3?`He observes rather than participates.`:t<.6?`There is a difference between understanding that life is happening and allowing yourself to become part of it.`:`But eventually, life requires participation.`)};
+
+/* 2 facticity and transcendence */
+V.v2=`<div class="viz"><svg viewBox="0 0 300 130"><polygon points="26,96 40,70 64,66 78,88 70,108 38,110" fill="#5a6b69" stroke="#9db0ad" stroke-width="1.5"/><text class="vt2" x="52" y="126">facticity</text><g fill="none" stroke="${AM}" stroke-width="2.4" stroke-linecap="round">${[18,44,70,96,118].map(y=>`<path class="br" d="M78 88C140 88 170 ${y} 262 ${y}"/>`).join('')}</g><text class="vt2" x="228" y="126">transcendence</text></svg><input type="range" class="rng" data-s="v2" value="0"><div class="lab"><span>what happened</span><span>what could come</span></div><small class="cp"></small></div>`;
+S.v2=(t,r)=>{r.querySelectorAll('.br').forEach((p,i)=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-cl(t*1.5-i*.12))});cp(r,t<.25?`It happened to him. He did not choose it.`:t<.75?`But his future does not have to be permanently defined by it.`:`The philosophical point is that what happened to Charlie is part of his history, but it is not proof that he is broken or unworthy of love.`)};
+
+/* 3 the love we think we deserve */
+V.v3=`<div class="viz"><svg viewBox="0 0 300 150"><path d="M50 130A100 100 0 0 1 250 130" fill="none" stroke="${AM}" stroke-width="2" stroke-dasharray="4 5"/><text class="vt2" x="150" y="22">worth</text><path d="M80 130A70 70 0 0 1 220 130" fill="none" stroke="#2c4a4e" stroke-width="9" stroke-linecap="round"/><path class="ar" d="M80 130A70 70 0 0 1 220 130" fill="none" stroke="${RS}" stroke-width="9" stroke-linecap="round"/><line class="nd" x1="150" y1="130" x2="150" y2="42" stroke="${W}" stroke-width="2.5" stroke-linecap="round"/><circle cx="150" cy="130" r="6" fill="${W}"/></svg><input type="range" class="rng" data-s="v3" value="30"><div class="lab"><span>less</span><span>more</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{const a=Math.PI*(1-t);A($(r,'.ar'),{'stroke-dasharray':`${(t*219.9).toFixed(1)} 300`});A($(r,'.nd'),{x2:150+88*Math.cos(a),y2:130-88*Math.sin(a)});cp(r,t<.4?`If someone believes they are undeserving of affection, they may tolerate relationships that reinforce that belief.`:t<.75?`The line is powerful, but it needs a qualification.`:`Nor does someone need to love themselves perfectly before they can receive genuine love.`)};
+
+/* 4 I-It / I-Thou */
+V.v4=`<div class="viz"><div class="tabs"><button class="on" data-m="A">I-It</button><button data-m="B">I-Thou</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="46" cy="60" r="9" fill="${AM}"/>${[0,1,2].map(i=>`<path d="M58 60L186 ${25+i*36}" stroke="${AM}" stroke-width="1" stroke-dasharray="3 4"/><rect x="190" y="${12+i*36}" width="64" height="26" fill="none" stroke="${RS}" stroke-width="2"/><circle cx="222" cy="${25+i*36}" r="4" fill="${W}"/>`).join('')}</svg><small>I-It: Treating another person as an object, a category or a means to an end.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="115" cy="60" r="46" fill="none" stroke="${RS}" stroke-width="2"/><circle cx="185" cy="60" r="46" fill="none" stroke="${TL}" stroke-width="2"/><ellipse cx="150" cy="60" rx="14" ry="38" fill="${AM}" opacity=".3"/><g fill="${W}">${[[92,46],[100,76],[128,58],[112,90],[212,50],[198,80],[172,62],[190,34]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4"/>`).join('')}</g></svg><small>I-Thou: Encountering another person as a complete individual with their own experiences and inner world.</small></div></div></div>`;
+
+/* 5 confidence and what is beneath */
+V.v5=`<div class="viz"><svg viewBox="0 0 300 130"><g class="rp" fill="none" stroke="${AM}" stroke-width="2">${[0,1,2].map(i=>`<circle cx="150" cy="65" r="34"><animate attributeName="r" values="34;84" dur="3s" begin="${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="3s" begin="${i}s" repeatCount="indefinite"/></circle>`).join('')}</g><circle class="sf" cx="150" cy="65" r="34" fill="${AM}"/><circle class="inn" cx="150" cy="65" r="6" fill="${TL}" opacity="0"/><circle class="inr" cx="150" cy="65" r="14" fill="none" stroke="${TL}" stroke-dasharray="2 4" opacity="0"/></svg><button class="btn" data-b="v5" data-t="Look beneath|Look at the surface">Look beneath</button><small class="cp"></small></div>`;
+B.v5=(on,r)=>{A($(r,'.sf'),{opacity:on?.12:1});A($(r,'.rp'),{opacity:on?.15:1});A($(r,'.inn'),{opacity:on?1:0});A($(r,'.inr'),{opacity:on?1:0});cp(r,on?`He is capable of making everyone laugh while privately experiencing rejection and heartbreak.`:`He is expressive, funny, energetic and socially confident.`)};
+
+/* 6 pedestal to equal */
+V.v6=`<div class="viz"><svg viewBox="0 0 300 140"><path d="M20 122H280" stroke="#a8c2c0"/><rect class="pd" x="192" y="42" width="24" height="80" fill="#2c4a4e"/><circle class="sm" cx="204" cy="28" r="12" fill="${AM}"/><circle cx="96" cy="108" r="12" fill="${TL}"/><path class="ey" d="M110 104L190 32" stroke="${W}" stroke-dasharray="3 4" opacity=".6" fill="none"/><text class="vt2" x="96" y="137">Charlie</text><text class="vt2" x="204" y="137">Sam</text></svg><input type="range" class="rng" data-s="v6" value="0"><div class="lab"><span>on a pedestal</span><span>an equal</span></div><small class="cp"></small></div>`;
+S.v6=(t,r)=>{const h=80*(1-t),top=122-h,cy=top-14;A($(r,'.pd'),{y:top,height:Math.max(h,.01)});A($(r,'.sm'),{cy});A($(r,'.ey'),{d:`M110 104L190 ${cy+4}`});cp(r,t<.4?`But there is a danger in idealising someone.`:t<.8?`He loves her, but he does not always know how to approach her as an equal.`:`She is someone who wants to be recognised and understood.`)};
+
+/* 7 feeling versus being */
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M30 70H270" stroke="#a8c2c0" stroke-width="2"/><line class="gp" x1="250" y1="70" x2="250" y2="70" stroke="${W}" stroke-dasharray="3 4" opacity=".6"/><circle cx="250" cy="70" r="11" fill="none" stroke="${RS}" stroke-width="3"/><text class="vt3" x="282" y="92" text-anchor="end">feeling responsible</text><circle class="mv" cx="250" cy="70" r="7" fill="${AM}"/><text class="vt2 ml" x="250" y="46">being responsible</text><text class="vt3" x="30" y="114">no responsibility</text><text class="vt3" x="270" y="114" text-anchor="end">full responsibility</text></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>how it feels</span><span>what is true</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{const x=250-t*200;A($(r,'.mv'),{cx:x});A($(r,'.gp'),{x2:x});A($(r,'.ml'),{x:Math.max(70,x)});cp(r,t<.3?`Because he loved her, he connects her death with his own existence.`:t<.7?`His thinking becomes distorted by guilt.`:`Feeling responsible is not the same as being responsible.`)};
+
+/* 8 clock time and lived time */
+V.v8=`<div class="viz"><svg viewBox="0 0 300 120"><g>${[0,1,2,3,4].map(i=>`<circle class="tk" cx="${40+i*55}" cy="55" r="7" fill="${i===2?AM:W}" style="transform-box:fill-box;transform-origin:center;transition:transform .9s,opacity .9s"/>`).join('')}</g><text class="vt2 tl" x="150" y="112">measurable clock time</text></svg><button class="btn" data-b="v8" data-t="Clock time|Lived time">Clock time</button><small class="cp"></small></div>`;
+B.v8=(on,r)=>{r.querySelectorAll('.tk').forEach((c,i)=>{if(i===2){c.style.transform=on?'scale(6)':'scale(1)';c.style.opacity=on?.9:1}else{c.style.transform=on?'scale(.5)':'scale(1)';c.style.opacity=on?.35:1}});$(r,'.tl').textContent=on?'duration':'measurable clock time';cp(r,on?`The journey lasts only a short time, but emotionally it becomes something enormous.`:`Five minutes can feel painfully long when we are anxious.`)};
+
+/* 9 a world that widens */
+V.v9=`<div class="viz"><svg viewBox="0 0 300 130"><circle class="gc" cx="150" cy="65" r="14" fill="rgba(255,178,62,.1)" stroke="${AM}" stroke-dasharray="3 4" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<circle class="gd" r="5" fill="${i%2?RS:TL}" opacity="0"/>`).join('')}<circle cx="150" cy="65" r="6" fill="${W}"/></svg><input type="range" class="rng" data-s="v9" value="0"><div class="lab"><span>isolation</span><span>participation</span></div><small class="cp"></small></div>`;
+S.v9=(t,r)=>{const R=14+t*48;A($(r,'.gc'),{r:R});r.querySelectorAll('.gd').forEach((d,i)=>{const a=i*Math.PI/3+t*2;A(d,{cx:150+R*.72*Math.cos(a),cy:65+R*.72*Math.sin(a),opacity:cl(t*6-i*.8)})});cp(r,t<.3?`At the beginning, his world is extremely limited by isolation, guilt and emotional distress.`:t<.7?`Gradually, he begins developing friendships, expressing himself and engaging with experiences he previously avoided.`:`It is measured by his increasing ability to participate in his own life.`)};
+
+/* 10 lights, a stone that stays, a wider field */
+const lamps=(cx,cy,R,n)=>Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${AM}" opacity=".18"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="${AM}"/>`}).join('');
+const stone=(x,y,s)=>`<polygon points="${x-8*s},${y+4*s} ${x-4*s},${y-6*s} ${x+5*s},${y-7*s} ${x+9*s},${y+1*s} ${x+5*s},${y+7*s} ${x-5*s},${y+7*s}" fill="#5a6b69" stroke="#9db0ad" stroke-width="1"/>`;
+V.v10=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Friends</button><button data-m="B">Not erased</button><button data-m="C">More than</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="9" fill="${RS}"/>${lamps(150,60,46,5)}</svg><small>Sam and Patrick give him acceptance, companionship and experiences that help him feel connected to life.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="140" cy="56" r="9" fill="${RS}"/>${stone(166,76,1.4)}${lamps(150,60,50,5)}</svg><small>His relationships do not erase what happened to him.</small></div><div class="C"><svg viewBox="0 0 300 120">${Array.from({length:26},(_,i)=>`<circle cx="${14+((i*53)%272)}" cy="${12+((i*37)%96)}" r="${3+(i%3)}" fill="${AM}" opacity="${.45+(i%4)*.14}"/>`).join('')}<circle cx="150" cy="60" r="8" fill="${RS}"/>${stone(176,70,.8)}</svg><small>They help him discover that his life contains more than what happened to him.</small></div></div></div>`;
+
+/* ---------- content ---------- */
+const Q=[
+{t:`The wallflower. Is observing life the same as living it?`,b:[
+`The word wallflower describes someone who remains on the sidelines, observing while others participate.`,
+`Charlie is an almost perfect representation of this idea.`,
+`He attends school, watches people interact and tries to understand the social world around him.`,
+`He is not necessarily uninterested in people. In fact, he desperately wants connection.`,
+`But there is a distance between what he experiences internally and what he allows himself to express.`,
+`He observes rather than participates.`,
+`He listens rather than speaks.`,
+`He remembers rather than acts.`,
+`This raises a philosophical question:`,
+['big',`Can someone understand life deeply without actually allowing themselves to experience it?`],
+['h',`Søren Kierkegaard and the danger of living through observation`],
+`Kierkegaard explored the tension between reflection and lived experience.`,
+`He recognised that human beings can become so absorbed in analysing possibilities that they struggle to make actual commitments.`,
+`We can spend our lives thinking about what we should do, what others might think and what could go wrong.`,
+`But eventually, life requires participation.`,
+`Charlie often seems trapped in this distance.`,
+`He understands other people's emotions, but struggles to express his own. He can recognise that Sam deserves someone who appreciates her, yet cannot easily recognise his own worth.`,
+`He is emotionally perceptive but personally disconnected.`,
+`There is a difference between understanding that life is happening and allowing yourself to become part of it.`,
+['v1'],
+`This does not mean that introversion is a problem. Being quiet, reflective or socially reserved is not inherently unhealthy.`,
+`The problem is when observation becomes a form of emotional withdrawal that prevents someone from forming meaningful connections.`,
+['deep',`You can spend so much time watching life that you forget you are supposed to be living it.`]]},
+
+{t:`Trauma and identity. Are we responsible for the things that happened to us?`,b:[
+`Charlie's behaviour becomes more understandable as the film progresses.`,
+`His loneliness, anxiety, emotional sensitivity and difficulty with intimacy are connected to experiences he has not fully processed.`,
+`The revelation about Aunt Helen changes how we understand many earlier scenes.`,
+`Charlie had been sexually abused by someone he trusted. He had repressed the memory and carried an irrational sense of guilt connected to her death.`,
+`This is an important distinction.`,
+`Charlie believes that he somehow contributed to what happened.`,
+`But he was a child.`,
+`He was not responsible for the abuse, nor was he responsible for the accident that killed his aunt.`,
+['h',`Sigmund Freud and repression`],
+`Freud developed the concept of repression to describe how distressing thoughts and experiences can be excluded from conscious awareness.`,
+`The film uses this idea through Charlie's fragmented memories and eventual recollection.`,
+`However, it is important not to treat the film's portrayal as a universal psychological explanation.`,
+`Trauma does not affect everyone in the same way, and repressed memories are a complicated subject in modern psychology. The film presents one particular fictional experience, not a clinical rule.`,
+['h',`Jean-Paul Sartre and facticity`],
+`Sartre's existentialism offers another useful perspective.`,
+`He distinguishes between:`,
+['ul',[`Facticity: The circumstances and experiences we did not choose.`,`Transcendence: The possibilities through which we shape our future.`]],
+`Charlie's abuse is part of his facticity.`,
+`It happened to him. He did not choose it.`,
+`But his future does not have to be permanently defined by it.`,
+['v2'],
+`This does not mean he can simply decide to stop suffering.`,
+`Healing takes time, support and often professional help.`,
+`The philosophical point is that what happened to Charlie is part of his history, but it is not proof that he is broken or unworthy of love.`,
+['deep',`We should never confuse what someone has experienced with what someone deserves. Being hurt does not make a person responsible for their own suffering.`]]},
+
+{t:`"We accept the love we think we deserve." Self-worth and the relationships we choose`,b:[
+`This is arguably the most famous line in the film:`,
+['big',`"We accept the love we think we deserve."`],
+`It is spoken by Mr. Anderson, Charlie's English teacher, and it captures one of the central ideas of the story.`,
+`Consider Charlie's relationship with Sam.`,
+`He cares deeply about her. He recognises her kindness and sees qualities in her that she struggles to recognise in herself.`,
+`Yet he struggles to express his feelings.`,
+`Part of this is his insecurity, but there is something deeper.`,
+`Charlie does not seem to believe that he is someone who can simply ask for what he wants.`,
+`He is more comfortable helping others than allowing himself to be emotionally vulnerable.`,
+['h',`Erich Fromm and the art of loving`],
+`In The Art of Loving, Erich Fromm argues that love is not merely an emotion or an experience that happens to us.`,
+`Mature love involves four elements:`,
+['ul',[`Care.`,`Responsibility.`,`Respect.`,`Knowledge.`]],
+`Love requires recognising another person as an individual, not simply as someone who fulfils our emotional needs.`,
+`But the film also raises an uncomfortable question about self-worth.`,
+`If someone believes they are undeserving of affection, they may tolerate relationships that reinforce that belief.`,
+`They may accept neglect, dishonesty or emotional unavailability because those experiences feel familiar.`,
+['v3'],
+`The line is powerful, but it needs a qualification.`,
+`People do not always choose unhealthy relationships because they consciously believe they deserve poor treatment. Circumstances, attachment patterns, manipulation and limited experience can all influence those choices.`,
+`Nor does someone need to love themselves perfectly before they can receive genuine love.`,
+['h',`Sam's own struggle`],
+`Sam is not simply the person who teaches Charlie to love himself.`,
+`She has her own insecurities, especially concerning her past relationships and her tendency to accept less than she deserves.`,
+`Her relationship with Craig demonstrates that someone can appear confident while privately struggling with self-respect.`,
+`Both characters need to recognise that affection should not require them to abandon their own worth.`,
+['deep',`The way we understand our own worth can influence the treatment we tolerate, but our worth is not determined by how other people treat us.`]]},
+
+{t:`Friendship. Sometimes being understood is more important than being advised`,b:[
+`Before meeting Sam and Patrick, Charlie is largely isolated.`,
+`He has a family, but he does not have a community in which he feels completely comfortable.`,
+`When Patrick invites him to sit with him and Sam, something changes.`,
+`For perhaps the first time, Charlie is included without having to prove that he deserves to be there.`,
+`Patrick jokes with him. Sam listens to him. Their friends make space for him.`,
+`They do not demand that he become someone else.`,
+['h',`Martin Buber and the I-Thou relationship`],
+`Martin Buber distinguishes between two ways of relating to others.`,
+`I-It: Treating another person as an object, a category or a means to an end.`,
+`I-Thou: Encountering another person as a complete individual with their own experiences and inner world.`,
+['v4'],
+`Charlie's friendship with Patrick and Sam contains elements of this second relationship.`,
+`They do not see him merely as the quiet, awkward freshman.`,
+`They become interested in who he actually is.`,
+`And Charlie gradually begins to see them beyond their social reputations.`,
+`Patrick, for example, is not simply the funny, confident friend. He is someone dealing with rejection, secrecy and emotional pain.`,
+`Sam is not simply the girl Charlie loves. She is a person with her own history, mistakes and aspirations.`,
+['h',`Aristotle and virtuous friendship`],
+`Aristotle believed that the highest form of friendship involves wishing the other person well for their own sake.`,
+`This is different from friendships based purely on entertainment or convenience.`,
+`The group provides Charlie with something he desperately needs: the experience of being accepted without having to perform a particular identity.`,
+`However, the film also avoids presenting friendship as a magical cure.`,
+`Charlie's friends help him, but they cannot resolve his trauma for him.`,
+`Their support creates an environment in which he can begin confronting it.`,
+['deep',`Sometimes the first step toward becoming yourself is finding people around whom you do not have to pretend to be someone else.`]]},
+
+{t:`Patrick. The loneliness hidden behind confidence`,b:[
+`Patrick is one of the most interesting characters because he initially appears to be the opposite of Charlie.`,
+`He is expressive, funny, energetic and socially confident.`,
+`He seems comfortable with himself.`,
+`But his relationship with Brad reveals another reality.`,
+`Brad and Patrick have a romantic relationship that Brad keeps secret because he fears his father's reaction and the social consequences of being openly gay.`,
+`When Brad's father discovers the relationship, Brad is physically assaulted.`,
+`At school, Brad subsequently denies his connection with Patrick and participates in humiliating him.`,
+`Patrick is left dealing with the emotional consequences of being rejected by someone he genuinely cares about.`,
+['h',`Sartre and the pressure of social identity`],
+`Sartre's existentialism explores the tension between our freedom to define ourselves and the expectations imposed by society.`,
+`Brad is trapped between his private identity and the public identity he believes he must perform.`,
+`He attempts to preserve social acceptance by denying part of himself.`,
+`This can be understood through Sartre's concept of bad faith.`,
+`Bad faith occurs when someone denies their freedom or responsibility by pretending that they are merely the role society expects them to play.`,
+`Brad's circumstances are genuinely dangerous, so his fear should not be dismissed. His father has demonstrated that rejection can have physical consequences.`,
+`But the film shows the damage caused when prejudice forces someone to conceal their identity.`,
+`Patrick, meanwhile, is forced to confront the difference between being accepted publicly and being loved privately.`,
+['h',`The danger of appearing strong`],
+`Patrick's humour and confidence do not make him immune to emotional pain.`,
+`He is capable of making everyone laugh while privately experiencing rejection and heartbreak.`,
+['v5'],
+`This is a reminder that visible confidence and emotional well-being are not the same thing.`,
+['deep',`Sometimes the people who appear most comfortable in their own skin are also carrying experiences they cannot easily show the world.`]]},
+
+{t:`Sam. The difference between being loved and being truly seen`,b:[
+`Sam is particularly important because Charlie initially sees her almost as an ideal.`,
+`He admires her kindness, her openness and the way she makes him feel included.`,
+`But there is a danger in idealising someone.`,
+`When we fall in love with an image of another person, we can overlook the fact that they have their own insecurities, flaws and independent lives.`,
+['h',`Simone de Beauvoir and the freedom of others`],
+`Simone de Beauvoir's existential philosophy emphasises that other people are not objects within our personal stories.`,
+`They are independent beings with their own freedom.`,
+`Genuine relationships require recognising that independence.`,
+`Charlie initially struggles with this because he places Sam on a pedestal.`,
+`He loves her, but he does not always know how to approach her as an equal.`,
+['v6'],
+`The film becomes more meaningful when Sam begins to share her own insecurities and asks Charlie why he never asked her out.`,
+`She is not merely someone waiting to be loved.`,
+`She is someone who wants to be recognised and understood.`,
+['h',`The importance of timing`],
+`Charlie and Sam also demonstrate that affection does not automatically create a successful relationship.`,
+`Their feelings develop at different times.`,
+`Sam is older, has her own romantic history and is preparing to leave for university.`,
+`Their relationship is shaped by circumstances that neither can completely control.`,
+['deep',`Loving someone means recognising the person they actually are, not just the person you have imagined them to be.`]]},
+
+{t:`Guilt. Why do we sometimes blame ourselves for things we could never have controlled?`,b:[
+`One of the most devastating parts of Charlie's story is his belief that he somehow caused Aunt Helen's death.`,
+`He remembers that she was travelling to bring him a birthday present when she died.`,
+`Because he loved her, he connects her death with his own existence.`,
+`His thinking becomes distorted by guilt.`,
+`He believes that perhaps he wanted her gone, and that this somehow makes him responsible.`,
+`But there is an important philosophical distinction here.`,
+`Feeling responsible is not the same as being responsible.`,
+['v7'],
+['h',`The Stoics and the limits of control`],
+`Epictetus, a Stoic philosopher, distinguishes between what is within our control and what is not.`,
+`Our judgments, intentions and choices belong to us.`,
+`But many external events do not.`,
+`Charlie could not control the accident that killed his aunt.`,
+`He could not control her abusive behaviour.`,
+`He was a child without the knowledge or power to understand what was happening.`,
+`His guilt arises partly because he attempts to create a sense of control over something that was never his responsibility.`,
+`This is a psychologically understandable response, but it is not a truthful account of what happened.`,
+['h',`Responsibility versus self-punishment`],
+`There is another important distinction.`,
+`Taking responsibility for our actual actions can help us grow.`,
+`Punishing ourselves for events beyond our control does not create accountability. It creates unnecessary suffering.`,
+`Charlie needs to understand that he was a victim of abuse, not a participant in it.`,
+`And this is perhaps one of the film's most important messages.`,
+['deep',`Not every painful event needs someone to blame, and not every feeling of guilt is evidence of wrongdoing.`]]},
+
+{t:`The tunnel scene. What does it mean to feel infinite?`,b:[
+`The tunnel scene is arguably the emotional centre of the film.`,
+`Charlie, Sam and Patrick are driving through a tunnel with David Bowie's Heroes playing.`,
+`Sam stands in the back of the truck, arms extended, embracing the moment.`,
+`Charlie watches her.`,
+`For a brief period, he experiences something he has struggled to find throughout his life.`,
+`He feels completely present.`,
+`He is not thinking about his past, worrying about his future or analysing how other people perceive him.`,
+`He is simply alive.`,
+`This is where the film's famous expression, "We are infinite", becomes meaningful.`,
+['h',`Henri Bergson and lived time`],
+`The philosopher Henri Bergson distinguished between measurable clock time and duration, the subjective experience of time as we live it.`,
+`Five minutes can feel painfully long when we are anxious.`,
+`An entire evening can disappear when we are happy and absorbed in something meaningful.`,
+`Our experience of time is not merely numerical.`,
+`The tunnel scene captures this idea.`,
+`The journey lasts only a short time, but emotionally it becomes something enormous.`,
+`Charlie experiences a moment that seems to exist outside his ordinary worries.`,
+['v8'],
+['h',`Martin Heidegger and being-in-the-world`],
+`Heidegger's philosophy also offers an interesting connection.`,
+`Human existence is not simply about thinking from a distance.`,
+`We are always involved in the world through relationships, activities and experiences.`,
+`Charlie often exists as an observer of life.`,
+`But in the tunnel, he becomes fully involved in the experience.`,
+`He stops watching other people live.`,
+`He participates.`,
+['h',`Is infinity really about happiness?`],
+`Not necessarily.`,
+`The word "infinite" should not be interpreted as permanent happiness or freedom from suffering.`,
+`The moment is temporary.`,
+`The friends will graduate, separate and move into different stages of their lives.`,
+`What makes it meaningful is precisely that it cannot last forever.`,
+['deep',`Sometimes a moment feels infinite not because it lasts forever, but because, for once, you are completely present within it.`]]},
+
+{t:`Growing up. Why becoming an adult does not mean having everything figured out`,b:[
+`The film is a coming-of-age story, but it offers a more complicated understanding of growing up than simply becoming confident or independent.`,
+`Charlie does not suddenly become a completely different person.`,
+`He does not discover a secret talent that solves all his problems.`,
+`He does not emerge from his experiences with perfect emotional clarity.`,
+`Instead, he begins understanding himself.`,
+['h',`Aristotle and human flourishing`],
+`Aristotle uses the concept of eudaimonia, often translated as flourishing or living well.`,
+`Eudaimonia is not simply pleasure or temporary happiness.`,
+`It involves developing one's abilities, cultivating virtue and participating in meaningful relationships.`,
+`Charlie's development can be understood through this idea.`,
+`At the beginning, his world is extremely limited by isolation, guilt and emotional distress.`,
+`Gradually, he begins developing friendships, expressing himself and engaging with experiences he previously avoided.`,
+`His growth is not measured by popularity or romantic success.`,
+`It is measured by his increasing ability to participate in his own life.`,
+['v9'],
+['h',`The uncomfortable reality of growing up`],
+`There is another important lesson here.`,
+`Growing up does not mean becoming immune to pain.`,
+`It means developing a greater understanding of yourself and learning how to respond to difficult experiences.`,
+`Charlie's final moments suggest possibility rather than completion.`,
+`His story is not finished.`,
+`And that is precisely what makes the ending meaningful.`,
+['deep',`Maturity is not having all the answers. It is becoming willing to face the questions you once avoided.`]]},
+
+{t:`The people who save us cannot do all the healing for us`,b:[
+`It would be easy to interpret the film as a story in which friendship and love save Charlie.`,
+`But that interpretation is incomplete.`,
+`Sam and Patrick give him acceptance, companionship and experiences that help him feel connected to life.`,
+`Yet his trauma eventually requires more than friendship.`,
+`When his memories resurface, Charlie experiences a serious psychological crisis and receives professional care.`,
+`This is important because the film does not ultimately suggest that a romantic relationship can cure psychological trauma.`,
+['h',`Viktor Frankl and meaning`],
+`In Man's Search for Meaning, Viktor Frankl explores how people can find meaning even under extremely difficult circumstances.`,
+`He identifies relationships, purposeful activity and the attitude we take toward unavoidable suffering as possible sources of meaning.`,
+`Charlie's friendships give him reasons to participate in life again.`,
+`His relationships do not erase what happened to him.`,
+`They help him discover that his life contains more than what happened to him.`,
+['v10'],
+`There is also a crucial qualification to Frankl's philosophy.`,
+`Finding meaning in suffering does not mean suffering is inherently valuable or necessary.`,
+`Charlie did not need to be abused to become thoughtful, compassionate or emotionally perceptive.`,
+`His trauma was something that happened to him, not something that needed to happen for his character to develop.`,
+['deep',`Other people can help us find our way back to life, but genuine healing also requires confronting what has been hurting us.`]]}
+];
+
+/* ---------- render ---------- */
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>The ten parts</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Part ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#sym"><span>11</span>Symbolism in the film</a><a href="#chars"><span>12</span>The philosophical portrait of the characters</a><a href="#finale"><span>✦</span>We are infinite, even when life makes us feel small</a><a href="#fq"><span>?</span>Questions worth thinking about</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* hero: streetlights rushing past */
+const tun=document.getElementById('tun'),hero=document.getElementById('hero');
+for(let i=0;i<9;i++){const d=document.createElement('div');d.className='rg';d.style.setProperty('--i',i);tun.appendChild(d)}
+tun.onclick=()=>hero.classList.toggle('fast');
+
+/* finale: tunnel opens, loop draws itself */
+const fin=document.getElementById('finale'),wl=document.getElementById('wl'),wr=document.getElementById('wr'),band=document.getElementById('band'),lp=document.getElementById('lp');
+const LL=lp.getTotalLength();lp.style.strokeDasharray=LL;lp.style.strokeDashoffset=LL;
+
+/* progress: tape */
+const tf=document.getElementById('tf'),pn=document.getElementById('pn'),rlL=document.getElementById('rlL'),rlR=document.getElementById('rlR');
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+tf.style.width=(sp*100)+'%';pn.textContent=Math.round(sp*100)+'%';
+const a=24-12*sp,b=12+12*sp;
+rlL.style.width=rlL.style.height=a+'px';rlR.style.width=rlR.style.height=b+'px';
+rlL.style.transform=`translateY(-50%) rotate(${-sp*1440}deg)`;rlR.style.transform=`translateY(-50%) rotate(${-sp*1440}deg)`;
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.8));
+fin.style.setProperty('--lw',w.toFixed(2));
+const xi=290-cl((w-.1)*1.3)*270;
+wl.setAttribute('points',`0,0 ${xi},80 ${xi},140 0,220`);
+wr.setAttribute('points',`600,0 ${600-xi},80 ${600-xi},140 600,220`);
+band.setAttribute('opacity',cl(w*3).toFixed(2));
+lp.style.strokeDashoffset=LL*(1-cl((w-.55)*2.2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pursuit of Happyness (2006) — The Price of Hope, the Meaning of Success, and the Dignity of Struggle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe2; --paper:#fffdf5; --ink:#17150f; --muted:#615c4c; --mar:#f4b400; --blue:#1f4fd8; --red:#d8452f; --line:#d9d1ba;
+  --head:'Oswald',Impact,sans-serif; --serif:'Source Serif 4',Georgia,serif; --mono:'IBM Plex Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.75;-webkit-font-smoothing:antialiased;background:var(--bg)}
+.tt{position:fixed;top:0;left:0;right:0;height:30px;z-index:60;background:var(--ink);color:var(--paper);display:flex;align-items:center;gap:10px;padding:0 12px;font:600 11px var(--mono);letter-spacing:.05em}
+.tt .trk{position:relative;flex:1;height:6px;background:rgba(255,255,255,.2);border-radius:3px}
+.tt .fl{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--mar);border-radius:3px}
+.tt .tk{position:absolute;top:-3px;width:2px;height:12px;background:rgba(255,255,255,.55)}
+.tt .mk{position:absolute;top:-4px;left:0;width:12px;height:14px;margin-left:-6px;background:var(--blue);border:2px solid var(--paper);border-radius:3px}
+.tt .cl{min-width:76px;color:var(--mar)}
+.tt .of{color:var(--paper);opacity:.7}
+.bar{position:fixed;top:30px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(244,239,226,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink)}
+.brand{font:700 17px var(--head);letter-spacing:.02em;text-transform:uppercase}
+.bar button{background:var(--mar);color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:3px 16px;font:600 14px var(--head);letter-spacing:.04em;cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:var(--paper);border-left:2px solid var(--ink);z-index:70;transform:translateX(100%);transition:transform .3s;padding:96px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:8px;font-size:16px;line-height:1.4}
+.drawer a:hover{background:rgba(244,180,0,.25);color:var(--ink)}
+.drawer a span{font:700 14px var(--mono);color:var(--blue);margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(23,21,15,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:130px 22px 50px;background:linear-gradient(180deg,#ffe9a0 0%,#fff3c9 40%,var(--bg) 100%)}
+.sun{position:absolute;left:50%;bottom:62px;width:min(340px,70vw);height:min(340px,70vw);margin-left:calc(min(340px,70vw)/-2);border-radius:50%;background:radial-gradient(circle,#ffd24a 0,#f4b400 55%,rgba(244,180,0,.2) 72%,rgba(244,180,0,0) 74%);animation:up 5s ease-out both}
+@keyframes up{from{transform:translateY(140px);opacity:.3}}
+.sky{position:absolute;left:0;right:0;bottom:0;height:190px}
+.sky svg{width:100%;height:100%;display:block}
+.win{animation:tw 4s steps(1) infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+.puz{position:absolute;right:18px;top:92px;display:grid;grid-template-columns:repeat(3,26px);gap:3px;padding:5px;background:var(--ink);border-radius:8px;transform:rotate(6deg)}
+.puz i{display:block;width:26px;height:26px;border-radius:3px;background:var(--c);transition:background .5s}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%;z-index:5}
+.lt{display:inline-block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--paper);background:var(--ink);padding:3px 12px;border-radius:4px}
+.hero h1{font-family:var(--head);font-weight:700;text-transform:uppercase;font-size:clamp(40px,11.5vw,86px);line-height:1;margin:16px 0 12px;letter-spacing:.01em;animation:rise 1.6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.hero .sub{display:block;font:600 clamp(15px,3.8vw,19px)/1.5 var(--serif);color:#3b372a;max-width:620px;animation:rise 1.6s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border:2px solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--mar);font:600 clamp(16.5px,4.1vw,21px)/1.5 var(--serif);max-width:640px;animation:rise 1.6s .8s ease-out both}
+.cq b{display:block;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.scroll{margin-top:16px;font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.warn{margin:30px 0 0;padding:10px 16px;border:2px dashed var(--ink);background:rgba(244,180,0,.2);font-size:15px}
+.warn b{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.intro{padding:34px 0 10px}
+.intro p{font-size:19px;margin:0 0 16px}
+.intro .big{font-family:var(--head);font-weight:600;font-size:clamp(22px,5vw,30px);line-height:1.3;border-left:6px solid var(--mar);padding-left:16px;margin:26px 0}
+.q{margin:46px 0;background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--mar);padding:30px 24px;position:relative;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:130px;font-weight:700;color:rgba(244,180,0,.22);line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:600;font-size:clamp(25px,5.8vw,34px);line-height:1.15;margin:0 0 20px;letter-spacing:.005em}
+.q h2 em{display:inline-block;font:600 11px var(--mono);font-style:normal;letter-spacing:.16em;text-transform:uppercase;background:var(--blue);color:#fff;padding:2px 10px;border-radius:3px;margin-bottom:10px}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.q blockquote{margin:18px 0;padding:14px 18px;border-left:6px solid var(--blue);background:rgba(31,79,216,.07);font-style:italic;font-size:20px}
+.deep{margin:24px 0 4px;padding:16px 18px;background:var(--mar);border:2px solid var(--ink);font-family:var(--head);font-weight:500;font-size:21px;line-height:1.35}
+.deep b{display:block;font:600 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+/* visuals */
+.viz{margin:16px 0 20px;background:#fff;border:2px solid var(--ink);padding:14px}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:var(--muted);font-size:15px;margin-top:8px;line-height:1.5}
+.vt{font:600 11.5px var(--head);fill:var(--ink);text-anchor:middle;letter-spacing:.02em}
+.vt2{font:600 10px var(--mono);fill:var(--muted);text-anchor:middle}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:6px 6px;font:600 13px var(--head);letter-spacing:.04em;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--mar)}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .6s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:var(--ink);color:var(--mar);border:0;border-radius:999px;padding:10px;font:600 14px var(--head);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--blue);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.tl{background:var(--paper);border:2px solid var(--ink);padding:12px 6px;font:600 15px var(--head);letter-spacing:.04em;cursor:pointer;text-transform:uppercase}
+.tl.on{background:var(--mar)}
+.dt{transition:opacity .9s,fill .9s}
+/* sections */
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--head);font-weight:600;font-size:clamp(26px,6vw,38px);margin:0 0 10px;line-height:1.15}
+.sec h2 span{background:linear-gradient(transparent 58%,rgba(244,180,0,.7) 58%)}
+.tw{overflow-x:auto;margin:14px 0 18px;border:2px solid var(--ink);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th{background:var(--ink);color:var(--mar);text-align:left;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(244,180,0,.18)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--paper);border:2px solid var(--ink);padding:18px;text-align:center;transition:transform .3s,box-shadow .3s;box-shadow:4px 4px 0 var(--mar)}
+.sym:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--mar)}
+.sym svg{width:84px;height:84px;margin-bottom:6px}
+.sym h3{font:600 22px var(--head);margin:0 0 6px;color:var(--blue)}
+.sym p{margin:0;font-size:15.5px;color:var(--muted);line-height:1.6}
+/* finale */
+.finale{position:relative;margin-top:80px;padding:90px 22px 170px;overflow:hidden;background:linear-gradient(180deg,var(--bg),#fff0bd 60%,#ffd96b)}
+.finale .sun2{position:absolute;left:50%;bottom:-320px;width:min(620px,140vw);height:min(620px,140vw);margin-left:calc(min(620px,140vw)/-2);border-radius:50%;background:radial-gradient(circle,#fff7d6 0,#ffd24a 30%,rgba(244,180,0,.45) 55%,rgba(244,180,0,0) 70%);transform:translateY(var(--sy,0));pointer-events:none}
+.finale .fin-in{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.finale h2{font-family:var(--head);font-weight:600;font-size:clamp(26px,6vw,38px);margin:0 0 20px;line-height:1.15}
+.finale p{margin:0 0 15px;font-size:19px}
+.finale .hl{font-family:var(--head);font-weight:500;font-size:24px;line-height:1.5;margin:26px 0;padding:0}
+.finale .hl span{background:linear-gradient(transparent 55%,rgba(244,180,0,.9) 55%) no-repeat;background-size:0 100%;transition:background-size 1.5s}
+.finale .hl.lit span{background-size:100% 100%}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--paper);border:2px solid var(--ink);padding:16px 18px 16px 62px;position:relative;cursor:pointer;transition:all .25s}
+.fc.open{background:var(--mar);box-shadow:4px 4px 0 var(--ink)}
+.fc i{position:absolute;left:12px;top:11px;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;font:700 16px var(--head);font-style:normal;display:grid;place-items:center;background:#fff}
+.fc.open i{background:var(--ink);color:var(--mar)}
+.fin{margin:34px 0 0;padding:26px 22px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--blue);background:var(--paper);font-size:19.5px;line-height:1.7;text-align:center}
+.fin p{margin:0 0 12px}.fin p:first-child{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
+.fin p:last-child{margin:0;font-weight:600}
+footer{text-align:center;color:var(--muted);font:600 12px var(--mono);letter-spacing:.12em;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:17px}.q{padding:26px 16px 26px 18px}.q::after{font-size:92px}.puz{grid-template-columns:repeat(3,20px);top:88px;right:12px}.puz i{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl span{background-size:100% 100%}}
+</style>
+</head>
+<body>
+<div class="tt"><span class="cl" id="clk">5:00 AM</span><div class="trk" id="trk"><div class="fl" id="dfl"></div><div class="mk" id="dpr"></div></div><span class="of">THE OFFER</span></div>
+<div class="bar"><div class="brand">The Pursuit of Happyness</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+  <div class="puz" id="puz" aria-hidden="true"></div>
+  <div class="sun"></div>
+  <div class="sky"><svg viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 190V120h22V90h26v40h18V60h30v70h16V100h24V70h20v60h18V40h34v90h16V90h24v40h20V76h28v54h18V108h22v82z" fill="#17150f"/>
+    <g fill="#f4b400"><rect class="win" x="76" y="74" width="6" height="8"/><rect class="win" style="animation-delay:-1s" x="86" y="92" width="6" height="8"/><rect class="win" style="animation-delay:-2s" x="214" y="56" width="6" height="8"/><rect class="win" style="animation-delay:-3s" x="224" y="80" width="6" height="8"/><rect class="win" style="animation-delay:-.5s" x="130" y="84" width="6" height="8"/><rect class="win" style="animation-delay:-2.5s" x="312" y="92" width="6" height="8"/><rect class="win" style="animation-delay:-1.5s" x="28" y="108" width="6" height="8"/><rect class="win" style="animation-delay:-3.5s" x="272" y="110" width="6" height="8"/></g>
+  </svg></div>
+  <div class="in">
+    <span class="lt">A philosophical reading guide</span>
+    <h1>The Pursuit of Happyness</h1>
+    <span class="sub">(2006): The Price of Hope, the Meaning of Success, and the Dignity of Struggle</span>
+    <div class="cq"><b>Central question</b>If life keeps taking away your reasons to believe in tomorrow, what gives you the strength to keep moving forward?</div>
+    <div class="scroll">↓ start the day</div>
+  </div>
+</header>
+
+<main>
+<div class="warn"><b>Spoilers</b>Spoilers ahead.</div>
+<section class="intro">
+  <p>The Pursuit of Happyness, starring Will Smith, is often described as an inspirational film about persistence and success. But that description only captures part of its meaning.</p>
+  <p>At its heart, the film is about a man trying to preserve his dignity while poverty repeatedly threatens to take it away. It explores fatherhood, ambition, inequality, hope, sacrifice and the difference between being successful and living a meaningful life.</p>
+  <p>Chris Gardner does not simply want to become wealthy. He wants to escape a life in which every day is governed by uncertainty. He wants to provide security for his son, Christopher, and prove that his circumstances do not have to determine his future.</p>
+  <p>But there is a difficult question beneath the inspirational narrative:</p>
+  <div class="big">Does perseverance guarantee success, or do we sometimes celebrate the survivors while overlooking everyone who struggled just as hard and never made it?</div>
+  <p>Let's examine the philosophical questions the film raises.</p>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec" id="symbols">
+  <h2>The symbolism <span>of the film</span></h2>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><g stroke="#17150f" stroke-width="2"><rect x="14" y="14" width="16" height="16" fill="#f4b400"/><rect x="32" y="14" width="16" height="16" fill="#1f4fd8"/><rect x="50" y="14" width="16" height="16" fill="#d8452f"/><rect x="14" y="32" width="16" height="16" fill="#f4b400"/><rect x="32" y="32" width="16" height="16" fill="#f4b400"/><rect x="50" y="32" width="16" height="16" fill="#1f4fd8"/><rect x="14" y="50" width="16" height="16" fill="#2f9a5b"/><rect x="32" y="50" width="16" height="16" fill="#f4b400"/><rect x="50" y="50" width="16" height="16" fill="#f4b400"/></g></svg><h3>The Rubik's Cube</h3><p>Represents intelligence, patience and problem-solving. Chris sees possibilities where others might see an impossible puzzle. It also becomes a way of demonstrating his abilities to someone who can offer him an opportunity.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="20" y="10" width="40" height="62" fill="none" stroke="#17150f" stroke-width="3"/><circle cx="52" cy="42" r="3" fill="#17150f"/><rect x="45" y="30" width="12" height="9" rx="2" fill="#f4b400" stroke="#17150f" stroke-width="2"/><circle cx="32" cy="60" r="3" fill="#f4b400"/></svg><h3>The bathroom shelter</h3><p>Represents the painful contrast between a father's desire to protect his child and his inability to provide a safe home. It is one of the film's clearest images of vulnerability and dignity.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="10" y="38" width="60" height="20" rx="3" fill="none" stroke="#17150f" stroke-width="3"/><path d="M10 28h60" stroke="#1f4fd8" stroke-width="3" stroke-dasharray="3 4"/><rect x="26" y="58" width="6" height="12" fill="#17150f"/><rect x="48" y="58" width="6" height="12" fill="#17150f"/></svg><h3>The bone-density scanners</h3><p>Represent Chris's initial attempt to improve his life through entrepreneurship. They also symbolise the danger of investing in an opportunity without fully understanding its economic realities.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><circle cx="30" cy="46" r="16" fill="#f4b400" stroke="#17150f" stroke-width="3"/><circle cx="58" cy="56" r="9" fill="#1f4fd8" stroke="#17150f" stroke-width="3"/></svg><h3>Christopher</h3><p>Represents more than responsibility. He is the person who gives Chris's ambition its emotional meaning. His presence reminds us that success is not only an individual achievement.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><g fill="#c9c2aa"><circle cx="12" cy="30" r="5"/><circle cx="26" cy="46" r="5"/><circle cx="40" cy="28" r="5"/><circle cx="54" cy="48" r="5"/><circle cx="68" cy="32" r="5"/><circle cx="20" cy="62" r="5"/><circle cx="48" cy="66" r="5"/></g><path d="M8 44C24 44 40 40 70 40" stroke="#17150f" stroke-width="2" stroke-dasharray="3 5" fill="none"/><circle cx="62" cy="40" r="8" fill="#f4b400" stroke="#17150f" stroke-width="3"/></svg><h3>The final walk</h3><p>Represents relief, recognition and the emotional release of someone who has spent a long time fighting for stability. The crowd's indifference makes the moment feel personal rather than theatrical.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Philosophical connections <span>at a glance</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Philosopher / Concept</th><th>Connection to the film</th></tr></thead>
+  <tbody>
+  <tr><td>Aristotle</td><td>Happiness as human flourishing, not simply wealth</td></tr>
+  <tr><td>Albert Camus</td><td>Continuing to act without guarantees</td></tr>
+  <tr><td>Viktor Frankl</td><td>Finding meaning through purpose and relationships</td></tr>
+  <tr><td>Immanuel Kant</td><td>Human dignity is independent of economic status</td></tr>
+  <tr><td>John Rawls</td><td>Unequal opportunities and social justice</td></tr>
+  <tr><td>Erich Fromm</td><td>Love expressed through care and responsibility</td></tr>
+  <tr><td>Epictetus</td><td>Distinguishing personal agency from external circumstances</td></tr>
+  <tr><td>Simone de Beauvoir</td><td>Freedom, responsibility and sacrifice</td></tr>
+  <tr><td>Pierre Bourdieu</td><td>Social and cultural capital</td></tr>
+  <tr><td>Survivorship bias</td><td>Why one success story cannot prove a universal formula</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+
+<section class="finale" id="finale">
+  <div class="sun2" id="sun"></div>
+  <div class="fin-in">
+  <h2>The deeper meaning: <span style="background:linear-gradient(transparent 58%,rgba(255,255,255,.7) 58%)">What is the pursuit really about?</span></h2>
+  <p>There is a tendency to interpret The Pursuit of Happyness as a film about never giving up.</p>
+  <p>But I think that interpretation is too simple.</p>
+  <p>Chris's story is not meaningful merely because he refuses to quit. It is meaningful because we understand what he is trying to preserve.</p>
+  <p>He wants his son to have a childhood that is not entirely defined by financial hardship. He wants the freedom to make decisions without constantly calculating how much survival will cost. He wants to become someone who can provide stability rather than merely promise it.</p>
+  <p>His pursuit is therefore both personal and relational.</p>
+  <p>He is trying to build a better life for himself, but he is also trying to create a better world for someone he loves.</p>
+  <p>And yet, the film's most important lesson may be something that its inspirational reputation sometimes obscures:</p>
+  <div class="hl"><span>Not everyone who fails to escape poverty has failed to work hard enough.</span></div>
+  <p>Chris deserves recognition for his determination. But people who never receive his opportunity deserve dignity and compassion too.</p>
+  <p>We should admire perseverance without turning it into an excuse to ignore inequality.</p>
+  <div class="hl"><span>The pursuit of happiness is deeply personal, but the conditions that make happiness possible are also social.</span></div>
+  </div>
+</section>
+
+<main>
+<section class="sec">
+  <h2>Questions worth <span>reflecting on</span></h2>
+  <p style="color:var(--muted)">Tap a card to mark the questions you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="fin">
+    <p>One final thought:</p>
+    <p>Perhaps happiness is not a destination waiting at the end of a difficult road. Perhaps it is the possibility of living without constantly having to fight for the things that make life worth living.</p>
+    <p>Chris spent years pursuing a future in which his son could feel safe.</p>
+    <p>And in the end, the most meaningful part of his success was not the job he received.</p>
+    <p>It was that he could finally begin building the life he had been trying to give his son all along.</p>
+  </div>
+</section>
+</main>
+<footer>THE PURSUIT OF HAPPYNESS · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const FLOUR=`<div class="viz"><svg viewBox="0 0 300 130"><g id="fg"></g><circle cx="150" cy="102" r="9" fill="#f4b400" stroke="#17150f" stroke-width="2"/><text class="vt2" x="150" y="126">money</text></svg><input type="range" class="rng" id="fr" min="0" max="100" value="0"><div class="lab"><span>money alone</span><span>what it represents</span></div><small id="fcp">Initially, happiness appears to mean financial security.</small></div>`;
+const PATHS=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Same effort</button><button data-m="B">Different doors</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><text class="vt2" x="20" y="24" style="text-anchor:start">effort</text><rect x="70" y="14" width="210" height="14" fill="#f4b400" stroke="#17150f" stroke-width="2"/><text class="vt2" x="20" y="64" style="text-anchor:start">effort</text><rect x="70" y="54" width="210" height="14" fill="#f4b400" stroke="#17150f" stroke-width="2"/><text class="vt2" x="150" y="104">equal discipline, equal sacrifice</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="24" cy="30" r="7" fill="#17150f"/><path d="M34 30h110" stroke="#17150f" stroke-width="2"/><rect x="150" y="14" width="12" height="32" fill="none" stroke="#2f9a5b" stroke-width="3"/><path d="M168 30h70" stroke="#2f9a5b" stroke-width="2"/><path d="M262 30l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#f4b400" stroke="#17150f"/><circle cx="24" cy="84" r="7" fill="#17150f"/><path d="M34 84h110" stroke="#17150f" stroke-width="2"/><rect x="150" y="68" width="12" height="32" fill="#d8452f" stroke="#17150f" stroke-width="2"/><text class="vt2" x="198" y="44">an opportunity opens</text><text class="vt2" x="214" y="98">circumstances beyond control</text></svg></div></div><small>Hard work increases the possibility of success. It does not make success inevitable.</small></div>`;
+const FATHER=`<div class="viz"><div class="tiles"><button class="tl on" data-t="Care: He continually attends to his son's needs.">Care</button><button class="tl" data-t="Responsibility: He accepts the consequences of his decisions.">Responsibility</button><button class="tl" data-t="Respect: He treats Christopher as someone whose feelings matter.">Respect</button><button class="tl" data-t="Knowledge: He tries to understand what his son needs emotionally.">Knowledge</button></div><small id="tlc">Care: He continually attends to his son's needs.</small></div>`;
+const HOPE=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Hope</button><button data-m="B">Denial</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 110"><path d="M20 84h56l24-24h56l24-24h100" fill="none" stroke="#17150f" stroke-width="3"/><g fill="#f4b400" stroke="#17150f" stroke-width="2"><circle cx="76" cy="84" r="6"/><circle cx="156" cy="60" r="6"/><circle cx="236" cy="36" r="6"/></g><text class="vt2" x="76" y="102">action</text><text class="vt2" x="156" y="78">learning</text><text class="vt2" x="236" y="54">adaptation</text></svg></div><div class="B"><svg viewBox="0 0 300 110"><path d="M20 60h180" stroke="#17150f" stroke-width="3"/><rect x="208" y="26" width="16" height="68" fill="#d8452f" stroke="#17150f" stroke-width="2"/><rect x="90" y="52" width="60" height="16" fill="#17150f"/><text class="vt2" x="150" y="100">risks unseen, direction unchanged</text></svg></div></div><small>Chris's determination works because it is accompanied by action, learning and adaptation, not simply positive thinking.</small></div>`;
+const DIG=`<div class="viz"><svg viewBox="0 0 300 110"><text class="vt2" x="20" y="18" style="text-anchor:start">wealth</text><rect x="20" y="24" width="260" height="14" fill="#fff" stroke="#17150f" stroke-width="2"/><rect id="wb" x="20" y="24" width="0" height="14" fill="#f4b400" stroke="#17150f" stroke-width="2"/><text class="vt2" x="20" y="64" style="text-anchor:start">inherent dignity</text><rect x="20" y="70" width="260" height="14" fill="#1f4fd8" stroke="#17150f" stroke-width="2"/></svg><input type="range" class="rng" id="dr" min="0" max="100" value="0"><div class="lab"><span>poor</span><span>comfortable</span></div><small id="dcp">In other words, a person does not become less human because they are poor.</small></div>`;
+const SAC=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Serves something valuable</button><button data-m="B">Pain as proof</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 110"><circle cx="60" cy="56" r="14" fill="#17150f"/><path d="M80 56h110" stroke="#17150f" stroke-width="3"/><path d="M182 46l14 10-14 10" fill="none" stroke="#17150f" stroke-width="3"/><circle cx="240" cy="56" r="12" fill="#f4b400" stroke="#17150f" stroke-width="2"/><text class="vt2" x="150" y="100">a better future for someone he loves</text></svg></div><div class="B"><svg viewBox="0 0 300 110"><circle cx="150" cy="86" r="10" fill="#17150f"/><rect x="120" y="62" width="60" height="12" fill="#d8452f" stroke="#17150f" stroke-width="2"/><rect x="110" y="46" width="80" height="12" fill="#d8452f" stroke="#17150f" stroke-width="2"/><rect x="100" y="30" width="100" height="12" fill="#d8452f" stroke="#17150f" stroke-width="2"/><text class="vt2" x="150" y="106">health, relationships, identity</text></svg></div></div><small>Sacrifice has meaning when it serves something genuinely valuable. Suffering itself is not proof that a decision is right.</small></div>`;
+const CAP=`<div class="viz"><svg viewBox="0 0 300 120"><rect id="wt" x="140" y="8" width="16" height="44" fill="#17150f"/><rect id="wb2" x="140" y="68" width="16" height="44" fill="#17150f"/><circle cx="70" cy="60" r="12" fill="#f4b400" stroke="#17150f" stroke-width="2"/><path d="M90 60h40" stroke="#17150f" stroke-width="2" stroke-dasharray="3 4"/><path d="M168 60h96" stroke="#2f9a5b" stroke-width="3" id="wl"/><text class="vt2" x="70" y="88">same talent</text></svg><input type="range" class="rng" id="cr" min="0" max="100" value="0"><div class="lab"><span>unfamiliar environment</span><span>access, networks, preparation</span></div><small id="ccp">Two equally capable people may have dramatically different opportunities because one already understands how to navigate a particular environment.</small></div>`;
+const CTRL=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Within our control</button><button data-m="B">Outside our control</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 130"><circle cx="100" cy="65" r="58" fill="none" stroke="#c9c2aa" stroke-width="2" stroke-dasharray="4 5"/><circle cx="100" cy="65" r="32" fill="#f4b400" stroke="#17150f" stroke-width="3"/><text class="vt2" x="100" y="62" style="fill:#17150f">preparation</text><text class="vt2" x="100" y="74" style="fill:#17150f">response</text><text class="vt" x="228" y="60">choices</text><text class="vt2" x="228" y="76">judgments</text></svg></div><div class="B"><svg viewBox="0 0 300 130"><circle cx="100" cy="65" r="58" fill="rgba(31,79,216,.1)" stroke="#1f4fd8" stroke-width="3"/><circle cx="100" cy="65" r="32" fill="none" stroke="#c9c2aa" stroke-width="2" stroke-dasharray="4 5"/><text class="vt2" x="100" y="22" style="fill:#1f4fd8">events</text><text class="vt2" x="100" y="116" style="fill:#1f4fd8">other people</text><text class="vt" x="228" y="60">outcomes</text><text class="vt2" x="228" y="76">the cost of living</text></svg></div></div><small>The philosophy is about directing attention towards meaningful agency, not pretending that everyone has equal control over their lives.</small></div>`;
+const COST=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Success with the why</button><button data-m="B">Success without it</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 110"><path d="M190 90l36-62 36 62z" fill="#f4b400" stroke="#17150f" stroke-width="3"/><circle cx="60" cy="76" r="12" fill="#1f4fd8" stroke="#17150f" stroke-width="2"/><path d="M72 76C110 76 150 90 190 90" fill="none" stroke="#17150f" stroke-width="3"/><text class="vt2" x="60" y="102">the relationship</text></svg></div><div class="B"><svg viewBox="0 0 300 110"><path d="M190 90l36-62 36 62z" fill="#f4b400" stroke="#17150f" stroke-width="3"/><circle cx="60" cy="76" r="12" fill="#fff" stroke="#17150f" stroke-width="2" stroke-dasharray="3 3"/><path d="M72 76C100 76 110 80 124 84" fill="none" stroke="#17150f" stroke-width="3" stroke-dasharray="4 5"/><path d="M134 76l16 16m0-16l-16 16" stroke="#d8452f" stroke-width="3" stroke-linecap="round"/><text class="vt2" x="60" y="102">lost along the way</text></svg></div></div><small>Would the achievement still represent success?</small></div>`;
+const AFTER=`<div class="viz"><svg viewBox="0 0 300 110"><path d="M16 70h190" stroke="#17150f" stroke-width="3"/><rect x="206" y="34" width="28" height="48" fill="#f4b400" stroke="#17150f" stroke-width="3"/><g id="af" opacity="0"><path d="M238 70h46" stroke="#17150f" stroke-width="3" stroke-dasharray="4 6"/><text class="vt" x="262" y="58" style="font-size:18px">?</text></g><text class="vt2" x="120" y="98" id="aft">years of uncertainty</text></svg><button class="btn" id="ab">After the dream</button><small id="acp">There is no grand celebration. No elaborate speech.</small></div>`;
+const SURV=`<div class="viz"><svg viewBox="0 0 300 130" id="sv"></svg><button class="btn" id="sb">Show everyone</button><small id="scp">If we examine only successful people, we may incorrectly conclude that their strategies guarantee success.</small></div>`;
+const VZ={flour:FLOUR,paths:PATHS,father:FATHER,hope:HOPE,dig:DIG,sac:SAC,cap:CAP,ctrl:CTRL,cost:COST,after:AFTER,surv:SURV};
+
+const Q=[
+{t:`What does happiness actually mean?`,b:[
+["p",`The film's title contains an important distinction. It is not called The Achievement of Happiness. It is called The Pursuit of Happyness.`],
+["p",`That distinction matters.`],
+["p",`Throughout the film, Chris is rarely happy in the conventional sense. He experiences financial instability, homelessness, rejection, exhaustion and humiliation. Yet he continues pursuing something he believes will make life better.`],
+["p",`Initially, happiness appears to mean financial security. Chris wants a stable income, a home and the ability to provide for his son.`],
+["p",`But as the story progresses, we realise that money is not his ultimate objective. It represents something deeper:`],
+["ul",[`Freedom from constant fear.`,`The ability to protect his child.`,`Control over his own future.`,`A sense of dignity.`,`The possibility of living without constantly worrying about survival.`]],
+["flour"],
+["p",`This connects with Aristotle's concept of Eudaimonia.`],
+["p",`Aristotle argued that happiness is not simply pleasure or temporary satisfaction. He described eudaimonia as human flourishing, a life lived meaningfully through virtue, purpose and the development of one's capacities.`],
+["p",`From this perspective, Chris's happiness is not merely about earning money. It is about becoming capable of living the life he considers worthwhile.`],
+["p",`However, there is an important distinction: Aristotle did not believe that character alone was sufficient for flourishing. External conditions, including health, resources and social circumstances, also matter.`],
+["p",`Chris's struggle demonstrates precisely why.`],
+["deep",`Happiness is not necessarily the absence of suffering. It can also be the pursuit of a life in which suffering no longer dictates every decision.`]
+]},
+{t:`Does hard work guarantee success?`,b:[
+["p",`One of the film's most powerful messages is that Chris refuses to give up.`],
+["p",`He works as an intern at a brokerage firm without a salary, competes against other candidates and attempts to manage his responsibilities as a father.`],
+["p",`He studies during every available moment. He makes calls, learns quickly and uses his limited time efficiently.`],
+["p",`Eventually, he earns the position.`],
+["p",`It is tempting to interpret this as proof that hard work always produces success.`],
+["p",`But that conclusion is philosophically and practically incomplete.`],
+["p",`Consider two people:`],
+["ul",[`Both work equally hard.`,`Both demonstrate discipline and determination.`,`Both make sacrifices.`,`One succeeds because an opportunity becomes available.`,`The other fails because of circumstances beyond their control.`]],
+["paths"],
+["p",`Would it be reasonable to conclude that the successful person deserved happiness more?`],
+["p",`No.`],
+["p",`This connects to John Rawls and his theory of justice.`],
+["p",`Rawls argued that people's opportunities are heavily influenced by circumstances they did not choose, including their family background, social position and natural advantages.`],
+["p",`A person's effort matters, but effort does not operate independently of opportunity.`],
+["p",`Chris is talented and hardworking. However, his eventual success also depends on receiving an internship, having access to a brokerage firm and encountering people willing to give him an opportunity.`],
+["p",`The film celebrates perseverance, but it should not be interpreted as evidence that poverty can always be overcome through individual determination.`],
+["deep",`Hard work increases the possibility of success. It does not make success inevitable, and failure does not automatically indicate a lack of effort.`]
+]},
+{t:`What does it mean to be a good father?`,b:[
+["p",`Perhaps the most emotionally significant relationship in the film is between Chris and his son.`],
+["p",`Chris is struggling financially, but he never wants Christopher to feel that he is unwanted or abandoned.`],
+["p",`The scene in which they sleep inside a public bathroom is particularly devastating.`],
+["p",`Chris locks the door, holds his son close and tries to make the situation feel safe.`],
+["p",`He is experiencing humiliation and despair, yet he attempts to protect his child's innocence.`],
+["p",`This raises a difficult question:`],
+["p",`Is being a good parent about providing material security, emotional security, or both?`],
+["p",`The answer is both, although circumstances do not always allow parents to provide everything.`],
+["p",`This connects with Erich Fromm's philosophy of love.`],
+["p",`Fromm argued that mature love involves care, responsibility, respect and knowledge.`],
+["p",`Love is not simply an emotion. It is something expressed through consistent actions.`],
+["p",`Chris demonstrates these qualities:`],
+["ul",[`Care: He continually attends to his son's needs.`,`Responsibility: He accepts the consequences of his decisions.`,`Respect: He treats Christopher as someone whose feelings matter.`,`Knowledge: He tries to understand what his son needs emotionally.`]],
+["father"],
+["p",`But there is another dimension worth considering.`],
+["p",`Chris sometimes has to make decisions that expose Christopher to hardship. His determination to pursue the internship places enormous pressure on both of them.`],
+["p",`The film does not explore every possible consequence of that pressure.`],
+["p",`Being a good parent is not simply about sacrificing everything for a child. It also requires recognising what a child needs in the present, not only what might benefit them in the future.`],
+["deep",`A parent cannot always provide a perfect life, but they can try to ensure that a child never mistakes hardship for being unloved.`]
+]},
+{t:`Is hope a form of strength or self-deception?`,b:[
+["p",`One of the film's most memorable moments occurs when Chris tells his son:`],
+["quote",`"Don't ever let somebody tell you, you can't do something."`],
+["p",`He then tells Christopher that even he should not allow his father to discourage him from pursuing his dreams.`],
+["p",`The scene is significant because Chris is not merely giving his son motivational advice. He is attempting to prevent his own disappointments from becoming his son's limitations.`],
+["p",`This connects with Albert Camus and absurdism.`],
+["p",`Camus examined the human desire for meaning in a world that does not guarantee that our efforts will be rewarded.`],
+["p",`The world does not promise that good people will succeed, that suffering will end or that persistence will produce justice.`],
+["p",`Yet Camus believed that human beings could respond to this absurdity through rebellion: continuing to live, act and create meaning despite the absence of guarantees.`],
+["p",`Chris's hope resembles this attitude.`],
+["p",`He has no certainty that the internship will work out. He cannot know whether his efforts will be rewarded. Nevertheless, he continues.`],
+["p",`But hope has a dangerous counterpart: denial.`],
+["p",`There is a difference between believing that something is possible and believing that it is guaranteed.`],
+["p",`Hope becomes destructive when it prevents us from recognising reality, assessing risks or changing direction.`],
+["hope"],
+["p",`Chris's determination works because it is accompanied by action, learning and adaptation, not simply positive thinking.`],
+["deep",`Hope is not the belief that everything will work out. It is the willingness to act meaningfully even when you cannot know whether it will.`]
+]},
+{t:`Does poverty take away human dignity?`,b:[
+["p",`One of the most uncomfortable aspects of the film is how Chris's financial situation changes the way society treats him.`],
+["p",`He is intelligent, ambitious and capable, but none of those qualities protects him from humiliation.`],
+["p",`He has to compete for shelter, explain his circumstances and constantly manage how others perceive him.`],
+["p",`The film exposes an uncomfortable reality:`],
+["p",`People frequently associate financial success with personal worth.`],
+["p",`Someone who wears expensive clothes and lives comfortably may be treated with respect, while someone experiencing homelessness may be ignored or judged.`],
+["p",`But wealth and dignity are not the same thing.`],
+["dig"],
+["p",`This connects with Immanuel Kant's moral philosophy.`],
+["p",`Kant argued that human beings possess inherent dignity because they are rational agents capable of making choices. Their worth cannot be reduced to their economic usefulness or social position.`],
+["p",`In other words, a person does not become less human because they are poor.`],
+["p",`Chris's dignity exists before he gets the job. His eventual financial success does not create his worth. It merely changes his circumstances.`],
+["p",`There is also a broader social question here.`],
+["p",`Why should a person have to demonstrate exceptional determination just to obtain basic security?`],
+["p",`The film's emotional power comes partly from showing how much effort Chris must expend simply to survive.`],
+["deep",`Poverty can restrict a person's opportunities, but it does not diminish their inherent human worth.`]
+]},
+{t:`Is sacrifice always noble?`,b:[
+["p",`Chris sacrifices almost everything for his future.`],
+["p",`He works, studies, travels across the city, cares for his son and attempts to maintain his internship despite having almost no financial resources.`],
+["p",`His life becomes an exercise in managing limited time.`],
+["p",`This raises a question that the film does not fully resolve:`],
+["p",`When does sacrifice become an expression of love, and when does it become a dangerous expectation?`],
+["p",`This connects with Simone de Beauvoir's existential philosophy.`],
+["p",`De Beauvoir emphasised freedom, responsibility and the fact that our choices exist within relationships with other people.`],
+["p",`Our freedom matters, but so does the freedom of those affected by our decisions.`],
+["p",`Chris's sacrifice is meaningful because he is trying to create a better future for his son.`],
+["sac"],
+["p",`However, sacrifice should not automatically be treated as virtuous simply because it is painful.`],
+["p",`Someone can sacrifice their health, relationships and identity in pursuit of an ambition that may not be worth its cost.`],
+["p",`Nor should society expect parents to endure extreme suffering as proof of their love.`],
+["p",`Chris's determination is admirable, but the conditions forcing him into such extreme choices are not.`],
+["deep",`Sacrifice has meaning when it serves something genuinely valuable. Suffering itself is not proof that a decision is right.`]
+]},
+{t:`What is the relationship between intelligence and opportunity?`,b:[
+["p",`Chris is not initially recognised as someone destined for success.`],
+["p",`He does not have the conventional educational background or financial advantages that might make him an obvious candidate for a prestigious financial career.`],
+["p",`Yet he demonstrates intelligence through observation, problem-solving, communication and adaptability.`],
+["p",`His ability to solve the Rubik's Cube becomes a memorable demonstration of his resourcefulness.`],
+["p",`This connects with Pierre Bourdieu's concept of cultural and social capital.`],
+["p",`Bourdieu argued that success is influenced by more than individual ability. It is also shaped by education, social networks, cultural familiarity and access to institutions.`],
+["cap"],
+["p",`Two equally capable people may have dramatically different opportunities because one already understands how to navigate a particular environment.`],
+["p",`Chris must learn not only the technical aspects of his profession but also how to operate within a world that is unfamiliar to him.`],
+["p",`His intelligence is important, but so is his ability to recognise what he does not know and learn quickly.`],
+["p",`The film also challenges the assumption that intelligence is always reflected by academic credentials.`],
+["deep",`Talent may help someone recognise an opportunity, but access, preparation and the ability to navigate institutions often determine whether that opportunity becomes reality.`]
+]},
+{t:`Can we control our circumstances?`,b:[
+["p",`Chris's life is shaped by events he cannot fully control.`],
+["p",`His financial difficulties, his wife's departure, the cost of living and the instability of his situation repeatedly disrupt his plans.`],
+["p",`Yet he continues making decisions within those circumstances.`],
+["p",`This is closely connected to Stoicism, particularly the philosophy of Epictetus.`],
+["p",`Epictetus distinguished between things within our control and things outside our control.`],
+["p",`We cannot completely control external events, other people's decisions or the outcome of every effort.`],
+["p",`But we can exercise some control over our judgments, responses and choices.`],
+["ctrl"],
+["p",`Chris cannot control whether he receives the internship.`],
+["p",`He can control how he prepares for it.`],
+["p",`He cannot control his wife's decision to leave.`],
+["p",`He can decide how he responds to his responsibilities as a father.`],
+["p",`He cannot immediately change his financial situation.`],
+["p",`He can make decisions that improve his chances of changing it.`],
+["p",`However, Stoicism should not be misinterpreted as suggesting that people can simply think their way out of structural problems.`],
+["p",`External conditions matter enormously. The philosophy is about directing attention towards meaningful agency, not pretending that everyone has equal control over their lives.`],
+["deep",`You may not control the circumstances in which you begin, but you can still exercise responsibility over the choices available to you.`]
+]},
+{t:`What does success cost us?`,b:[
+["p",`The film presents success as the reward for extraordinary persistence.`],
+["p",`But there is another question worth asking:`],
+["p",`What happens when the pursuit of success consumes the very things that make life meaningful?`],
+["p",`Chris's ambition is tied to his desire to provide for his son. That gives his ambition a deeply human purpose.`],
+["p",`But imagine a different version of the story.`],
+["p",`What if Chris had obtained the prestigious position but permanently damaged his relationship with Christopher?`],
+["p",`Would the achievement still represent success?`],
+["cost"],
+["p",`This connects with Aristotle's concept of the good life.`],
+["p",`For Aristotle, a flourishing life cannot be reduced to wealth, status or professional achievement.`],
+["p",`These things may be useful, but they are not the ultimate purpose of human existence.`],
+["p",`A meaningful life requires relationships, virtue, practical wisdom and opportunities to develop one's abilities.`],
+["p",`Money can provide security and freedom. But it cannot independently guarantee fulfilment.`],
+["p",`The film's ending is emotionally satisfying because Chris achieves something he desperately needs while retaining his relationship with his son.`],
+["p",`His professional success and personal purpose appear to come together.`],
+["deep",`Success is not merely reaching a destination. It is reaching it without losing sight of why the journey mattered.`]
+]},
+{t:`Why does the film's ending matter so much?`,b:[
+["p",`When Chris finally receives the job, his emotional reaction is powerful precisely because we have witnessed everything that came before it.`],
+["p",`He walks through the street, overwhelmed by emotion, while the people around him remain unaware of what he has experienced.`],
+["p",`There is no grand celebration. No elaborate speech.`],
+["p",`Just a man trying to contain years of fear, exhaustion and uncertainty.`],
+["p",`The scene connects with Viktor Frankl's philosophy of meaning.`],
+["p",`Frankl argued that human beings can discover meaning through purposeful work, relationships and the attitude they adopt towards unavoidable suffering.`],
+["p",`But Frankl's philosophy should not be reduced to the claim that suffering is necessary or automatically meaningful.`],
+["p",`Chris's suffering was not inherently valuable.`],
+["p",`What mattered was what he was trying to protect and build despite it.`],
+["p",`The ending is therefore not simply about receiving a job.`],
+["p",`It represents the moment when years of uncertainty finally give way to a possibility of stability.`],
+["after"],
+["p",`Yet the film also leaves us with a question: What happens after the dream is achieved?`],
+["p",`A person can spend so long pursuing a goal that they forget to consider what kind of life they want once they reach it.`],
+["deep",`An achievement can end a difficult chapter, but it cannot answer every question about how to live the chapters that follow.`]
+]},
+{t:`Is the film's message realistic, or does it romanticise struggle?`,b:[
+["p",`This is perhaps the most important question to ask critically.`],
+["p",`The film is based on the real-life experiences of Chris Gardner, but it is still a dramatisation. Its narrative is structured around a remarkable individual who eventually succeeds.`],
+["p",`That makes it emotionally compelling, but it creates a potential problem.`],
+["p",`We often hear stories about people who overcome extraordinary adversity. We hear much less about people who worked just as hard but never received the opportunity they needed.`],
+["p",`This is known as survivorship bias.`],
+["p",`If we examine only successful people, we may incorrectly conclude that their strategies guarantee success.`],
+["surv"],
+["p",`For example:`],
+["ul",[`We celebrate the entrepreneur who risks everything and becomes wealthy.`,`We rarely hear about the many entrepreneurs who take similar risks and lose everything.`,`We admire the student who studies relentlessly and achieves an exceptional result.`,`We may overlook students who worked equally hard but faced circumstances that prevented them from succeeding.`]],
+["p",`The lesson is not that determination is useless.`],
+["p",`It is that determination must be understood alongside opportunity, resources, social support and luck.`],
+["p",`The film is strongest when it shows Chris's dignity, love and perseverance. It is less useful if interpreted as a universal formula for overcoming poverty.`],
+["deep",`We should celebrate people who overcome adversity without assuming that everyone who experiences adversity has the same opportunity to overcome it.`]
+]}
+];
+
+const R=(a,b)=>a+Math.random()*(b-a);
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+  q.b.forEach(b=>{const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    else if(k==='quote')s+=`<blockquote>${b[1]}</blockquote>`;
+    else if(k==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;
+    else if(VZ[k])s+=VZ[k];});
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`;});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>✦</span>The symbolism</a><a href="#finale"><span>✦</span>What is the pursuit really about?</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+// hero puzzle (generic colour-tile grid that slowly solves)
+const puz=document.getElementById('puz'),cols=['#f4b400','#1f4fd8','#d8452f','#2f9a5b','#fffdf5','#ff8a2a'];
+puz.innerHTML=Array.from({length:9},()=>'<i></i>').join('');
+const pt=puz.querySelectorAll('i');let step=0;
+function scramble(){pt.forEach(t=>t.style.setProperty('--c',cols[(Math.random()*6)|0]));step=0}
+function solveStep(){if(step>=9){setTimeout(scramble,2200);step=-1;return}
+  if(step>=0){const order=[4,0,2,6,8,1,3,5,7];pt[order[step]].style.setProperty('--c','#f4b400');step++}}
+scramble();setInterval(()=>{if(step===-1)return;solveStep()},900);
+
+// tabs
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+const sl=(id,fn)=>{const e=document.getElementById(id);e.oninput=()=>fn(+e.value/100);fn(+e.value/100)};
+
+// Q1 goals
+const fg=document.getElementById('fg'),fcp=document.getElementById('fcp');
+const G=[['freedom','from fear'],['protect','his child'],['control of','his future'],['a sense','of dignity'],['life without','survival worry']];
+fg.innerHTML=G.map((g,i)=>`<circle class="dt gc" cx="${30+i*60}" cy="34" r="18" fill="#fff" stroke="#17150f" stroke-width="2.5"/><text class="vt2" x="${30+i*60}" y="68">${g[0]}</text><text class="vt2" x="${30+i*60}" y="79">${g[1]}</text>`).join('');
+const gcs=fg.querySelectorAll('.gc');
+sl('fr',t=>{gcs.forEach((c,i)=>c.setAttribute('fill',t>(i+.6)/5.2?'#f4b400':'#fff'));
+  fcp.textContent=t<.15?'Initially, happiness appears to mean financial security.':t<.9?'But as the story progresses, we realise that money is not his ultimate objective. It represents something deeper.':'The possibility of living without constantly worrying about survival.'});
+// Q3 tiles
+document.querySelectorAll('.tl').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tl').forEach(x=>x.classList.toggle('on',x===b));document.getElementById('tlc').textContent=b.dataset.t});
+// Q5 dignity
+const wb=document.getElementById('wb'),dcp=document.getElementById('dcp');
+sl('dr',t=>{wb.setAttribute('width',(260*t).toFixed(0));
+  dcp.textContent=t<.5?'In other words, a person does not become less human because they are poor.':'His eventual financial success does not create his worth. It merely changes his circumstances.'});
+// Q7 capital
+const wt=document.getElementById('wt'),wb2=document.getElementById('wb2'),wl=document.getElementById('wl');
+sl('cr',t=>{const g=6+t*54,top=60-g/2,bot=60+g/2;wt.setAttribute('height',Math.max(top-8,0));wb2.setAttribute('y',bot);wb2.setAttribute('height',112-bot);wl.setAttribute('opacity',(.15+t*.85).toFixed(2))});
+// Q10 after
+const ab=document.getElementById('ab'),af=document.getElementById('af'),aft=document.getElementById('aft'),acp=document.getElementById('acp');let aft_=false;
+ab.onclick=()=>{aft_=!aft_;af.setAttribute('opacity',aft_?1:0);aft.textContent=aft_?'the chapters that follow':'years of uncertainty';
+  ab.textContent=aft_?'Back to the walk':'After the dream';
+  acp.textContent=aft_?'A person can spend so long pursuing a goal that they forget to consider what kind of life they want once they reach it.':'There is no grand celebration. No elaborate speech.'};
+// Q11 survivorship
+const sv=document.getElementById('sv'),sb=document.getElementById('sb'),scp=document.getElementById('scp');
+const winners=[6,21,38,52];let svh='';
+for(let i=0;i<60;i++){const x=22+(i%12)*23,y=18+Math.floor(i/12)*24,w=winners.includes(i);
+  svh+=`<circle class="dt ${w?'w':'o'}" cx="${x}" cy="${y}" r="${w?8:6}" fill="${w?'#f4b400':'#615c4c'}" stroke="${w?'#17150f':'none'}" stroke-width="2" opacity="${w?1:0}"/>`}
+sv.innerHTML=svh;let all=false;
+sb.onclick=()=>{all=!all;sv.querySelectorAll('.o').forEach(c=>c.setAttribute('opacity',all?.5:0));
+  sb.textContent=all?'Only the survivors':'Show everyone';
+  scp.textContent=all?'We hear much less about people who worked just as hard but never received the opportunity they needed.':'If we examine only successful people, we may incorrectly conclude that their strategies guarantee success.'};
+
+// closing questions
+const L=[
+`If Chris had never received the job, would his love for his son and his determination still make him successful in some meaningful sense?`,
+`Is it possible to be happy while constantly struggling to survive?`,
+`Do we value people for who they are, or for what they manage to achieve?`,
+`Is ambition a form of hope, or can it become an escape from accepting our present circumstances?`,
+`How much of success comes from personal effort, and how much comes from opportunities we never controlled?`,
+`If achieving your dream required sacrificing years of your life, would the dream still be worth pursuing?`,
+`Can a person be considered successful if they achieve everything they wanted but lose the relationships that gave those ambitions meaning?`
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+// timetable progress
+const dfl=document.getElementById('dfl'),dpr=document.getElementById('dpr'),clk=document.getElementById('clk'),trk=document.getElementById('trk'),fin=document.getElementById('finale'),sun=document.getElementById('sun');
+function placeTicks(){trk.querySelectorAll('.tk').forEach(e=>e.remove());const h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  document.querySelectorAll('.q').forEach(q=>{const f=Math.min(1,q.offsetTop/max);const d=document.createElement('i');d.className='tk';d.style.left=(f*100)+'%';trk.appendChild(d)})}
+function fmt(sp){const m=Math.round(300+sp*16*60),H=Math.floor(m/60)%24,M=m%60;const ap=H>=12?'PM':'AM',h12=((H+11)%12)+1;return h12+':'+String(M).padStart(2,'0')+' '+ap}
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+  dfl.style.width=(sp*100)+'%';dpr.style.left=(sp*100)+'%';
+  clk.textContent=sp>.97?'THE OFFER':fmt(sp);
+  const r=fin.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.2)));
+  sun.style.setProperty('--sy',(-380*t)+'px')}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{placeTicks();onScroll()});
+addEventListener('load',placeTicks);setTimeout(placeTicks,800);onScroll();
+</script>
+</body>
+</html>

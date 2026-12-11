@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Wars — The Philosophy of Fear, Power, Love, Redemption, and the Human Condition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Spectral:ital,wght@0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--sp:#0b0d1f;--sand:#ebdfc2;--ink:#1b1a24;--blue:#4aa3ff;--red:#e0343a;--gold:#f2b84b;--muted:#5d5a66;--line:#cdbf9c;
+--head:'Oswald',Impact,sans-serif;--serif:'Crimson Pro',Georgia,serif;--sp2:'Spectral',Georgia,serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;background:var(--sp)}
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 22%,#fff8,transparent),radial-gradient(1px 1px at 78% 12%,#fff9,transparent),radial-gradient(1.5px 1.5px at 44% 66%,#fff7,transparent),radial-gradient(1px 1px at 90% 80%,#fff8,transparent),radial-gradient(1px 1px at 25% 88%,#fff7,transparent),radial-gradient(1px 1px at 62% 38%,#fff6,transparent);background-size:340px 340px}
+.pg{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;background:#05060f}
+.pg svg{position:absolute;left:0;top:0;width:100%;height:34px}
+.pg b{position:absolute;top:0;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px 3px rgba(224,52,58,.7)}
+.pg span{position:absolute;bottom:1px;font:500 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a8aa8}
+.pg .l{left:8px}.pg .r{right:8px}
+.bar{position:fixed;top:34px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(11,13,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid #2a2d52}
+.brand{font:700 14px var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.bar button{background:var(--gold);color:#1a1405;border:0;border-radius:3px;padding:5px 16px;font:500 13px var(--mono);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#12142e;border-left:2px solid var(--gold);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:#b9bbd6;padding:8px 10px;border-radius:4px;font-size:16.5px;line-height:1.35}
+.drawer a:hover{background:rgba(74,163,255,.18);color:#fff}
+.drawer a span{font:500 12px var(--mono);color:var(--gold);margin-right:8px}
+.drawer h4{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:100px 20px 44px;color:#f3ead2;background:linear-gradient(180deg,#0b0d1f 0,#1a1638 55%,#4a2a2a 82%,#8a4a2a 100%)}
+.hz{max-width:520px;margin:0 auto;width:100%}
+.hz svg{width:100%;display:block}
+.o1{transform-origin:150px 90px;animation:o1 18s linear infinite}.o2{transform-origin:150px 90px;animation:o2 24s linear infinite}
+@keyframes o1{to{transform:rotate(360deg)}}@keyframes o2{to{transform:rotate(-360deg)}}
+.hero .in{max-width:760px;margin:24px auto 0;width:100%}
+.lt{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#0b0d1f;background:var(--gold);padding:3px 12px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(46px,14vw,96px);line-height:1;margin:14px 0 8px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);animation:rs 1.8s ease-out both}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,24px)/1.4 var(--sp2);color:#e6dcc0;animation:rs 1.8s .4s ease-out both}
+.cq{margin-top:18px;padding:16px 18px;border:1px solid #3a3d6a;border-left:6px solid var(--blue);background:rgba(11,13,31,.7);font:600 clamp(17px,4.2vw,21px)/1.5 var(--serif);max-width:660px;color:#f3ead2;animation:rs 1.8s .8s ease-out both}
+.cq b{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.scroll{margin-top:14px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#cdbf9c;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--sand);border:1px solid #05060f;border-left:6px solid var(--blue);padding:28px 24px;box-shadow:6px 6px 0 rgba(74,163,255,.18)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.card ul{margin:0 0 16px;padding-left:22px}
+.card .big{font-family:var(--sp2);font-style:italic;font-size:clamp(20px,4.6vw,26px);line-height:1.4;color:#8a1f24;border-left:4px solid var(--red);padding-left:16px;margin:20px 0}
+.warn{margin:10px 0 0!important;padding:10px 16px;border:1px dashed var(--red);background:rgba(224,52,58,.08);font-size:16px}
+.warn b{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#a32228;margin-right:6px}
+.part{margin:60px 0 -10px;font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);letter-spacing:.06em;text-transform:uppercase;color:var(--gold);border-bottom:2px solid var(--red);padding-bottom:8px}
+.q{margin:40px 0;background:var(--sand);border:1px solid #05060f;border-left:6px solid var(--red);padding:30px 24px;position:relative;overflow:hidden;box-shadow:6px 6px 0 rgba(224,52,58,.16);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:120px;font-weight:700;color:var(--red);opacity:.09;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0 0 20px;letter-spacing:.02em}
+.q h2 em{display:inline-block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:#05060f;padding:2px 10px;margin-bottom:10px}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(74,163,255,.14);border:1px solid var(--blue);font-family:var(--sp2);font-style:italic;font-size:19.5px;line-height:1.55}
+.deep b{display:block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#1f5fa8;margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#0b0d1f;color:#ebdfc2;padding:14px;border:1px solid #05060f}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#cfc6ab;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:400 9.5px var(--mono);fill:#a9aac6;text-anchor:middle}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#cfc6ab;border:1px solid rgba(255,255,255,.28);padding:6px;font:500 11.5px var(--mono);cursor:pointer}
+.tabs button.on{background:var(--blue);color:#05101f;border-color:var(--blue)}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px;font:500 13px var(--mono);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--blue);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a8aa8}
+.sec{position:relative;z-index:1;margin:70px auto 20px;max-width:760px;padding:0 20px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);margin:0 0 12px;line-height:1.25;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.sec>p{margin:0 0 14px;color:#e6dcc0}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--sand);border:1px solid #05060f;padding:20px;text-align:center;transition:transform .35s,box-shadow .35s}
+.sym:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--blue)}
+.sym svg{width:84px;height:84px;margin-bottom:6px;background:#0b0d1f;border-radius:50%}
+.sym h3{font:700 17px var(--head);letter-spacing:.04em;margin:0 0 6px;color:#a32228;line-height:1.3}
+.sym p{margin:0;font-size:16.5px;color:var(--muted);line-height:1.55}
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid #05060f;background:var(--sand)}
+table{border-collapse:collapse;width:100%;font-size:16.5px;min-width:480px}
+th{background:#05060f;color:var(--gold);text-align:left;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(74,163,255,.16)}
+.irony{margin:6px 0 16px;padding:0;list-style:none}
+.irony li{padding:10px 14px 10px 16px;border-left:4px solid var(--red);background:rgba(224,52,58,.07);margin:8px 0}
+.two{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.two div{padding:18px 20px;background:rgba(235,223,194,.96);border:1px solid #05060f}
+.two div:first-child{border-top:6px solid var(--red)}
+.two div:last-child{border-top:6px solid var(--blue)}
+.two h3{margin:0 0 8px;font:700 20px var(--head);letter-spacing:.06em;text-transform:uppercase}
+.two ul{margin:0;padding-left:20px}.two li{margin:5px 0}
+.idea{margin:18px 0;padding:18px 20px 18px 70px;position:relative;background:rgba(235,223,194,.96);border:1px solid #05060f}
+.idea i{position:absolute;left:16px;top:14px;width:40px;height:40px;border-radius:50%;background:#05060f;color:var(--gold);font:700 20px var(--head);font-style:normal;display:grid;place-items:center}
+.idea b{display:block;font:700 20px/1.3 var(--head);letter-spacing:.02em;margin-bottom:6px}
+.idea p{margin:0}
+.finale{position:relative;z-index:1;margin-top:60px;padding:100px 22px 150px;--lw:0;color:#efe6cf;
+background:radial-gradient(circle at 50% 30%,rgba(74,163,255,calc(var(--lw)*.28)),transparent 60%),radial-gradient(circle at 50% 70%,rgba(242,184,75,calc(var(--lw)*.2)),transparent 60%)}
+.finale .fin-in{max-width:760px;margin:0 auto}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);margin:0 0 20px;line-height:1.3;color:var(--gold);letter-spacing:.05em;text-transform:uppercase}
+.finale p{margin:0 0 15px;font-size:20px}
+.finale .hl{font-family:var(--sp2);font-style:italic;font-size:23px;line-height:1.45;color:#fff;border-left:4px solid rgba(74,163,255,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--blue);text-shadow:0 0 20px rgba(74,163,255,.6)}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--sand);border:1px solid #05060f;padding:16px 20px 16px 62px;position:relative;cursor:pointer;transition:all .3s}
+.fc.open{background:#c9e0fb;box-shadow:4px 4px 0 var(--blue)}
+.fc i{position:absolute;left:14px;top:12px;width:34px;height:34px;border:1px solid #05060f;border-radius:50%;font:500 14px var(--mono);font-style:normal;display:grid;place-items:center;background:#fff6dc}
+.fc.open i{background:#05060f;color:var(--gold)}
+.fin{margin:34px 0 0;padding:28px 24px;border:1px dashed var(--gold);font-family:var(--sp2);font-style:italic;font-size:20px;line-height:1.65;text-align:center;background:rgba(235,223,194,.96)}
+.fin p{margin:0 0 12px}.fin p:first-child{font:500 11px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#a32228}.fin p:last-child{margin:0;font-weight:700}
+.sec h2.lt2{color:var(--gold)}
+footer{position:relative;z-index:1;text-align:center;color:#8a8aa8;font:500 11px var(--mono);letter-spacing:.14em;padding:50px 20px 70px}
+@media(min-width:620px){.two{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){body{font-size:18px}.q{padding:26px 16px 26px 18px}.q::after{font-size:90px}.idea{padding-left:62px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="pg"><svg viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#e0343a"/><stop offset=".5" stop-color="#b86aa0"/><stop offset="1" stop-color="#4aa3ff"/></linearGradient></defs><path d="M0 17L40 6L80 28L120 8L160 26L200 10L240 24L280 12L320 22L360 14L400 20C500 17 600 17 700 17S900 17 1000 17" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><path id="pp" d="M0 17L40 6L80 28L120 8L160 26L200 10L240 24L280 12L320 22L360 14L400 20C500 17 600 17 700 17S900 17 1000 17" stroke="url(#rg)" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b id="pm"></b><span class="l">Fear</span><span class="r">Hope</span></div>
+<div class="bar"><div class="brand">Star Wars</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<div class="hz" aria-hidden="true"><svg viewBox="0 0 300 180"><circle cx="112" cy="124" r="30" fill="#f2b84b" opacity=".18"/><circle cx="112" cy="124" r="20" fill="#f6c768"/><circle cx="186" cy="130" r="22" fill="#f2b84b" opacity=".15"/><circle cx="186" cy="130" r="14" fill="#ffd9a0"/><rect x="0" y="136" width="300" height="44" fill="#1a0f14"/><g fill="none" stroke-width="2"><ellipse class="o1" cx="150" cy="90" rx="120" ry="36" stroke="#4aa3ff" stroke-dasharray="90 400" stroke-linecap="round"/><ellipse class="o2" cx="150" cy="90" rx="96" ry="52" stroke="#e0343a" stroke-dasharray="90 400" stroke-linecap="round"/></g></svg></div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>Star Wars</h1>
+<span class="sub">The Philosophy of Fear, Power, Love, Redemption, and the Human Condition</span>
+<div class="cq"><b>Central question</b>If fear, suffering and hatred can turn a good person into a monster, is it ever too late for that person to find their way back?</div>
+<div class="scroll">↓ into the saga</div>
+</div>
+</header>
+
+<main>
+<section class="card">
+<p>The Star Wars Skywalker Saga, spanning Episodes I–IX, is fundamentally a story about the human struggle between our better instincts and our darker impulses.</p>
+<p>It begins with a boy who dreams of becoming powerful enough to help others. It follows his transformation into one of the most feared individuals in the galaxy. And it eventually introduces a son who refuses to believe that his father is beyond redemption.</p>
+<p>But the story is more complicated than good versus evil.</p>
+<p>The Jedi are not without flaws. The Sith do not see themselves as villains. The Republic becomes an Empire in the name of security. Anakin's love becomes possessiveness. Luke's greatest victory comes not from defeating his enemy, but from refusing to become like him.</p>
+<p>The saga repeatedly asks whether people are defined by their circumstances, their choices, their intentions or the consequences of their actions.</p>
+<div class="big">It also asks whether goodness can survive when the world repeatedly gives us reasons to abandon it.</div>
+<p class="warn"><b>Spoilers</b>Major spoilers for all nine episodes, including Anakin's transformation, Vader's redemption and the sequel trilogy.</p>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="portraits">
+<h2>Part II. The philosophical portraits of the major characters</h2>
+<p>The most interesting characters in Star Wars are not simply representations of good or evil. They embody different responses to fear, responsibility, identity and power.</p>
+<div class="syms" id="portgrid"></div>
+</section>
+
+<section class="sec" id="symbols">
+<h2>Part III. The symbolism of Star Wars</h2>
+<div class="syms" id="symgrid"></div>
+</section>
+
+<section class="sec" id="glance">
+<h2>Part IV. The philosophical connections at a glance</h2>
+<div class="tw"><table>
+<thead><tr><th>Philosopher / Concept</th><th>Star Wars connection</th></tr></thead>
+<tbody>
+<tr><td>Plato</td><td>Power, temptation and the Ring of Gyges</td></tr>
+<tr><td>Aristotle</td><td>Virtue, moral character and justice</td></tr>
+<tr><td>Kierkegaard</td><td>Fear, anxiety and the possibility of choice</td></tr>
+<tr><td>Buddhism</td><td>Attachment, craving and suffering</td></tr>
+<tr><td>Erich Fromm</td><td>Mature love versus possessive love</td></tr>
+<tr><td>Sartre</td><td>Freedom, identity and responsibility</td></tr>
+<tr><td>Nietzsche</td><td>Ressentiment and conventional morality</td></tr>
+<tr><td>Stoicism</td><td>Self-control and accepting limitations</td></tr>
+<tr><td>Martin Buber</td><td>Recognising the humanity of others</td></tr>
+<tr><td>Hannah Arendt</td><td>Responsibility, forgiveness and wrongdoing</td></tr>
+<tr><td>Thomas Hobbes</td><td>Security, authority and political order</td></tr>
+<tr><td>John Locke</td><td>Legitimate government and individual rights</td></tr>
+<tr><td>Taoism</td><td>Harmony and the danger of forcing reality</td></tr>
+</tbody></table></div>
+</section>
+
+<main>
+<div class="part" id="p5">Part V. The greatest tragedy of Anakin Skywalker</div>
+<section class="card" style="border-left-color:var(--red)">
+<p>I want to return to Anakin because his story contains the central contradiction of Star Wars.</p>
+<p>He begins as a child who wants to become a Jedi because he wants to help people.</p>
+<p>He wants to become powerful enough to protect those he loves.</p>
+<p>But somewhere along the way, protecting people becomes more important than respecting them.</p>
+<p>He begins believing that he knows what is best for Padmé, what is best for the Jedi, what is best for the galaxy.</p>
+<p>And eventually, he becomes willing to destroy anyone who stands between him and his vision of the future.</p>
+<p>Consider the irony:</p>
+<ul class="irony">
+<li>He wants to prevent Padmé's death, but his actions contribute to her tragedy.</li>
+<li>He wants to protect the galaxy, but helps create an Empire.</li>
+<li>He wants to become powerful enough to prevent suffering, but causes suffering on an enormous scale.</li>
+<li>He wants to escape the helplessness of his childhood, but becomes dependent on Palpatine.</li>
+<li>He wants to save the people he loves, but ultimately becomes someone they have reason to fear.</li>
+</ul>
+<p>His tragedy is not simply that he falls to the dark side.</p>
+<p>It is that he gradually becomes the opposite of the person he originally wanted to be.</p>
+<p>This connects with Aristotle's understanding of character formation.</p>
+<p>A person does not become virtuous or vicious through one isolated decision. Character develops through repeated choices.</p>
+<p>Anakin's transformation is gradual. Each decision makes the next destructive decision easier to justify.</p>
+<p>The lesson is uncomfortable because it challenges the idea that having good intentions is enough to make someone good.</p>
+<p>It is not.</p>
+<p>We must also examine the methods we use, the people we harm and the values we sacrifice along the way.</p>
+</section>
+
+<div class="part" id="p6">Part VI. Anakin and Luke: Two responses to the same darkness</div>
+<div class="two">
+<div><h3>Anakin</h3><ul><li>Fears losing those he loves.</li><li>Seeks control over the future.</li><li>Allows anger to justify violence.</li><li>Believes power can eliminate suffering.</li><li>Sacrifices his principles to prevent loss.</li></ul></div>
+<div><h3>Luke</h3><ul><li>Accepts that loss is possible.</li><li>Recognises the limits of his control.</li><li>Resists hatred even when provoked.</li><li>Believes compassion can create change.</li><li>Preserves his principles despite suffering.</li></ul></div>
+</div>
+<section class="card" style="border-left-color:var(--gold)">
+<p>The contrast is striking.</p>
+<p>Both characters love deeply. Both possess extraordinary abilities. Both experience fear and anger.</p>
+<p>But they respond differently.</p>
+<p>Anakin believes that love gives him the right to control the future.</p>
+<p>Luke understands that love does not give him that right.</p>
+<p>Anakin tries to force another person to remain with him.</p>
+<p>Luke gives his father the freedom to choose whether to return.</p>
+<p>Anakin sacrifices morality in the name of love.</p>
+<p>Luke protects his morality through love.</p>
+<p>And this is why Luke's victory is more significant than simply defeating the Emperor.</p>
+<p>He breaks the pattern that destroyed his father.</p>
+</section>
+</main>
+
+<section class="finale" id="finale">
+<div class="fin-in">
+<h2 id="p7">Part VII. The final philosophical argument</h2>
+<p>There are three ideas I believe Star Wars ultimately brings together.</p>
+<div class="idea" style="color:var(--ink)"><i>1</i><b>You cannot eliminate suffering by controlling everything.</b><p>Anakin's entire downfall begins with his refusal to accept uncertainty and mortality. His desire to control the future eventually destroys the future he wanted.</p></div>
+<div class="idea" style="color:var(--ink)"><i>2</i><b>Your past does not have to become your identity.</b><p>Anakin is shaped by slavery, fear, loss and manipulation. Those experiences help explain his transformation, but they do not excuse his choices. Luke and Rey demonstrate that inherited history need not dictate every future decision.</p></div>
+<div class="idea" style="color:var(--ink)"><i>3</i><b>Compassion is not weakness.</b><p>Luke's greatest act of courage is refusing to surrender to hatred. He recognises his father's humanity without pretending that his crimes never happened.</p></div>
+<p>The trilogy's deepest philosophical achievement is that it does not make goodness dependent on innocence.</p>
+<div class="hl">Luke is not good because he has never experienced darkness. He is good because he encounters it and chooses not to surrender to it.</div>
+<p>And Anakin's redemption matters because, even after everything he has done, he is still capable of making one final choice that rejects the darkness.</p>
+<div class="hl">That choice does not erase his past. It gives his story a different ending.</div>
+</div>
+</section>
+
+<main>
+<section class="sec" style="padding:0;margin-top:20px">
+<h2>Questions worth sitting with</h2>
+<p style="color:#cfc6ab">Tap a card to mark the questions you want to think about.</p>
+<div class="qs" id="qs"></div>
+<div class="fin">
+<p>One final thought</p>
+<p>Perhaps the most important line of Star Wars is not about the Force, the Jedi or the Sith.</p>
+<p>It is Luke's refusal to believe that his father is beyond saving.</p>
+<p>Anakin spends much of his life believing that the only way to overcome fear is through power. Luke discovers that power cannot solve every human problem.</p>
+<p>And when Anakin finally saves his son, he does something he has not done for a very long time.</p>
+<p>He chooses someone else's life over his own desire for power.</p>
+<p>It is a small moment compared with the scale of the galaxy, but it changes the meaning of his entire story.</p>
+<p>Anakin spent his life trying to become powerful enough to save the people he loved. In the end, he saves his son by giving up the power he spent his life pursuing.</p>
+<p>That is the tragedy of Darth Vader.</p>
+<p>And that is the hope of Anakin Skywalker.</p>
+</div>
+</section>
+</main>
+<footer>STAR WARS · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const BL='#4aa3ff',RD='#e0343a',GD='#f2b84b',SD='#ebdfc2';
+const pts=(n,rad,cx=150,cy=60)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2-Math.PI/2;return [cx+Math.cos(a)*rad,cy+Math.sin(a)*rad*.75]});
+const S={},B={},V={};
+
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="r" cx="150" cy="60" r="12" fill="${RD}" fill-opacity=".25" stroke="${RD}" stroke-width="2"/><circle class="b" cx="150" cy="60" r="7" fill="${BL}"/><text class="vt2" x="150" y="114">Padmé</text></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>fear</span><span>control</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{A($(r,'.r'),{r:12+t*44,'fill-opacity':.2+t*.35});A($(r,'.b'),{opacity:1-t*.75});cp(r,t<.5?'Anakin becomes trapped by a possibility he cannot accept: losing Padmé.':'He tries to eliminate uncertainty through power.')};
+
+V.v2=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Republic</button><button data-m="B">Empire</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="${BL}">${Array.from({length:7},(_,i)=>`<circle cx="${30+i*40}" cy="56" r="8"/>`).join('')}</g><text class="vt2" x="150" y="100">freedoms</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><g fill="${BL}">${Array.from({length:7},(_,i)=>`<circle cx="${30+i*40}" cy="56" r="8" opacity="${[.9,.5,.3,.2,.15,.1,.08][i]}"/>`).join('')}</g><rect x="14" y="48" width="272" height="16" fill="${RD}" opacity=".75"/><text class="vt2" x="150" y="100" style="fill:#f2a0a3">emergency powers, never switched off</text></svg></div></div><small>Eventually, emergency powers become permanent authority.</small></div>`;
+
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="rg" cx="150" cy="58" r="16" fill="none" stroke="${RD}" stroke-width="5"/><circle cx="150" cy="58" r="11" fill="${BL}"/></svg><button class="btn" data-b="v3" data-t="Loosen the grip|Tighten it again">Loosen the grip</button><small class="cp"></small></div>`;
+B.v3=(on,r)=>{A($(r,'.rg'),{r:on?42:16,stroke:on?'#5a6fa8':RD,'stroke-dasharray':on?'4 6':'none','stroke-width':on?2:5});cp(r,on?'It recognises the other person as an independent individual.':'Possessive love, by contrast, attempts to make another person satisfy our emotional needs.')};
+
+V.v4=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Anakin</button><button data-m="B">Luke</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="30" cy="80" r="7" fill="${SD}"/><path d="M30 80C80 80 100 70 140 50S230 30 270 24" fill="none" stroke="${RD}" stroke-width="3"/><circle cx="270" cy="24" r="8" fill="${RD}"/><text class="vt2" x="30" y="102">the same past</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="30" cy="80" r="7" fill="${SD}"/><path d="M30 80C80 80 120 82 160 80S230 84 270 86" fill="none" stroke="${BL}" stroke-width="3"/><path d="M130 80C160 60 200 50 270 46" fill="none" stroke="#3a4a78" stroke-width="1.5" stroke-dasharray="3 5"/><circle cx="270" cy="86" r="8" fill="${BL}"/><text class="vt2" x="30" y="102">the same past</text></svg></div></div><small>Anakin's childhood helps explain his fear, but it does not make his later atrocities inevitable.</small></div>`;
+
+V.v5=`<div class="viz"><svg viewBox="0 0 300 120"><g fill="${SD}">${pts(6,48).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="8"/>`).join('')}</g><circle class="x" cx="270" cy="20" r="9" fill="${RD}"/><text class="vt2" x="150" y="112">the Council</text></svg><input type="range" class="rng" data-s="v5" value="0"><div class="lab"><span>outside</span><span>inside</span></div><small class="cp"></small></div>`;
+S.v5=(t,r)=>{A($(r,'.x'),{cx:270-t*120,cy:20+t*40});cp(r,t<.5?'Its members are not necessarily evil, but they are not infallible.':'The Jedi Order\'s institutional failures help create the conditions in which Palpatine can manipulate it.')};
+
+V.v6=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Revenge</button><button data-m="B">Justice</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M150 24A36 36 0 1 1 114 60" fill="none" stroke="${RD}" stroke-width="3"/><path d="M106 52l8 10 10-8" fill="none" stroke="${RD}" stroke-width="3"/><text class="vt2" x="150" y="112">satisfaction through suffering</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="50" cy="56" r="9" fill="#8a4a4a"/><path d="M62 56H168" stroke="${BL}" stroke-width="3"/><circle cx="180" cy="56" r="9" fill="${BL}"/><g fill="${SD}"><circle cx="228" cy="44" r="5"/><circle cx="246" cy="62" r="5"/><circle cx="222" cy="68" r="5"/></g><path d="M212 30Q252 36 262 62" fill="none" stroke="${BL}" stroke-width="2" stroke-dasharray="3 4"/><text class="vt2" x="150" y="108">accountability and protecting others</text></svg></div></div><small>Refusing revenge does not mean refusing justice.</small></div>`;
+
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M20 80H170" stroke="${RD}" stroke-width="4"/><path class="bp" d="M170 80C210 80 230 80 280 80" fill="none" stroke="${BL}" stroke-width="4"/><g fill="#6a6a88">${Array.from({length:9},(_,i)=>`<circle cx="${28+i*17}" cy="102" r="3"/>`).join('')}</g><text class="vt2" x="96" y="116">the lives he destroyed</text></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>the past</span><span>the final choice</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{const y=80-t*52;A($(r,'.bp'),{d:`M170 80C205 80 225 ${y} 280 ${y}`});cp(r,t<.5?'But one act cannot restore the lives he destroyed.':'Anakin must make the final choice himself.')};
+
+V.v8=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Imposing</button><button data-m="B">Governing</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="150" cy="58" r="12" fill="${RD}"/><g stroke="${RD}" stroke-width="3" stroke-linecap="round">${pts(8,46,150,58).map(p=>`<path d="M${(150+(p[0]-150)*.5).toFixed(1)} ${(58+(p[1]-58)*.5).toFixed(1)}L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`).join('')}</g></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="150" cy="58" r="14" fill="${BL}"/><circle cx="150" cy="58" r="30" fill="none" stroke="${BL}" stroke-width="2" opacity=".6"/><circle cx="150" cy="58" r="46" fill="none" stroke="${BL}" stroke-width="1" opacity=".3"/></svg></div></div><small>His tragedy is that he spends his life trying to control what cannot be controlled, while losing control over himself.</small></div>`;
+
+V.v9=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="50" cy="60" r="12" fill="${BL}"/><path class="ln" d="M64 60H64" stroke="${BL}" stroke-width="2" stroke-dasharray="4 5"/><circle class="v" cx="250" cy="60" r="12" fill="#8a2a30"/></svg><button class="btn" data-b="v9" data-t="Offer the choice|Reset">Offer the choice</button><small class="cp"></small></div>`;
+B.v9=(on,r)=>{(r._t||[]).forEach(clearTimeout);r._t=[];const ln=$(r,'.ln'),v=$(r,'.v');
+if(on){A(ln,{d:'M64 60H150'});cp(r,'He can only create an opportunity for him to make that choice.');r._t.push(setTimeout(()=>{v.style.transition='all 1.2s';A(v,{cx:130,fill:BL});cp(r,'And ultimately, Anakin chooses.')},1000))}
+else{A(ln,{d:'M64 60H64'});v.style.transition='none';A(v,{cx:250,fill:'#8a2a30'});cp(r,'Luke cannot force Anakin to return.')}};
+
+V.v10=`<div class="viz"><svg viewBox="0 0 300 120">${pts(6,44).map((p,i)=>{const q=pts(6,44)[(i+1)%6];return `<path class="sg" d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${RD}" stroke-width="3"/>`}).join('')}${pts(6,44).map(p=>`<circle class="nd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" fill="${SD}"/>`).join('')}</svg><button class="btn" data-b="v10" data-t="Cut the cycle|Rejoin it">Cut the cycle</button><small class="cp"></small></div>`;
+B.v10=(on,r)=>{r.querySelectorAll('.sg').forEach((s,i)=>{A(s,{opacity:on&&i==0?0:1,stroke:on?'#4a6a9a':RD})});r.querySelectorAll('.nd').forEach(n=>A(n,{fill:on?BL:SD}));cp(r,on?'But inherited patterns are not inevitable.':'Can the next generation escape the mistakes of the previous one?')};
+
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><rect x="30" y="30" width="240" height="14" fill="#1a1d3a"/><rect class="f" x="30" y="30" width="240" height="14" fill="${BL}"/><rect x="30" y="66" width="240" height="14" fill="#1a1d3a"/><rect class="s" x="30" y="66" width="10" height="14" fill="${RD}"/><text class="vt2" x="30" y="22" style="text-anchor:start">freedom</text><text class="vt2" x="30" y="98" style="text-anchor:start">security</text></svg><input type="range" class="rng" data-s="v11" value="0"><div class="lab"><span>crisis begins</span><span>the emergency never ends</span></div><small class="cp"></small></div>`;
+S.v11=(t,r)=>{A($(r,'.f'),{width:240*(1-t*.9)});A($(r,'.s'),{width:10+t*230});cp(r,t<.35?'Citizens become increasingly willing to exchange freedom for security.':t<.8?'How much freedom should a society surrender in exchange for security?':'And perhaps more importantly, who gets to decide when the emergency is over?')};
+
+V.v12=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Harmony</button><button data-m="B">Forcing</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g stroke="${BL}" stroke-width="1" opacity=".5">${pts(7,48).map((p,i)=>pts(7,48).map(q=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}"/>`).join('')).join('')}</g><g fill="${BL}">${pts(7,48).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6"/>`).join('')}</g></svg></div><div class="B"><svg viewBox="0 0 300 120"><g stroke="${RD}" stroke-width="2">${pts(7,48).map(p=>`<path d="M150 60L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`).join('')}</g><g fill="#5a5a78">${pts(7,48).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6"/>`).join('')}</g><circle cx="150" cy="60" r="12" fill="${RD}"/></svg></div></div><small>Anakin's downfall, by contrast, is partly a rejection of acceptance. He tries to force reality to obey his desires.</small></div>`;
+
+const Q=[
+{part:'Part I. The philosophical questions',t:`Can fear turn a good person into evil?`,b:[
+`Anakin Skywalker's tragedy begins long before he becomes Darth Vader.`,
+`He is a child who grows up as a slave. He experiences separation from his mother, uncertainty and powerlessness. Later, he discovers that he has extraordinary abilities and is told that he may be the Chosen One.`,
+`Yet despite his exceptional potential, he remains deeply afraid.`,
+`He fears losing his mother. He fears losing Padmé. He fears that he will be unable to protect the people he loves.`,
+`His visions of Padmé's death become the turning point.`,
+`Palpatine exploits this fear by promising him the power to prevent death.`,
+`Anakin does not initially turn towards the dark side because he wants to destroy the galaxy. He turns towards it because he wants to prevent something terrible from happening.`,
+`This connects with Søren Kierkegaard's philosophy of anxiety.`,
+`Kierkegaard explored how anxiety emerges from human freedom and the awareness of possibilities. We are frightened not only by what has happened, but also by what might happen.`,
+`Anakin becomes trapped by a possibility he cannot accept: losing Padmé.`,
+`Instead of accepting that he cannot control every outcome, he tries to eliminate uncertainty through power.`,
+['v1'],
+`This also connects with Buddhist philosophy, particularly the idea of attachment and craving (tanha).`,
+`Buddhism does not teach that caring for people is inherently wrong. It distinguishes compassionate love from craving, possessiveness and the desperate demand that reality conform to our desires.`,
+`Anakin's love becomes entangled with an inability to accept loss.`,
+`He wants to protect Padmé, but eventually his fear becomes more important than Padmé's freedom.`,
+`There is an important distinction here: fear does not automatically produce evil. Fear is a normal human emotion. The danger arises when we allow fear to become the authority governing our decisions.`,
+['deep',`Evil does not always begin with hatred. Sometimes it begins with an inability to accept that we cannot control everything we love.`]]},
+{t:`Does power corrupt, or does it reveal who we already are?`,b:[
+`Palpatine is one of the most effective manipulators in the saga.`,
+`He does not simply defeat the Republic through military strength. He gradually convinces people to surrender their freedoms.`,
+`He exploits fear of war, political instability and insecurity.`,
+`The Republic gives him emergency powers because people believe that stronger leadership is necessary to restore order.`,
+`Eventually, the Republic becomes the Empire.`,
+['v2'],
+`This connects with Plato's Ring of Gyges from The Republic.`,
+`Plato presents a thought experiment about a man who acquires a ring that makes him invisible. The ring allows him to act without being seen or punished.`,
+`The question is whether someone would remain just if they could commit injustice without consequences.`,
+`Palpatine represents the extreme version of this problem.`,
+`He acquires power, conceals his intentions and manipulates institutions until he can act with almost complete impunity.`,
+`But Anakin offers another perspective.`,
+`He does not initially possess Palpatine's political ambitions. His desire for power emerges from a more personal weakness: his fear of losing people.`,
+`The two characters arrive at domination through different paths.`,
+`This connects with Lord Acton's argument about the corrupting tendencies of power.`,
+`However, I would add an important qualification: power does not inevitably corrupt everyone. Aragorn in The Lord of the Rings and Luke in Star Wars demonstrate that power can be exercised with restraint.`,
+`The more useful question is whether someone possesses the character, accountability and self-awareness necessary to handle power responsibly.`,
+['deep',`Power magnifies the consequences of our character. Without self-control and accountability, even a seemingly noble ambition can become dangerous.`]]},
+{t:`Is attachment the same as love?`,b:[
+`This is one of the most misunderstood philosophical themes in Star Wars.`,
+`The Jedi Order teaches that attachment can lead to fear, jealousy and suffering.`,
+`But does this mean that love itself is wrong?`,
+`Anakin's relationship with Padmé exposes the problem.`,
+`He genuinely loves her, but his love becomes increasingly possessive.`,
+`He cannot accept the possibility of losing her. He begins treating the future as something he must control, regardless of the consequences.`,
+`His desire to save Padmé eventually leads him to betray the Jedi, participate in the destruction of the Order and attack the very people he once protected.`,
+`This connects with Erich Fromm's distinction between mature love and possessive love.`,
+`Fromm argued that mature love involves care, responsibility, respect and knowledge.`,
+`It recognises the other person as an independent individual.`,
+`Possessive love, by contrast, attempts to make another person satisfy our emotional needs.`,
+['v3'],
+`Anakin's tragedy is that he increasingly confuses protecting Padmé with controlling the circumstances of her existence.`,
+`There is also a philosophical problem with the Jedi's response.`,
+`Their strict restrictions on attachment may discourage emotional openness and make it difficult for individuals to process grief honestly.`,
+`The Jedi identify a real danger, but their institutional response is not necessarily healthy.`,
+['deep',`Love means caring about another person's existence, not demanding that their existence conform to our fears.`]]},
+{t:`Are we prisoners of our past, or can we choose who we become?`,b:[
+`Luke and Anakin are connected by blood, but their journeys reveal two very different responses to fear.`,
+`Anakin becomes increasingly convinced that his future must be controlled.`,
+`Luke repeatedly faces opportunities to follow his father's path, particularly when anger threatens to overwhelm him.`,
+`During his confrontation with Vader in Return of the Jedi, Luke nearly kills his father.`,
+`He sees the danger of becoming like him and stops.`,
+`He refuses to allow hatred to determine his identity.`,
+`This connects with Jean-Paul Sartre's existentialism.`,
+`Sartre argued that human beings are not simply defined by their past or circumstances. We continually shape ourselves through our choices.`,
+`Our circumstances influence what is possible, but they do not automatically determine every decision.`,
+`Anakin's childhood helps explain his fear, but it does not make his later atrocities inevitable.`,
+['v4'],
+`Likewise, Luke's family history does not mean that he must repeat his father's mistakes.`,
+`This is an important distinction between explanation and justification.`,
+`We should understand the experiences that shape people without treating those experiences as excuses for everything they do.`,
+`The sequel trilogy extends this question through Rey and Kylo Ren.`,
+`Rey struggles with the meaning of her origins, while Kylo Ren struggles with the legacy of his family and his desire to become something different.`,
+`Both are confronted with the possibility that identity is not simply inherited.`,
+['deep',`Your past may explain how you became who you are, but it does not automatically decide who you must become.`]]},
+{t:`What actually makes someone good or evil?`,b:[
+`The Jedi are traditionally presented as defenders of peace and justice.`,
+`The Sith are presented as their enemies.`,
+`But the prequel trilogy complicates this division.`,
+`The Jedi Council becomes increasingly entangled in politics and military authority. It trains soldiers, participates in a war and struggles to recognise the manipulation taking place around it.`,
+`Its members are not necessarily evil, but they are not infallible.`,
+['v5'],
+`The Sith, meanwhile, believe that the Jedi suppress individual freedom and emotional expression.`,
+`Their criticism occasionally identifies real weaknesses in the Jedi Order, even though their own philosophy leads towards domination.`,
+`This connects with Aristotle's virtue ethics.`,
+`Aristotle believed that being morally good is not simply about belonging to a particular group or following a set of rules.`,
+`It involves developing good character through repeated choices, practical wisdom and the appropriate exercise of virtues.`,
+`The Jedi may possess noble ideals, but institutions can fail when their members stop examining their own behaviour.`,
+`This also invites a comparison with Nietzsche's critique of conventional morality.`,
+`Nietzsche questioned whether moral systems can sometimes become instruments of conformity and resentment.`,
+`However, his philosophy should not be reduced to the claim that all moral rules are oppressive or that strength makes someone superior.`,
+`The real question is whether a moral system encourages genuine wisdom and flourishing or merely demands obedience.`,
+`The Jedi Order's institutional failures help create the conditions in which Palpatine can manipulate it.`,
+`But this does not make the Sith morally justified.`,
+['deep',`Being part of a supposedly righteous institution does not automatically make someone righteous. Goodness requires continuous moral examination, not just allegiance.`]]},
+{t:`Is revenge ever justice?`,b:[
+`One of the most important moments in Return of the Jedi occurs when Luke defeats Vader and stands before the Emperor.`,
+`Palpatine wants Luke to kill Vader.`,
+`He understands that Luke is angry, frightened and emotionally invested in the conflict. He wants Luke to give in to hatred, because doing so would complete his transformation into the kind of person Palpatine wants him to become.`,
+`Luke has every reason to hate Vader.`,
+`Vader has tortured his friends, helped destroy the Jedi and committed atrocities across the galaxy. Luke also discovers that Vader is his father, making the conflict deeply personal.`,
+`Yet Luke refuses to kill him.`,
+`This connects with Aristotle's concept of justice and virtue.`,
+`Aristotle distinguished between appropriate responses to wrongdoing and excessive reactions driven by emotion. Justice is not simply satisfying our desire to see someone suffer.`,
+`It also connects with Friedrich Nietzsche's concept of ressentiment.`,
+`Ressentiment describes a form of deep-seated resentment in which a person becomes defined by hostility towards those they perceive as having wronged them.`,
+`Luke risks becoming trapped in this cycle.`,
+`If he kills Vader purely out of hatred, he may defeat an enemy but lose control over his own moral identity.`,
+`However, there is an important qualification.`,
+`Refusing revenge does not mean refusing justice.`,
+['v6'],
+`Vader remains responsible for his actions. The Empire must still be defeated, and the victims of its atrocities deserve recognition and justice.`,
+`Luke's decision is not an argument that everyone should simply forgive their oppressors.`,
+`It is a decision not to let hatred dictate what kind of person he becomes.`,
+['deep',`Justice seeks accountability and the protection of others. Revenge seeks emotional satisfaction through another person's suffering. They are not the same thing.`]]},
+{t:`Can someone who has committed terrible atrocities genuinely be redeemed?`,b:[
+`This is arguably the central philosophical question of the entire Skywalker Saga.`,
+`Anakin Skywalker becomes Darth Vader.`,
+`He helps destroy the Jedi Order, participates in the Empire's oppression and commits acts of extraordinary cruelty.`,
+`Yet at the end of Return of the Jedi, he saves Luke from the Emperor and dies shortly afterwards.`,
+`The film presents this as his redemption.`,
+`But what does redemption actually mean?`,
+`Does one good action erase decades of wrongdoing?`,
+`Certainly not.`,
+`This connects with Aristotle's understanding of moral character.`,
+`Character is developed through repeated actions. A person becomes just through practising justice, and unjust through practising injustice.`,
+`Anakin's transformation into Vader is the result of years of destructive choices.`,
+`His final decision is significant because he finally rejects the ideology and authority that have controlled him.`,
+`But one act cannot restore the lives he destroyed.`,
+`It cannot erase the suffering of the people who lived under the Empire.`,
+`It cannot make his victims whole.`,
+`This distinction is essential.`,
+`There is also a connection with Hannah Arendt's reflections on responsibility and forgiveness.`,
+`Arendt explored how forgiveness can interrupt the seemingly endless consequences of human actions. Yet forgiveness does not mean pretending that wrongdoing never happened.`,
+`Luke's compassion creates the possibility of a different ending for his father. It does not make Vader's victims any less deserving of justice.`,
+`And this is where the story becomes genuinely powerful.`,
+`Luke sees something in Anakin that Anakin himself has forgotten.`,
+`He believes that his father is more than the identity he has constructed around his crimes.`,
+['v7'],
+`But Luke's belief does not remove Anakin's responsibility. Anakin must make the final choice himself.`,
+['deep',`Redemption is not the erasure of the past. It is the possibility of making a different moral choice despite everything that has come before.`]]},
+{t:`What is the difference between strength and self-control?`,b:[
+`The Jedi repeatedly warn against allowing anger, fear and hatred to control one's actions.`,
+`The Sith, by contrast, encourage the use of intense emotions as sources of power.`,
+`This creates a philosophical conflict about the nature of strength.`,
+`Anakin believes that becoming stronger will allow him to prevent loss.`,
+`Palpatine encourages him to view compassion and restraint as weaknesses.`,
+`But the saga repeatedly demonstrates that uncontrolled power can become a form of imprisonment.`,
+`Anakin gains extraordinary abilities, yet becomes increasingly dependent on Palpatine and the dark side.`,
+`Luke, meanwhile, demonstrates strength by refusing to surrender to anger.`,
+`This connects with Stoic philosophy.`,
+`Stoicism does not demand that people become emotionless. It teaches that we should examine our judgments and avoid allowing destructive passions to govern our behaviour.`,
+`Epictetus, for example, emphasised the distinction between what is within our control and what is not.`,
+`Anakin cannot control death, the future or the feelings of other people.`,
+`But he can control the decisions he makes in response to uncertainty.`,
+['v8'],
+`His tragedy is that he spends his life trying to control what cannot be controlled, while losing control over himself.`,
+`Luke's victory comes when he recognises that he does not have to act on every emotion he experiences.`,
+['deep',`Real strength is not the ability to impose your will on everything around you. It is the ability to govern yourself when circumstances tempt you to abandon your principles.`]]},
+{t:`Can love save someone without excusing their actions?`,b:[
+`Luke's relationship with Vader is fundamentally different from Anakin's relationship with Padmé.`,
+`Anakin loves Padmé but becomes terrified of losing her. He attempts to control the future and ultimately destroys the relationship he wanted to protect.`,
+`Luke loves his father, but he does not demand that Vader become good simply to satisfy his emotional needs.`,
+`He refuses to abandon the possibility that Anakin can choose differently.`,
+`This connects with Martin Buber's philosophy of I-Thou.`,
+`Buber distinguishes between treating another person as an object and recognising them as a genuine individual.`,
+`Luke does not see Vader exclusively as a monster to be defeated.`,
+`He recognises the person behind the armour.`,
+`But this recognition is not the same as denying reality.`,
+`Luke understands what Vader has done. He simply refuses to believe that those actions must determine every future possibility.`,
+`This also connects with Erich Fromm's understanding of mature love.`,
+`Mature love involves respecting another person's freedom. It does not require possessing, controlling or reshaping them.`,
+`Luke cannot force Anakin to return. He can only create an opportunity for him to make that choice.`,
+['v9'],
+`And ultimately, Anakin chooses.`,
+`There is an important real-world distinction here: loving someone does not require remaining in an abusive situation, excusing their actions or accepting reconciliation. Luke's choice is his own, and victims are never obligated to forgive those who harmed them.`,
+['deep',`Love can recognise the humanity of someone who has done terrible things without pretending those things were acceptable.`]]},
+{t:`What does it mean to break a cycle of hatred?`,b:[
+`The sequel trilogy revisits a question that was central to the original films.`,
+`Can the next generation escape the mistakes of the previous one?`,
+`Kylo Ren is the grandson of Anakin Skywalker.`,
+`He is surrounded by the legacy of the Jedi, the Empire and the Skywalker family.`,
+`He becomes obsessed with Darth Vader and believes that he must continue what Vader started.`,
+`Yet Kylo's relationship with his past is complicated.`,
+`He wants to become powerful and independent, but he is also desperate to escape the expectations attached to his identity.`,
+`Rey faces the opposite problem.`,
+`She initially believes that discovering her parents will reveal who she is and where she belongs.`,
+`Both characters struggle with identity, inheritance and the desire to define themselves.`,
+`This connects with Jean-Paul Sartre's existentialism.`,
+`We are shaped by circumstances, but we must still confront the responsibility of choosing who we become.`,
+`It also connects with the literary idea of generational trauma.`,
+`Patterns of fear, violence and emotional damage can be passed from one generation to another through relationships, institutions and inherited expectations.`,
+`But inherited patterns are not inevitable.`,
+['v10'],
+`Kylo can choose not to imitate Vader. Rey can choose not to define herself solely through her ancestry.`,
+`Their relationship is particularly interesting because they recognise elements of themselves in each other.`,
+`However, the trilogy's treatment of redemption is not without problems. Kylo Ren's final turn towards the light is emotionally significant, but the narrative gives limited space to the consequences of his crimes.`,
+`His victims do not disappear simply because he changes sides.`,
+['deep',`You inherit circumstances, histories and consequences. You do not have to inherit every hatred that came before you.`]]},
+{t:`Is peace achieved through domination or understanding?`,b:[
+`The transformation of the Republic into the Empire is one of the saga's most politically significant developments.`,
+`Palpatine does not initially present himself as a tyrant.`,
+`He presents himself as someone capable of restoring stability.`,
+`The galaxy is experiencing conflict. The Republic is struggling to respond. Citizens become increasingly willing to exchange freedom for security.`,
+`Eventually, emergency powers become permanent authority.`,
+`This connects with Thomas Hobbes's political philosophy.`,
+`In Leviathan, Hobbes argued that people may accept a powerful sovereign because they fear the insecurity and violence of a condition without effective political authority.`,
+`His argument helps explain why societies might accept authoritarian leadership during periods of crisis.`,
+`But Star Wars also demonstrates the danger of this arrangement.`,
+`Palpatine does not use power to create a genuinely secure political community. He uses insecurity to consolidate his own authority.`,
+`This connects with John Locke's theory of government.`,
+`Locke argued that political authority is legitimate when it protects people's rights and remains accountable to them.`,
+`A government that destroys the rights it was supposed to protect undermines its own legitimacy.`,
+`The Republic's downfall therefore raises a difficult question:`,
+`How much freedom should a society surrender in exchange for security?`,
+['v11'],
+`And perhaps more importantly, who gets to decide when the emergency is over?`,
+`The Empire offers order, but it is an order built on fear.`,
+['deep',`Peace without freedom can become another form of violence. A government cannot claim to protect society while systematically destroying the people it governs.`]]},
+{t:`What does the Force actually represent?`,b:[
+`The Force is one of the most recognisable concepts in science fiction.`,
+`Obi-Wan describes it as something that surrounds and penetrates living beings, binding the galaxy together.`,
+`It is not simply a source of supernatural power.`,
+`It represents interconnectedness.`,
+`The Jedi seek harmony with the Force, while the Sith attempt to dominate it through their own desires.`,
+`This creates an interesting philosophical comparison with Taoism.`,
+`Taoist philosophy emphasises harmony with the Tao, the underlying way or order of reality.`,
+`The concept of wu wei, often translated as non-forcing or effortless action, suggests that wise action comes from working in accordance with the nature of things rather than imposing one's will upon everything.`,
+`The Jedi's ideal of harmony has some similarities with this approach.`,
+`Anakin's downfall, by contrast, is partly a rejection of acceptance. He tries to force reality to obey his desires.`,
+['v12'],
+`There are also parallels with Buddhist ideas of interdependence.`,
+`The Force connects individual beings to a wider existence. This challenges the illusion that individuals are completely separate from the world around them.`,
+`However, the Force should not be treated as a direct representation of Taoism or Buddhism. It is a fictional spiritual system drawing on multiple religious and philosophical influences.`,
+`There is also a fascinating question about balance.`,
+`Does balance mean that good and evil must exist in equal quantities?`,
+`I would argue no.`,
+`The saga generally presents the dark side as a corruption of the Force through domination, hatred and selfish desire, rather than as an equally desirable half of a healthy equilibrium.`,
+`Balance is better understood as harmony, not a requirement to preserve evil.`,
+['deep',`The desire to control everything separates us from the world. Wisdom begins when we recognise that we are part of something larger than ourselves.`]]}
+];
+
+const PO=[
+['Anakin Skywalker / Darth Vader. The tragedy of fear',`Represents what happens when the desire to prevent suffering becomes an obsession with controlling life itself. His tragedy is not that he never loved. It is that he allowed fear to corrupt the way he loved.`,`<circle cx="40" cy="40" r="10" fill="${BL}"/><circle cx="40" cy="40" r="24" fill="none" stroke="${RD}" stroke-width="5" stroke-dasharray="40 12"/>`],
+['Luke Skywalker. Hope and moral courage',`Represents the possibility of choosing compassion when hatred appears justified. His greatest victory is refusing to become what his enemy wants him to become.`,`<path d="M14 40H66" stroke="#4a4a68" stroke-width="2"/><circle cx="40" cy="40" r="10" fill="${BL}"/><circle cx="40" cy="40" r="20" fill="${BL}" opacity=".2"/><path d="M40 30V10M34 16l6-6 6 6" stroke="${GD}" stroke-width="2.5" fill="none"/>`],
+['Palpatine. Manipulation and domination',`Represents the corruption of political power and the exploitation of human fear. He understands people's weaknesses and turns their desires against them.`,`<g stroke="${RD}" stroke-width="2">${pts(6,28,40,40).map(p=>`<path d="M40 40L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`).join('')}</g><g fill="#6a6a88">${pts(6,28,40,40).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`).join('')}</g><circle cx="40" cy="40" r="7" fill="${RD}"/>`],
+['Obi-Wan Kenobi. Duty and personal tragedy',`Represents loyalty to principles and the difficulty of reconciling personal love with institutional duty. His greatest failure is not simply losing Anakin, but recognising too late how much his friend was suffering.`,`<path d="M24 20V60M56 20V60" stroke="#8a8aa8" stroke-width="4"/><circle cx="40" cy="40" r="8" fill="${BL}" opacity=".9"/><path d="M48 40H56" stroke="${BL}" stroke-width="2" stroke-dasharray="2 3"/>`],
+['Yoda. Wisdom and humility',`Represents the importance of self-control, patience and accepting limitations. Yet his character also reveals that even wise institutions can become complacent and fail to recognise their own mistakes.`,`<circle cx="40" cy="44" r="16" fill="none" stroke="${GD}" stroke-width="2.5"/><path d="M40 12V28" stroke="${GD}" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="44" r="3" fill="${GD}"/>`],
+['Padmé Amidala. Love and political idealism',`Represents compassion, democratic conviction and the belief that people can resolve conflict without surrendering their humanity. Her tragedy is partly that she cannot recognise how far Anakin has fallen until it is too late.`,`<path d="M14 54H66M20 54V36M32 54V28M44 54V32M56 54V40" stroke="#c9b88a" stroke-width="4"/><path d="M12 28H68" stroke="${BL}" stroke-width="3"/>`],
+['Kylo Ren / Ben Solo. Identity and inherited conflict',`Represents the struggle to escape a family legacy while remaining emotionally attached to it. His conflict shows how the desire to become someone new can be undermined by unresolved resentment.`,`<circle cx="40" cy="40" r="22" fill="none" stroke="${RD}" stroke-width="3" stroke-dasharray="6 4"/><path d="M40 40L62 24" stroke="${BL}" stroke-width="3"/><circle cx="40" cy="40" r="6" fill="${SD}"/>`],
+['Rey. Identity and self-definition',`Represents the search for belonging and the possibility of choosing one's identity rather than accepting it as predetermined by ancestry.`,`<path d="M16 62C28 56 34 40 40 24C46 40 52 56 64 62" fill="none" stroke="${SD}" stroke-width="2" opacity=".5"/><circle cx="40" cy="30" r="8" fill="${GD}"/><path d="M40 38V62" stroke="${GD}" stroke-width="2" stroke-dasharray="3 3"/>`]
+];
+const SY=[
+['The red lightsaber',`Represents the Sith's relationship with power and domination. It visually distinguishes their path from the traditional Jedi order, although its symbolism is developed further in the wider Star Wars lore.`,`<path d="M18 62L62 18" stroke="${RD}" stroke-width="7" stroke-linecap="round"/><path d="M18 62L62 18" stroke="#ffb0b0" stroke-width="2" stroke-linecap="round"/>`],
+['Darth Vader\'s mask',`Represents the identity Anakin constructs around his fear, anger and dependence on power. It also conceals the vulnerable person who existed before the transformation.`,`<circle cx="40" cy="40" r="22" fill="#1d1d2e" stroke="#5a5a78" stroke-width="2"/><path d="M40 18V62" stroke="${RD}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="40" cy="40" r="4" fill="${BL}" opacity=".7"/>`],
+['The Death Star',`Represents technological power without moral restraint. Its ability to destroy entire worlds illustrates the terrifying consequences of concentrating destructive power in the hands of an authoritarian regime.`,`<circle cx="40" cy="40" r="22" fill="#1a1a2a" stroke="#6a6a88" stroke-width="2"/><circle cx="40" cy="40" r="13" fill="none" stroke="#6a6a88" stroke-width="1.5"/><circle cx="40" cy="40" r="4" fill="${RD}"/>`],
+['The twin suns of Tatooine',`Represent longing, possibility and the desire to escape an ordinary existence. Luke's gaze towards the horizon becomes an image of a future he has not yet discovered.`,`<circle cx="30" cy="42" r="12" fill="${GD}" opacity=".25"/><circle cx="30" cy="42" r="8" fill="#f6c768"/><circle cx="52" cy="44" r="9" fill="${GD}" opacity=".2"/><circle cx="52" cy="44" r="6" fill="#ffd9a0"/><path d="M8 56H72" stroke="#6a5a4a" stroke-width="2"/>`],
+['The blue lightsaber',`Represents the Jedi tradition and the responsibility associated with it. Its inheritance also connects Luke to his father, making the weapon a symbol of both legacy and choice.`,`<path d="M18 62L62 18" stroke="${BL}" stroke-width="7" stroke-linecap="round"/><path d="M18 62L62 18" stroke="#d6ecff" stroke-width="2" stroke-linecap="round"/>`],
+['The Emperor\'s throne room',`Represents the concentration of political and personal power. Luke's refusal to kill Vader is the moral turning point in a place designed to test his susceptibility to hatred.`,`<path d="M12 64H68M26 64V30M54 64V30M26 30H54" stroke="#6a6a88" stroke-width="3" fill="none"/><circle cx="40" cy="48" r="5" fill="${RD}"/><circle cx="40" cy="48" r="11" fill="${RD}" opacity=".2"/>`],
+['The fires of Mustafar',`Represent the destruction of Anakin's former identity. His physical transformation into Vader mirrors the moral destruction that has already taken place.`,`<path d="M22 66C20 52 34 48 30 34C40 40 44 30 42 18C54 30 60 44 56 56C56 62 52 66 48 68z" fill="${RD}" opacity=".8"/><path d="M32 66C32 58 40 54 40 46C48 54 50 60 46 66z" fill="${GD}"/>`]
+];
+document.getElementById('portgrid').innerHTML=PO.map(s=>`<div class="sym"><svg viewBox="0 0 80 80">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+document.getElementById('symgrid').innerHTML=SY.map(s=>`<div class="sym"><svg viewBox="0 0 80 80">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>Part I. The questions</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=(q.part?`<div class="part">${q.part}</div>`:'')+`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#portraits"><span>II</span>The portraits</a><a href="#symbols"><span>III</span>The symbolism</a><a href="#glance"><span>IV</span>At a glance</a><a href="#p5"><span>V</span>The tragedy of Anakin</a><a href="#p6"><span>VI</span>Anakin and Luke</a><a href="#p7"><span>VII</span>The final argument</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+
+const L=[
+`If Anakin had accepted that he could not control Padmé's fate, would he have become a different person?`,
+`Can someone be a good person while repeatedly making destructive choices?`,
+`Is the Jedi Order partly responsible for Anakin's fall, or does that interpretation risk avoiding Anakin's own responsibility?`,
+`Is it possible to love someone without becoming attached to the idea of keeping them forever?`,
+`If you had the power to prevent the death of someone you loved, what would you be willing to sacrifice?`,
+`Does Luke's decision to spare Vader represent moral courage, or was it an unjustified risk to others?`,
+`Can one act of goodness meaningfully redeem a lifetime of wrongdoing?`,
+`Are people born with an identity, or do they construct it through their decisions?`,
+`Can a society become evil while believing that it is protecting itself?`,
+`What is more difficult: defeating an enemy or refusing to become like them?`
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+const pp=document.getElementById('pp'),pm=document.getElementById('pm'),fin=document.getElementById('finale');
+const len=pp.getTotalLength();pp.style.strokeDasharray=len;
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+pp.style.strokeDashoffset=len*(1-sp);
+const pt=pp.getPointAtLength(len*sp);pm.style.left=(pt.x/10)+'%';pm.style.top=pt.y+'px';
+const c=mix([224,52,58],[74,163,255],Math.min(1,sp*1.15)).join(',');pm.style.background=`rgb(${c})`;pm.style.boxShadow=`0 0 10px 3px rgba(${c},.7)`;
+const r=fin.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.6)));
+fin.style.setProperty('--lw',t.toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

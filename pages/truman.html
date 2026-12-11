@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Truman Show — Philosophical Reading Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1224; --bg2:#121a33; --card:#162040; --line:#26335c;
+  --text:#e6e9f5; --muted:#a3acc9; --gold:#f2b84b; --gold2:#ffd98a;
+  --teal:#4fd1c5; --rose:#ff8fa3; --sky:#7cb7ff;
+  --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(12,18,36,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar b{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.04em}
+.bar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--sans);cursor:pointer}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:60}
+/* drawer */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);background:var(--bg2);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .3s;padding:70px 20px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:15px;color:var(--muted);line-height:1.4}
+.drawer a:hover{background:var(--card);color:var(--gold2)}
+.drawer a span{color:var(--gold);font-family:var(--serif);margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:90px 22px 60px;background:linear-gradient(#1b3a78 0%,#4a79c9 45%,#f4c98a 100%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.hero .kick{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#fff;opacity:.85}
+.hero h1{font-family:var(--serif);font-size:clamp(42px,9vw,86px);line-height:1.02;margin:10px 0 14px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero p{margin:0;color:#fff;font-size:19px;max-width:560px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1700px)}}
+.scroll{margin-top:28px;color:#fff;font-size:13px;opacity:.9;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:0 20px}
+.intro{padding:70px 0 30px}
+.intro p{font-size:19px;color:var(--text)}
+.intro .big{font-family:var(--serif);font-size:clamp(24px,5vw,32px);line-height:1.35;color:var(--gold2);border-left:3px solid var(--gold);padding-left:18px;margin:26px 0}
+/* question cards */
+.q{margin:46px 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:34px 28px;position:relative;overflow:hidden;opacity:0;transform:translateY(30px);transition:all .7s ease}
+.q.show{opacity:1;transform:none}
+.q::before{content:attr(data-n);position:absolute;right:14px;top:-18px;font-family:var(--serif);font-size:150px;font-weight:700;color:rgba(242,184,75,.07);line-height:1;pointer-events:none}
+.q h2{font-family:var(--serif);font-size:clamp(25px,5vw,34px);line-height:1.2;margin:0 0 22px;color:#fff;position:relative}
+.q h2 em{display:block;font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.q p{margin:0 0 15px}
+.q ul{padding-left:0;list-style:none;margin:0 0 16px}
+.q li{padding:10px 14px 10px 40px;margin-bottom:8px;background:var(--bg2);border-radius:12px;position:relative}
+.q li::before{content:"";position:absolute;left:15px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.lab{display:inline-block;margin:22px 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 12px;border-radius:999px}
+.lab.ans{background:rgba(124,183,255,.15);color:var(--sky)}
+.lab.ex{background:rgba(255,143,163,.15);color:var(--rose)}
+.lab.oth{background:rgba(79,209,197,.15);color:var(--teal)}
+.thinker{display:flex;gap:14px;align-items:center;margin:26px 0 12px;padding:16px;background:linear-gradient(135deg,rgba(79,209,197,.14),rgba(79,209,197,.03));border:1px solid rgba(79,209,197,.35);border-radius:16px}
+.thinker .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#0c1224;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px}
+.thinker small{display:block;color:var(--teal);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.thinker strong{font-family:var(--serif);font-size:20px;color:#fff;line-height:1.3}
+.deep{margin:24px 0 4px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(242,184,75,.2),rgba(242,184,75,.06));border:1px solid rgba(242,184,75,.5);font-family:var(--serif);font-size:19px;line-height:1.55;color:var(--gold2)}
+.deep b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.quote{font-family:var(--serif);font-size:22px;font-style:italic;text-align:center;color:#fff;margin:20px 0;padding:6px 10px}
+.quote::before,.quote::after{color:var(--gold)}
+.quote::before{content:"“"}.quote::after{content:"”"}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:420px}
+th{background:var(--bg2);color:var(--gold);text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+/* sections */
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--serif);font-size:clamp(28px,6vw,40px);margin:0 0 10px;color:#fff}
+.sec h2 span{color:var(--gold)}
+.sec>p{color:var(--muted)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;transition:transform .3s,border-color .3s}
+.sym:hover{transform:translateY(-5px);border-color:var(--gold)}
+.sym svg{width:84px;height:84px;margin-bottom:6px}
+.sym h3{font-family:var(--serif);margin:0 0 6px;color:var(--gold2);font-size:20px}
+.sym p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+.msg p{font-size:18px}
+.msg .strong{font-family:var(--serif);font-size:22px;color:#fff;line-height:1.45}
+/* door finale */
+.finale{margin:80px -20px 0;padding:80px 20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(255,217,138,.35),transparent 65%),var(--bg2)}
+.finale .door{width:120px;height:170px;margin:0 auto 28px;position:relative;border:4px solid var(--gold);border-bottom:none;border-radius:60px 60px 0 0;background:linear-gradient(#ffe9b0,#ffc65c);box-shadow:0 0 70px rgba(255,200,90,.7);animation:glow 3s ease-in-out infinite;overflow:hidden}
+.finale .door::after{content:"";position:absolute;left:50%;bottom:0;width:16px;height:46px;margin-left:-8px;background:#0c1224;border-radius:8px 8px 0 0}
+@keyframes glow{50%{box-shadow:0 0 120px rgba(255,200,90,.95)}}
+.finale h2{font-family:var(--serif);font-size:clamp(26px,5vw,36px);margin:0 0 10px;color:#fff}
+.finale p{max-width:560px;margin:0 auto 12px;font-size:19px}
+.finale .hl{font-family:var(--serif);color:var(--gold2);font-size:22px}
+/* questions flip */
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 58px;position:relative;cursor:pointer;transition:border-color .3s}
+.fc:hover{border-color:var(--teal)}
+.fc.open{border-color:var(--gold);background:linear-gradient(135deg,rgba(242,184,75,.18),var(--card))}
+.fc i{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#0c1224;font-style:normal;font-weight:700;display:grid;place-items:center;font-family:var(--serif)}
+.fc .note{max-height:0;overflow:hidden;color:var(--muted);font-size:15px;transition:max-height .4s,margin .4s}
+.fc.open .note{max-height:200px;margin-top:10px}
+.fc small{color:var(--teal);font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:6px}
+.last{margin:34px 0 0;padding:26px;border:1px dashed var(--gold);border-radius:18px;font-family:var(--serif);font-size:22px;line-height:1.5;color:var(--gold2);text-align:center}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:16.5px}.q{padding:28px 18px;border-radius:18px}.q::before{font-size:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bar"><b>THE TRUMAN SHOW</b><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="sun"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="1230" cy="260" r="210" fill="url(#sun)"/>
+  <circle cx="1230" cy="260" r="46" fill="#fff3c4"/>
+  <g fill="#fff" opacity=".85">
+    <g class="cloud" style="animation-duration:70s"><ellipse cx="200" cy="170" rx="90" ry="26"/><ellipse cx="250" cy="150" rx="60" ry="26"/></g>
+    <g class="cloud" style="animation-duration:95s;animation-delay:-40s"><ellipse cx="300" cy="320" rx="110" ry="30"/><ellipse cx="360" cy="296" rx="64" ry="28"/></g>
+    <g class="cloud" style="animation-duration:120s;animation-delay:-80s"><ellipse cx="100" cy="90" rx="80" ry="22"/><ellipse cx="150" cy="72" rx="50" ry="22"/></g>
+  </g>
+  <!-- sea -->
+  <path d="M0 640 Q200 620 400 640 T800 640 T1200 640 T1600 640 V900 H0Z" fill="#2a5fa8" opacity=".85"/>
+  <path d="M0 700 Q200 680 400 700 T800 700 T1200 700 T1600 700 V900 H0Z" fill="#1e4a8a"/>
+  <!-- tiny houses -->
+  <g fill="#fbe7c6"><rect x="1050" y="590" width="60" height="40"/><rect x="1130" y="600" width="50" height="30"/><rect x="1200" y="585" width="70" height="45"/></g>
+  <g fill="#c55a4a"><path d="M1042 590l38-26 38 26z"/><path d="M1124 600l31-22 31 22z"/><path d="M1192 585l43-30 43 30z"/></g>
+  <!-- figure at the edge -->
+  <g transform="translate(1380 560)" fill="#0c1224"><circle cx="0" cy="0" r="12"/><rect x="-10" y="12" width="20" height="46" rx="8"/><rect x="-10" y="56" width="8" height="32"/><rect x="2" y="56" width="8" height="32"/></g>
+  <path d="M1340 650h120" stroke="#0c1224" stroke-width="6" opacity=".4"/>
+  <!-- dome edge -->
+  <ellipse cx="800" cy="1050" rx="1100" ry="520" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+</svg>
+<div class="in">
+  <div class="kick">Peter Weir · 1998 · A philosophical reading guide</div>
+  <h1>The Truman Show</h1>
+  <p>The questions it asks about life, freedom, reality, and human existence.</p>
+  <div class="scroll">↓ scroll to begin</div>
+</div>
+</header>
+
+<main>
+<section class="intro">
+  <p>The Truman Show (1998), directed by Peter Weir, is far more than a film about a man who discovers that his life is a television programme.</p>
+  <p>It is a philosophical experiment disguised as a movie.</p>
+  <p>At its heart, the film asks something deeply uncomfortable:</p>
+  <div class="big">If everything you believe about your life is constructed by someone else, how would you know?</div>
+  <p>Truman believes he has friends, a marriage, a job, a community and a predictable future. But almost everything around him has been carefully manufactured. His fears have been engineered. His relationships have been scripted. Even the weather is controlled.</p>
+  <p>Yet, despite living in a fabricated world, his emotions are real.</p>
+  <p>That contradiction is where the film becomes interesting.</p>
+  <p>Let's explore the major philosophical questions it raises, their possible answers, and the connections to philosophy, psychology, literature and real life.</p>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec">
+  <h2>The film's philosophical connections <span>at a glance</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Question</th><th>Connection</th><th>Central concept</th></tr></thead>
+  <tbody>
+  <tr><td>What is freedom?</td><td>Sartre</td><td>Existential freedom</td></tr>
+  <tr><td>What is reality?</td><td>Plato</td><td>Allegory of the Cave</td></tr>
+  <tr><td>Is comfort better than truth?</td><td>Kant</td><td>Human dignity and autonomy</td></tr>
+  <tr><td>Can we truly love someone?</td><td>Martin Buber</td><td>I-Thou relationship</td></tr>
+  <tr><td>Why fear the unknown?</td><td>Kierkegaard</td><td>Anxiety and possibility</td></tr>
+  <tr><td>Who controls us?</td><td>Foucault</td><td>Surveillance and discipline</td></tr>
+  <tr><td>Is ignorance bliss?</td><td>The Matrix / Plato</td><td>Illusion and knowledge</td></tr>
+  <tr><td>Do we perform for others?</td><td>Erving Goffman</td><td>Social performance</td></tr>
+  <tr><td>Does suffering matter?</td><td>Nietzsche</td><td>Self-overcoming</td></tr>
+  <tr><td>What is an authentic life?</td><td>Heidegger</td><td>Authenticity</td></tr>
+  <tr><td>Why question reality?</td><td>Socrates</td><td>The examined life</td></tr>
+  <tr><td>Can control be justified by love?</td><td>Plato / political philosophy</td><td>Paternalism</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="symbols">
+  <h2>The deeper <span>symbolism</span></h2>
+  <p>Beyond its philosophical questions, the film uses several recurring symbols to communicate its ideas.</p>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="8" y="40" width="64" height="30" rx="3" fill="#26335c"/><path d="M8 40L40 14l32 26z" fill="#f2b84b"/><rect x="32" y="50" width="16" height="20" fill="#0c1224"/></svg><h3>Seahaven</h3><p>Represents manufactured perfection. A world that looks ideal because everything unpredictable has been removed.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M6 60A34 34 0 0 1 74 60Z" fill="#4a79c9"/><circle cx="52" cy="38" r="7" fill="#fff3c4"/><path d="M6 60h68" stroke="#f2b84b" stroke-width="3"/></svg><h3>The artificial sky</h3><p>Represents the limits of human perception. Truman mistakes the boundaries of his constructed world for the boundaries of existence.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M0 44q10-10 20 0t20 0 20 0 20 0v36H0z" fill="#2a8fa8"/><path d="M0 56q10-10 20 0t20 0 20 0 20 0v24H0z" fill="#1e5a8a"/><path d="M34 40l6-24 6 24z" fill="#fff"/></svg><h3>The ocean</h3><p>Represents fear, uncertainty and the psychological barriers that prevent Truman from discovering the truth.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M20 76V34a20 20 0 0 1 40 0v42z" fill="#ffd98a"/><path d="M20 76V34a20 20 0 0 1 40 0v42z" fill="none" stroke="#f2b84b" stroke-width="3"/><circle cx="52" cy="50" r="2.5" fill="#0c1224"/></svg><h3>The exit door</h3><p>Represents the possibility of a life beyond everything Truman has ever known. It is not a promise of happiness, only an opportunity for freedom.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M40 68C14 50 10 30 24 22c8-4 14 0 16 6 2-6 8-10 16-6 14 8 10 28-16 46z" fill="#ff8fa3"/></svg><h3>Sylvia</h3><p>Represents truth, genuine human connection and the possibility of a world beyond the manufactured narrative.</p></div>
+  </div>
+</section>
+
+<section class="sec msg">
+  <h2>So, what is the <span>ultimate message?</span></h2>
+  <p>I would argue that the film is not simply telling us to reject society, distrust everyone or abandon comfortable lives in pursuit of some absolute truth.</p>
+  <p>That would be a rather simplistic interpretation.</p>
+  <p>Its message is more subtle.</p>
+  <p class="strong">A life can look perfect from the outside and still be fundamentally wrong if the person living it has no control over it.</p>
+  <p>Truman's life is comfortable, but it is not his.</p>
+  <p>He has relationships, but they are not built on mutual honesty.</p>
+  <p>He has choices, but the world has been designed to restrict the choices that matter.</p>
+  <p>He has an identity, but that identity has been manufactured by someone else.</p>
+  <p>And when he finally discovers the truth, he makes a decision that captures the entire philosophical argument of the movie.</p>
+  <p>He chooses an uncertain reality over a comfortable illusion.</p>
+  <p>He chooses the possibility of failure over guaranteed deception.</p>
+  <p class="strong">He chooses to become the author of his own existence.</p>
+</section>
+
+<section class="finale">
+  <div class="door"></div>
+  <h2>The final philosophical thought</h2>
+  <p>There is something particularly beautiful about the final scene.</p>
+  <p>Truman does not leave because he knows the outside world will be better.</p>
+  <p>He leaves because he understands that he cannot continue living a life that belongs to someone else.</p>
+  <p>And perhaps that is the most important distinction between happiness and freedom.</p>
+  <p class="hl">Happiness asks whether you enjoy the life you are living.</p>
+  <p class="hl">Freedom asks whether it is actually your life to live.</p>
+  <p>Truman does not know what awaits him outside that door. But for the first time, whatever happens next will be his own story.</p>
+  <p>That is what makes the ending so powerful.</p>
+</section>
+
+<section class="sec">
+  <h2>Questions worth <span>sitting with</span></h2>
+  <p>These are perhaps the most interesting questions because they do not have straightforward answers. Tap a card to mark it as one you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="last">If someone showed you that much of what you believe about your life was constructed by other people, would you have the courage to walk through the door, even if you had absolutely no idea what was waiting on the other side?</div>
+</section>
+</main>
+<footer>The Truman Show · a philosophical reading guide</footer>
+
+<script>
+const Q=[
+{t:"What does it mean to be free?",b:[
+["p","This is arguably the central question of the entire movie."],
+["p","Truman has a house, a job, a wife and the freedom to walk around his town. Nobody physically chains him to his home."],
+["p","Yet he isn't free."],
+["p","His surroundings have been designed to make certain choices seem natural and others impossible. His fear of water prevents him from leaving the island. His wife discourages his curiosity. His best friend reassures him whenever he starts questioning reality."],
+["p","He has the appearance of freedom without its substance."],
+["ans","The philosophical answer"],
+["p","Freedom is not simply having choices. It is having the ability to examine those choices, question the circumstances that shape them, and act according to one's own judgement."],
+["p","There is a distinction between:"],
+["ul",["<b>Freedom of choice:</b> Being able to choose between the options presented to you.","<b>Freedom of thought:</b> Being able to question why those options exist.","<b>Freedom of existence:</b> Having the opportunity to determine what kind of life you want to live."]],
+["p","Truman initially possesses the first, but lacks the other two."],
+["p","His awakening begins when he stops accepting the options presented to him."],
+["thinker","Jean-Paul Sartre","Existentialism"],
+["p","Sartre argued that human beings are condemned to be free."],
+["p","This sounds contradictory, but his point is that we cannot escape the responsibility of choosing what to do with our existence."],
+["p","Even refusing to choose is itself a choice."],
+["p","Truman's life has been predetermined by Christof, but his eventual decision to leave demonstrates existential freedom."],
+["p","Christof can construct Truman's circumstances, but he cannot ultimately determine what Truman will choose."],
+["deep","You might not control the circumstances into which you are born, but you remain responsible for how you respond to them."],
+["ex","Real-life example"],
+["p","Consider someone who follows a career path simply because their parents expect it."],
+["p","They study a particular subject, pursue a particular profession and live according to a predetermined idea of success."],
+["p","They might technically be free to choose something else, but fear, conditioning and social expectations make alternatives feel impossible."],
+["p","The question becomes:"],
+["quoteQ","Are you choosing your life, or merely performing the life that others have chosen for you?"]
+]},
+{t:"How do we know that our reality is real?",b:[
+["p","Truman's entire world is an elaborate construction."],
+["p","The sky is artificial. The ocean is contained. His neighbours are actors. His marriage is a performance."],
+["p","But here's the interesting part."],
+["p","Truman experiences genuine happiness, sadness, affection, disappointment and fear."],
+["p","His reality is manufactured, but his experiences are not necessarily meaningless."],
+["ans","The philosophical answer"],
+["p","We rarely experience reality directly. We experience it through our senses, interpretations, memories and beliefs."],
+["p","Our understanding of the world is based on information that we assume to be trustworthy."],
+["p","But what happens when the very systems through which we understand reality are manipulated?"],
+["p","The film suggests that certainty is difficult when the source of our information cannot be trusted."],
+["thinker","Plato","Allegory of the Cave"],
+["p","In Plato's Allegory of the Cave, prisoners are chained inside a cave and can only see shadows projected onto a wall."],
+["p","Because they have never experienced anything else, they mistake those shadows for reality."],
+["p","One prisoner eventually escapes and discovers the world outside."],
+["p","When he returns to explain what he has discovered, the others struggle to believe him."],
+["p","The parallels are striking:"],
+["table",["Plato's Cave","The Truman Show"],[["The cave","Seahaven"],["Shadows on the wall","Manufactured reality"],["Prisoners","Truman and the audience"],["The person who escapes","Truman"],["The world outside","Reality beyond the dome"]]],
+["p","However, there is an important difference."],
+["p","Plato's prisoners are trapped by ignorance. Truman is trapped by an intentional system of deception."],
+["deep","Sometimes the greatest obstacle to discovering the truth is not the absence of evidence, but the fact that everything you have been taught tells you to reject it."],
+["ex","A modern example"],
+["p","Social media algorithms can create personalised information environments."],
+["p","Two people can live in the same society but receive radically different versions of political events, social issues and public debates."],
+["p","Neither necessarily sees the complete picture."],
+["p","This does not mean everything is fake. It means our perception of reality can be selectively shaped."],
+["p","The question is not merely whether something is real."],
+["quoteQ","It is whether we have enough independent evidence to know that it is."]
+]},
+{t:"Is a comfortable lie better than an uncomfortable truth?",b:[
+["p","This is perhaps the film's most morally complicated question."],
+["p","Christof genuinely believes he has given Truman a better life."],
+["p","He argues that the outside world is cruel, unpredictable and dangerous. Seahaven, on the other hand, is safe, organised and controlled."],
+["p","In one of the most revealing moments, Christof effectively offers Truman a choice between the imperfect real world and the artificial paradise he has created."],
+["p","His argument is not entirely unreasonable."],
+["p","The outside world really can be cruel."],
+["p","But does that justify deceiving someone throughout their entire life?"],
+["ans","The philosophical answer"],
+["p","Comfort and happiness are valuable, but they cannot automatically justify deception."],
+["p","A person cannot meaningfully consent to a life when they have been deliberately denied the information necessary to make that decision."],
+["p","Truman never agreed to participate in the programme."],
+["p","His comfort was built on the removal of his autonomy."],
+["p","The problem with Christof's argument is that he assumes he has the authority to decide what kind of life Truman should live."],
+["thinker","Immanuel Kant","Human dignity"],
+["p","Kant argued that human beings should always be treated as ends in themselves, never merely as means to someone else's purposes."],
+["p","Christof treats Truman as a means to:"],
+["ul",["Entertainment.","Commercial success.","Audience engagement.","His own artistic vision."]],
+["p","Even if Truman is happy at certain moments, he is being used without consent."],
+["p","This is a violation of his dignity as an autonomous human being."],
+["ex","Real-life example"],
+["p","Imagine someone lying to a person about an important truth because they believe that knowing it would make them unhappy."],
+["p","Perhaps they hide a major decision, manipulate their choices or deliberately prevent them from discovering an opportunity."],
+["p","Their intention might be protective."],
+["p","But good intentions do not automatically make an action ethical."],
+["deep","Do we have the right to take away someone's freedom simply because we believe we know what is best for them? The film's answer is essentially no."]
+]},
+{t:"Can you truly love someone if you do not know who they really are?",b:[
+["p","Truman's marriage to Meryl is one of the film's most disturbing relationships."],
+["p","He believes they share an intimate life."],
+["p","He trusts her, makes plans with her and imagines growing old with her."],
+["p","But Meryl is performing a role."],
+["p","Her affection is part of a production."],
+["p","This raises an uncomfortable question: If one person is emotionally genuine and the other is pretending, can the relationship be called love?"],
+["ans","The philosophical answer"],
+["p","Love requires more than affection. It requires recognition of another person as an independent individual."],
+["p","It involves honesty, vulnerability, mutual understanding and the freedom to choose one another."],
+["p","Truman's feelings are genuine, but the relationship itself is fundamentally unequal."],
+["p","He loves a person he believes he knows. Meryl is playing a character designed to fulfil his expectations."],
+["p","There is no genuine mutual intimacy."],
+["thinker","Martin Buber","The I-Thou relationship"],
+["p","Buber distinguished between two ways of relating to others:"],
+["ul",["<b>I-It:</b> Treating another person as an object, something to use, control or categorise.","<b>I-Thou:</b> Encountering another person as a complete human being with their own existence and individuality."]],
+["p","Meryl's relationship with Truman is fundamentally an I-It relationship."],
+["p","She does not encounter him as an equal. She participates in a performance in which he is the central subject."],
+["p","Sylvia, however, represents something different."],
+["p","She tries to tell Truman the truth, even though doing so threatens the entire production."],
+["p","Her connection with him is based on recognising him as a person rather than a character."],
+["ex","Real-life example"],
+["p","Consider relationships in which people love an idealised version of someone rather than the actual person."],
+["p","They love the image, the expectations or the role that person fulfils."],
+["p","But genuine intimacy requires accepting that the other person has an independent identity, desires and imperfections."],
+["deep","Being loved for who someone wants you to be is not the same as being loved for who you actually are."]
+]},
+{t:"Why are human beings so afraid of the unknown?",b:[
+["p","Truman's fear of water is not accidental."],
+["p","Christof deliberately engineers his father's supposed death at sea to create a traumatic association with water."],
+["p","This becomes one of the strongest psychological barriers preventing Truman from leaving Seahaven."],
+["p","The irony is that Truman must confront the very fear that was deliberately implanted to control him."],
+["ans","The philosophical answer"],
+["p","Human beings often prefer familiar suffering to unfamiliar possibilities."],
+["p","The known world provides predictability."],
+["p","Even when something is unsatisfying, we understand how to navigate it."],
+["p","The unknown demands uncertainty, vulnerability and the possibility of failure."],
+["p","But avoiding uncertainty also means avoiding possibilities."],
+["thinker","Søren Kierkegaard","Anxiety and freedom"],
+["p","Kierkegaard explored anxiety as something deeply connected to human freedom."],
+["p","He described anxiety as the dizziness of freedom."],
+["p","When we realise that multiple possibilities are available to us, we also realise that we must choose."],
+["p","And choosing is frightening because we cannot know every consequence beforehand."],
+["p","Truman's fear is initially imposed from outside, but his final journey represents something more profound."],
+["p","He chooses uncertainty over predetermined safety."],
+["ex","Real-life example"],
+["p","Someone might remain in an unfulfilling job because they fear unemployment."],
+["p","Another person might avoid pursuing an ambition because they fear failure."],
+["p","Someone might remain in a restrictive relationship because the prospect of being alone feels worse."],
+["p","In each case, the familiar becomes psychologically safer than the unknown."],
+["p","But safety and fulfilment are not necessarily the same thing."],
+["deep","Sometimes the thing that frightens us most is also the thing standing between us and a meaningful life."]
+]},
+{t:"Who has the right to control another person's life?",b:[
+["p","Christof is arguably the film's most interesting character from an ethical perspective."],
+["p","He does not see himself as a villain."],
+["p","He sees himself as an artist, creator and protector."],
+["p","He has constructed an entire world around Truman and believes that this gives him a certain authority over Truman's existence."],
+["p","But his authority is never legitimate."],
+["ans","The philosophical answer"],
+["p","Power does not create moral authority."],
+["p","The ability to control someone does not mean you have the right to control them."],
+["p","Christof possesses enormous technological and institutional power, but Truman has never consented to surrender his autonomy."],
+["p","The distinction between authority and domination becomes crucial here."],
+["p","Legitimate authority should have limits, accountability and respect for the people subject to it."],
+["p","Christof has none of these."],
+["thinker","Michel Foucault","Surveillance and the Panopticon"],
+["p","Foucault explored how institutions use surveillance, observation and discipline to regulate human behaviour."],
+["p","One important concept is the Panopticon."],
+["p","It is a prison design in which prisoners can potentially be observed at any moment by a central watchtower."],
+["p","Because they cannot know when they are being watched, they begin regulating their own behaviour."],
+["p","Truman's world operates on a much larger scale."],
+["p","He is constantly observed, and his behaviour is manipulated through:"],
+["ul",["Social pressure.","Manufactured fear.","Advertising.","Controlled information.","Artificial relationships."]],
+["p","The most effective form of control is not necessarily physical imprisonment."],
+["p","It is creating an environment in which the individual begins to restrict themselves."],
+["ex","Modern example"],
+["p","Consider digital surveillance."],
+["p","People may change what they search for, say or express because they know their activities are being monitored."],
+["p","They might not be directly ordered to behave differently."],
+["p","The awareness of observation itself changes their behaviour."],
+["deep","The most sophisticated form of control is one in which people believe they are acting entirely on their own."]
+]},
+{t:"Is ignorance really bliss?",b:[
+["p","This question connects directly to Truman's decision to investigate the inconsistencies around him."],
+["p","Before discovering the truth, Truman has a relatively comfortable existence."],
+["p","He has no idea that millions of people are watching him."],
+["p","After discovering the truth, his life becomes terrifying."],
+["p","Every relationship becomes questionable. Every memory becomes uncertain. Every familiar place becomes suspicious."],
+["p","Would he have been happier if he had never discovered the truth?"],
+["ans","The philosophical answer"],
+["p","Ignorance can protect us from psychological discomfort, but it can also prevent us from living authentically."],
+["p","There is a difference between being happy because your life is meaningful and being happy because you have been prevented from recognising its problems."],
+["p","The latter is fragile."],
+["p","It depends on maintaining the deception."],
+["thinker","The Matrix","Simulated reality"],
+["p","This is strongly connected to The Matrix."],
+["p","Morpheus offers Neo a choice:"],
+["ul",["<b>The blue pill.</b> Continue living in the familiar illusion.","<b>The red pill.</b> Discover the truth, regardless of how unpleasant it might be."]],
+["p","The comparison is almost unavoidable."],
+["p","Both films question whether an artificial but comfortable existence is preferable to an uncomfortable reality."],
+["p","However, there is a subtle distinction."],
+["p","In The Matrix, the illusion is maintained through an elaborate technological system that enslaves humanity."],
+["p","In The Truman Show, the illusion is also maintained by human relationships, commercial incentives and the entertainment industry."],
+["p","The latter is arguably more unsettling because it resembles ordinary social structures."],
+["oth","A counterargument worth considering"],
+["p","Is truth always preferable?"],
+["p","Not necessarily."],
+["p","There are situations in which withholding information can prevent unnecessary suffering, particularly when someone is not ready to process it."],
+["p","But this does not justify systematically deceiving an autonomous adult about the fundamental nature of their existence."],
+["deep","Truth may destroy your comfort, but comfort built on deception is not necessarily worth preserving."]
+]},
+{t:"Are we living for ourselves, or performing for an audience?",b:[
+["p","This question becomes particularly interesting when we examine the audience inside the movie."],
+["p","Millions of people watch Truman grow up."],
+["p","They know his routines, his marriage, his fears and his personal struggles."],
+["p","They become emotionally attached to him."],
+["p","Some genuinely care about him."],
+["p","But they also consume his suffering as entertainment."],
+["p","They celebrate his milestones while simultaneously participating in the system that deprives him of freedom."],
+["p","The audience loves Truman, but it does not necessarily respect him."],
+["ans","The philosophical answer"],
+["p","There is a difference between being seen and being understood."],
+["p","There is also a difference between receiving attention and having meaningful human connections."],
+["p","When life becomes a performance, the individual may begin prioritising how they appear over who they actually are."],
+["thinker","Erving Goffman","Dramaturgical sociology"],
+["p","Goffman proposed that social interaction often resembles theatrical performance."],
+["p","He distinguished between:"],
+["ul",["<b>Front stage:</b> The version of ourselves we present to others.","<b>Back stage:</b> The space where we can step away from public expectations and performative behaviour."]],
+["p","Truman has no genuine backstage."],
+["p","His home, workplace, relationships and private moments are all part of the production."],
+["p","His entire existence is front stage."],
+["p","This makes his situation especially disturbing."],
+["p","He cannot simply take off the mask because he does not even know he is wearing one."],
+["ex","Modern example"],
+["p","Social media creates a similar tension."],
+["p","People often curate their online identities."],
+["p","They select photographs, experiences and achievements that create a particular impression."],
+["p","The danger is that the distinction between the performed identity and the actual identity can gradually become blurred."],
+["p","We begin asking:"],
+["ul",["Will people like this?","Does this make me look successful?","Is this experience worth sharing?","How will others perceive me?"]],
+["p","Instead of asking what we genuinely want."],
+["deep","A life designed entirely for the approval of others can become a performance in which the performer eventually forgets who they are."]
+]},
+{t:"Does suffering have a necessary place in human life?",b:[
+["p","Christof's Seahaven is designed to minimise suffering."],
+["p","There are no meaningful dangers, unpredictable social consequences or genuine challenges that Truman is allowed to confront."],
+["p","Christof believes that this makes Seahaven an ideal environment."],
+["p","But there is a problem."],
+["p","Truman has been denied the opportunity to experience the full range of human existence."],
+["ans","The philosophical answer"],
+["p","Suffering is not inherently good, and we should not romanticise it."],
+["p","But uncertainty, difficulty and loss are unavoidable aspects of human existence."],
+["p","A meaningful life cannot be guaranteed to be a painless one."],
+["p","Sometimes adversity forces us to reconsider our assumptions, develop resilience and discover what genuinely matters to us."],
+["thinker","Friedrich Nietzsche","Self-overcoming"],
+["p","Nietzsche explored the relationship between suffering, self-overcoming and personal development."],
+["p","His philosophy challenges the assumption that happiness should be the only objective of existence."],
+["p","One of his recurring ideas is that individuals can transform hardship into an opportunity for growth."],
+["p","Consider his famous phrase:"],
+["quote","What does not kill me makes me stronger."],
+["p","It should not be interpreted as meaning that all suffering automatically makes people stronger. Some suffering destroys, traumatises or limits people."],
+["p","Rather, the philosophical point is that our relationship with hardship can shape who we become."],
+["oth","Applying this to Truman"],
+["p","Truman's father is supposedly lost at sea."],
+["p","That traumatic experience becomes the foundation of his fear."],
+["p","Christof uses suffering to restrict him."],
+["p","But Truman eventually confronts that fear."],
+["p","The same ocean that represents his greatest psychological barrier becomes the path to his freedom."],
+["p","There is something beautifully symbolic about this."],
+["deep","A life without the possibility of suffering might also be a life without the possibility of courage."]
+]},
+{t:"What does it mean to live an authentic life?",b:[
+["p","This brings us to the film's ending."],
+["p","Truman reaches the edge of the artificial world."],
+["p","Christof speaks to him, attempting to convince him that the world outside is no better than the one he has known."],
+["p","He offers familiarity, security and protection."],
+["p","But Truman chooses to leave."],
+["p","He does not know what awaits him."],
+["p","He does not know whether the outside world will accept him."],
+["p","He does not even know whether he will find Sylvia."],
+["p","Nevertheless, he leaves."],
+["p","Why?"],
+["p","Because he would rather experience an uncertain reality than continue living a predetermined illusion."],
+["ans","The philosophical answer"],
+["p","An authentic life is not necessarily a successful, comfortable or happy life."],
+["p","It is a life in which your choices, values and actions genuinely belong to you."],
+["p","Authenticity requires recognising that you are not merely the product of other people's expectations."],
+["p","You must take responsibility for defining your existence."],
+["thinker","Martin Heidegger","Authenticity and das Man"],
+["p","Heidegger explored the distinction between living authentically and living in accordance with the expectations of the anonymous social world, which he called das Man."],
+["p","This roughly describes the tendency to live according to what \"one\" normally does."],
+["ul",["One studies what everyone studies.","One pursues what society calls successful.","One accepts what everyone considers normal."]],
+["p","The individual becomes absorbed in conventional expectations rather than confronting their own possibilities."],
+["p","Truman's Seahaven represents an extreme version of this condition."],
+["p","His life has already been decided for him."],
+["p","His final decision is an act of reclaiming his existence."],
+["ex","A real-life example"],
+["p","You might choose a career because it genuinely interests you."],
+["p","Or you might choose it because everyone around you considers it prestigious."],
+["p","You might pursue a particular lifestyle because it fulfils you."],
+["p","Or because you believe it is what a successful person is supposed to want."],
+["p","The external choices might look identical."],
+["p","The difference lies in the reasoning behind them."],
+["deep","Authenticity begins when you stop confusing society's expectations with your own desires."]
+]},
+{t:"Is it possible to be free without knowing what freedom looks like?",b:[
+["p","This is a slightly different question from the first one."],
+["p","Truman does not initially understand that he is imprisoned."],
+["p","He has never experienced the outside world."],
+["p","He has no reliable reference point for comparison."],
+["p","So how does he begin wanting something he cannot fully imagine?"],
+["ans","The philosophical answer"],
+["p","Human curiosity and the desire for meaning can emerge even within highly controlled environments."],
+["p","Contradictions, unexplained events and emotional experiences can make us question the assumptions that structure our lives."],
+["p","Truman begins noticing things that do not fit."],
+["ul",["A stage light falls from the sky.","A radio transmission describes his movements.","His wife behaves strangely.","His father's appearance contradicts the story he has been told."]],
+["p","The accumulated inconsistencies make his existing understanding of reality increasingly difficult to maintain."],
+["thinker","Socrates","The examined life"],
+["p","Socrates famously stated:"],
+["quote","The unexamined life is not worth living."],
+["p","His point was not that everyone must constantly question everything."],
+["p","Rather, human beings should examine their beliefs, values and assumptions instead of accepting them unquestioningly."],
+["p","Truman's transformation begins with precisely this process."],
+["p","He starts asking questions."],
+["p","And once he begins questioning his world, he cannot comfortably return to his previous ignorance."],
+["ex","Real-life example"],
+["p","Think about beliefs you have held since childhood."],
+["p","Perhaps you believe a particular profession is the only respectable choice."],
+["p","Perhaps you assume a particular definition of success is universal."],
+["p","Perhaps you accept certain social expectations without ever examining their origins."],
+["p","The moment you ask why, you begin the process of independent thinking."],
+["deep","Freedom may begin long before we physically escape anything. It begins when we develop the courage to question what we have been taught to accept."]
+]},
+{t:"Does the pursuit of truth justify destroying someone else's happiness?",b:[
+["p","This is the most interesting question to ask about Christof himself."],
+["p","He has spent decades constructing Seahaven."],
+["p","He believes his creation is extraordinary."],
+["p","He has invested his identity, career and emotional energy into Truman's world."],
+["p","From his perspective, Truman's departure is not simply an escape."],
+["p","It is the destruction of everything Christof has built."],
+["p","So perhaps Christof genuinely believes that Truman leaving would be a mistake."],
+["p","But does that matter?"],
+["ans","The philosophical answer"],
+["p","There is a fundamental difference between caring about someone and needing to control them."],
+["p","Christof's attachment to Truman is possessive."],
+["p","He wants Truman to remain because Truman gives meaning to Christof's own creation."],
+["p","He cannot accept that Truman might choose a life outside the world he designed."],
+["p","In that sense, Christof's love is conditional."],
+["p","He values Truman most when Truman behaves according to his expectations."],
+["thinker","Plato","The philosopher-king and paternalism"],
+["p","Plato's ideal philosopher-king governs because of superior wisdom and an understanding of the good."],
+["p","Christof resembles a distorted version of this idea."],
+["p","He believes his superior knowledge gives him the right to govern Truman's life."],
+["p","But the problem is that knowledge and wisdom do not automatically grant someone unlimited moral authority."],
+["p","Even if Christof knows more about the world than Truman, he has no right to decide that Truman should remain ignorant."],
+["p","This is the problem of paternalism: restricting someone's autonomy supposedly for their own good."],
+["deep","The belief that you know what is best for another person can become an excuse for denying them the right to decide for themselves."]
+]}
+];
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{
+  const n=i+1; let s='';
+  q.b.forEach(b=>{
+    const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='ul')s+='<ul>'+b[1].map(x=>`<li>${x}</li>`).join('')+'</ul>';
+    else if(k==='ans')s+=`<span class="lab ans">${b[1]}</span>`;
+    else if(k==='ex')s+=`<span class="lab ex">${b[1]}</span>`;
+    else if(k==='oth')s+=`<span class="lab oth">${b[1]}</span>`;
+    else if(k==='thinker')s+=`<div class="thinker"><div class="ic">${b[1][0]}</div><div><small>Philosophical connection · ${b[2]}</small><strong>${b[1]}</strong></div></div>`;
+    else if(k==='deep')s+=`<div class="deep"><b>The deeper idea</b>${b[1]}</div>`;
+    else if(k==='quote')s+=`<div class="quote">${b[1]}</div>`;
+    else if(k==='quoteQ')s+=`<div class="deep"><b>The question</b>${b[1]}</div>`;
+    else if(k==='table')s+=`<div class="tw"><table><thead><tr>${b[1].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  });
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${n}</span>${q.t}</a>`;
+});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>◆</span>Symbolism</a>';
+
+// drawer
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+
+// progress
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+
+// closing questions
+const L=[
+["If Truman had been told the truth from birth but willingly chosen to remain in Seahaven, would his life have been morally acceptable?","Consent"],
+["If someone is genuinely happy in an illusion, is revealing the truth always the right thing to do?","Truth vs happiness"],
+["Are our identities truly our own, or are they largely constructed by our families, cultures, education and expectations?","Identity"],
+["If society rewards conformity and punishes independent thinking, how much freedom do we really possess?","Freedom"],
+["Can love exist without honesty? Can someone genuinely love another person while systematically manipulating them?","Love"],
+["If the outside world is also full of manipulation, exploitation and suffering, was Truman's escape actually a better decision?","The outside world"],
+["Would you choose a predictable life in which you are guaranteed happiness, or an uncertain life in which you have complete freedom?","Your choice"]
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l[0]}<small>${l[1]}</small></div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body>
+</html>

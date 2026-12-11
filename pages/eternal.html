@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eternal Sunshine of the Spotless Mind — The Philosophy of Love, Memory, Identity, and Letting Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acr:59 127 212; --ac:rgb(var(--acr));
+  --bg:#eef4f9; --card:rgba(255,255,255,.8); --line:#c9d9e8;
+  --ink:#1c2a3a; --muted:#5b6f84; --frost:#dbe8f3; --snow:#ffffff;
+  --head:'Outfit',system-ui,sans-serif; --serif:'Newsreader',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;transition:background-color 1.6s ease}
+body.warm{background:#fbf0e2}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:60}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(238,244,249,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar b{font-family:var(--head);font-weight:600;color:var(--ac);font-size:13px;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:10px}
+.bar button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--sans);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#f7fafd;border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .3s;padding:70px 20px 30px;overflow:auto;box-shadow:-8px 0 30px rgba(28,42,58,.1)}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:10px;font-size:15px;line-height:1.4}
+.drawer a:hover{background:var(--frost);color:var(--ink)}
+.drawer a span{color:var(--ac);font-family:var(--head);font-weight:600;margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(28,42,58,.35);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:90px 22px 60px;background:linear-gradient(180deg,#9ab6d0 0%,#c6d9ea 45%,#eef4f9 100%)}
+.hero svg.house{position:absolute;left:50%;top:9%;width:min(520px,112vw);transform:translateX(-50%)}
+.pc{transform-box:fill-box;transform-origin:center;animation:dis 18s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes dis{0%,18%{opacity:1;transform:none}52%,66%{opacity:0;transform:translate(var(--dx,0),var(--dy,30px)) rotate(var(--r,0deg))}92%,100%{opacity:1;transform:none}}
+.glow{animation:wg 4s ease-in-out infinite}
+@keyframes wg{50%{opacity:.45}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%;z-index:2}
+.kick{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#3d5a78}
+.hero h1{font-family:var(--head);font-weight:600;font-size:clamp(33px,8.4vw,72px);line-height:1.06;margin:10px 0 14px;letter-spacing:-.01em;animation:dev 3.6s ease-out both}
+@keyframes dev{from{filter:blur(14px) grayscale(1);opacity:.1}to{filter:none;opacity:1}}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(20px,4.6vw,27px);line-height:1.4;color:#2e4560;margin:0 0 6px;max-width:620px}
+.scroll{margin-top:22px;color:#3d5a78;font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.epi{margin:40px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(23px,5.2vw,31px);line-height:1.4;color:var(--ink);text-align:center;padding:0 6px}
+.epi::before,.epi::after{content:"";display:block;width:60px;height:3px;background:var(--ac);margin:18px auto;border-radius:3px}
+.warn{margin:30px 0 0;padding:14px 18px;border:1px solid rgb(var(--acr)/.5);background:rgb(var(--acr)/.1);border-radius:12px;color:var(--ink);font-size:15px}
+.warn b{display:block;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--ac)}
+.intro{padding:40px 0 10px}
+.intro p{font-size:19px;margin:0 0 16px}
+.intro .big{font-family:var(--serif);font-style:italic;font-size:clamp(22px,4.8vw,29px);line-height:1.5;border-left:3px solid var(--ac);padding-left:18px;margin:26px 0}
+.tip{margin:20px 0 0;padding:12px 16px;background:#fff;border:1px dashed var(--line);border-radius:12px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.tip span{border-bottom:1px dotted var(--ac);color:var(--ink)}
+.q{margin:44px 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:34px 28px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease;box-shadow:0 10px 40px rgba(60,100,140,.08)}
+.q.show{opacity:1;transform:none}
+.q::before{content:attr(data-n);position:absolute;right:14px;top:-14px;font-family:var(--head);font-size:140px;font-weight:700;color:rgb(var(--acr)/.1);line-height:1;pointer-events:none}
+.q::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac)}
+.q h2{font-family:var(--head);font-size:clamp(21px,4.8vw,28px);line-height:1.3;margin:0 0 22px;position:relative;font-weight:600}
+.q h2 em{display:block;font-style:normal;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);margin-bottom:6px;font-weight:500}
+.q p{margin:0 0 15px}
+.mem{border-bottom:1px dotted rgb(var(--acr)/.7);cursor:pointer;transition:filter .9s,opacity .9s}
+.mem.gone:not(.rec){filter:blur(5px);opacity:.22}
+.quote{margin:18px 0;padding:16px 20px;border-left:3px solid var(--ac);background:#fff;border-radius:0 12px 12px 0;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.5}
+.thinker{display:flex;gap:14px;align-items:center;margin:26px 0 14px;padding:16px;background:rgb(var(--acr)/.1);border:1px solid rgb(var(--acr)/.4);border-radius:14px}
+.thinker .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font:600 21px var(--head)}
+.thinker small{display:block;color:var(--ac);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.thinker strong{font-family:var(--head);font-weight:600;font-size:18px;line-height:1.35}
+.thinker strong span{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:19px;color:var(--muted)}
+.deep{margin:24px 0 4px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,rgb(var(--acr)/.16),rgb(var(--acr)/.04));border:1px solid rgb(var(--acr)/.5);font-family:var(--serif);font-size:21px;line-height:1.55}
+.deep b{display:block;font-family:var(--head);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin-bottom:6px;font-weight:600}
+/* drain */
+.drain{margin:14px 0 20px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.drain .lb{display:flex;justify-content:space-between;font:600 12px var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.drain .tr{height:10px;border-radius:10px;background:var(--frost);overflow:hidden}
+.drain .tr i{display:block;height:100%;width:100%;background:var(--ac);border-radius:10px;transition:width .15s}
+.drain small{display:block;margin-top:8px;color:var(--muted);font-size:13.5px;animation:flk 3.2s steps(1) infinite}
+@keyframes flk{0%,70%{opacity:1}76%{opacity:.2}82%{opacity:1}90%{opacity:.35}100%{opacity:1}}
+/* viz cards */
+.viz{margin:16px 0 18px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
+.dl{animation:dl 9s ease-in-out infinite alternate}
+.dr{animation:dr 9s ease-in-out infinite alternate}
+@keyframes dl{to{transform:translateX(-46px)}}
+@keyframes dr{to{transform:translateX(46px)}}
+.mom{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:2px 0}
+.mom div{text-align:center;font-size:13px;color:var(--muted);line-height:1.35}
+.mom svg{width:62px;height:62px;display:block;margin:0 auto 4px;border-radius:50%;background:rgb(var(--acr)/.1);padding:12px;animation:mg 5s ease-in-out infinite}
+.mom div:nth-child(2) svg{animation-delay:-1.2s}.mom div:nth-child(3) svg{animation-delay:-2.4s}.mom div:nth-child(4) svg{animation-delay:-3.6s}
+@keyframes mg{0%,100%{opacity:.3;box-shadow:0 0 0 rgb(var(--acr)/0)}50%{opacity:1;box-shadow:0 0 22px rgb(var(--acr)/.55)}}
+.crack{stroke-dasharray:260;stroke-dashoffset:260}
+.q.show .crack{animation:cr 3.4s ease .6s forwards}
+@keyframes cr{to{stroke-dashoffset:0}}
+.hb{animation:hb 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes hb{50%{transform:scale(1.2);opacity:.7}}
+/* sections */
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--head);font-size:clamp(24px,5.4vw,34px);margin:0 0 10px;line-height:1.3;font-weight:600}
+.sec h2 span{color:var(--ac);font-family:var(--serif);font-weight:500;font-style:italic}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:12px;border:1px solid var(--line);background:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th{background:var(--frost);color:var(--muted);text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgb(var(--acr)/.06)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;transition:transform .3s,border-color .3s;box-shadow:0 8px 30px rgba(60,100,140,.07)}
+.sym:hover{transform:translateY(-5px);border-color:var(--ac)}
+.sym svg{width:88px;height:88px;margin-bottom:6px}
+.sym h3{font-family:var(--head);font-weight:600;margin:0 0 6px;font-size:18px}
+.sym p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+.finale{position:relative;margin:80px -20px 0;padding:70px 22px 70px;text-align:left}
+.finale svg.fh{display:block;width:min(300px,76vw);margin:0 auto 26px}
+.finale h2{font-family:var(--head);font-size:clamp(24px,5.2vw,33px);margin:0 0 18px;line-height:1.3;font-weight:600}
+.finale h2 span{font-family:var(--serif);font-style:italic;color:var(--ac);font-weight:500}
+.finale p{max-width:640px;margin:0 0 15px;font-size:18px}
+.finale .hl{font-family:var(--serif);font-size:25px;line-height:1.45;border-left:3px solid var(--ac);padding-left:16px;margin:24px 0}
+.finale .last{font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.45;margin-top:26px}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 60px;position:relative;cursor:pointer;transition:all .3s}
+.fc:hover{border-color:var(--ac)}
+.fc.open{border-color:var(--ac);background:rgb(var(--acr)/.12)}
+.fc i{position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--frost);color:var(--ink);font-style:normal;font-weight:600;display:grid;place-items:center;font-family:var(--head)}
+.fc.open i{background:var(--ac);color:#fff}
+.fin{margin:34px 0 0;padding:28px 24px;border:1px dashed var(--ac);border-radius:16px;font-family:var(--serif);font-size:22px;line-height:1.55;text-align:center;background:#fff}
+.fin p{margin:0 0 12px}.fin p:last-child{margin:0;font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:16.5px}.q{padding:28px 18px 28px 22px}.q::before{font-size:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.crack{stroke-dashoffset:0}.mem.gone:not(.rec){filter:none;opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="prog" id="prog"></div>
+<div class="bar"><b>ETERNAL SUNSHINE</b><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<svg class="house" viewBox="0 0 400 270" aria-hidden="true">
+  <ellipse cx="200" cy="248" rx="190" ry="16" fill="#ffffff" opacity=".9"/>
+  <g stroke="#8aa5bf" stroke-width="2" stroke-linejoin="round">
+    <g class="pc" style="--d:-1s;--dx:-10px;--dy:50px;--r:12deg"><rect x="110" y="188" width="8" height="58" fill="#b7c9da"/></g>
+    <g class="pc" style="--d:-2s;--dx:8px;--dy:46px;--r:-9deg"><rect x="170" y="188" width="8" height="58" fill="#b7c9da"/></g>
+    <g class="pc" style="--d:-3s;--dx:-6px;--dy:54px;--r:8deg"><rect x="230" y="188" width="8" height="58" fill="#b7c9da"/></g>
+    <g class="pc" style="--d:-4s;--dx:12px;--dy:48px;--r:-12deg"><rect x="290" y="188" width="8" height="58" fill="#b7c9da"/></g>
+    <g class="pc" style="--d:-.5s;--dx:0;--dy:44px;--r:-4deg"><rect x="90" y="180" width="230" height="12" fill="#ffffff"/></g>
+    <g class="pc" style="--d:-1.5s;--dx:-24px;--dy:60px;--r:-10deg"><rect x="110" y="104" width="190" height="76" fill="#ffffff"/></g>
+    <g class="pc" style="--d:-2.5s;--dx:30px;--dy:70px;--r:14deg"><polygon points="96,106 205,40 314,106" fill="#9bb4cc"/></g>
+    <g class="pc" style="--d:-3.5s;--dx:20px;--dy:60px;--r:20deg"><rect x="262" y="52" width="16" height="34" fill="#b7c9da"/></g>
+    <g class="pc" style="--d:-4.5s;--dx:-6px;--dy:40px;--r:6deg"><rect x="186" y="132" width="30" height="48" fill="#d4e2ef"/></g>
+    <g class="pc" style="--d:-5s;--dx:-40px;--dy:36px;--r:-18deg"><rect x="128" y="120" width="40" height="34" fill="rgb(59,127,212)" opacity=".85" class="glow"/></g>
+    <g class="pc" style="--d:-5.5s;--dx:40px;--dy:42px;--r:16deg"><rect x="238" y="120" width="40" height="34" fill="rgb(240,138,60)" opacity=".85" class="glow" style="animation-delay:-2s"/></g>
+  </g>
+</svg>
+<div class="in">
+  <div class="kick">A philosophical reading guide</div>
+  <h1>Eternal Sunshine of the Spotless Mind</h1>
+  <p class="sub">The Philosophy of Love, Memory, Identity, and Letting Go</p>
+  <div class="scroll">↓ scroll to begin</div>
+</div>
+</header>
+
+<main>
+<div class="epi">“Blessed are the forgetful, for they get the better even of their blunders.”</div>
+<div class="warn"><b>Spoiler warning</b>Spoilers for the entire film.</div>
+<section class="intro">
+  <p>The central question this film asks is: If you could erase every memory of someone who hurt you, would you actually be better off without remembering them?</p>
+  <p>Eternal Sunshine of the Spotless Mind is not simply a love story about two people who break up and find each other again. It is a philosophical exploration of what makes us who we are, whether love can survive the knowledge of its own failures, and whether forgetting pain is the same as healing from it.</p>
+  <p>Joel and Clementine undergo a procedure to erase each other from their memories after their relationship falls apart. But as Joel's memories disappear, he begins to realise something: even though the relationship hurt him, he does not want to lose the experiences that made it meaningful.</p>
+  <p>The film presents a fascinating contradiction.</p>
+  <p>We want to remember the people we love, but sometimes remembering them hurts. We want to forget the pain, but the pain is often inseparable from the experiences we treasure.</p>
+  <div class="big">And perhaps the most uncomfortable possibility is that we cannot remove the painful parts of our past without also changing the people those experiences helped us become.</div>
+  <div class="tip">A small experiment: some lines below have a <span>dotted underline</span>. As you scroll past them they blur and fade, as if forgotten. Tap one to remember it.</div>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec" id="symbols">
+  <h2>The <span>symbolism</span> of Eternal Sunshine</h2>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M16 66c2-18 2-32 0-50" stroke="#3b7fd4"/><path d="M33 66c2-18 2-32 0-50" stroke="#f08a3c"/><path d="M50 66c2-18 2-32 0-50" stroke="#d8453f"/><path d="M67 66c2-18 2-32 0-50" stroke="#4aa56b"/></g></svg><h3>Clementine's changing hair colour</h3><p>Her hair changes throughout the film, marking different periods of her relationship with Joel. It becomes a visual reminder that identity and memory are connected to the passage of time.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><g stroke="#3b7fd4" stroke-width="3" stroke-linecap="round"><path d="M40 8v64M12 24l56 32M68 24L12 56"/><path d="M34 12l6 6 6-6M34 68l6-6 6 6M10 34l8 2-2 8M70 46l-8-2 2-8M10 46l8-2-2-8M70 34l-8 2 2 8"/></g></svg><h3>Snow and ice</h3><p>Reflect the fragility and temporary nature of memories. Beautiful experiences can disappear, but their emotional significance can remain.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><g stroke="#6f8aa5" stroke-width="2" stroke-linejoin="round"><polygon points="12,36 40,14 68,36" fill="#9bb4cc"/><rect x="18" y="36" width="44" height="26" fill="#fff"/><rect x="26" y="42" width="10" height="9" fill="#f08a3c" opacity=".8"/></g><g fill="#b7c9da" stroke="#6f8aa5" stroke-width="1.5"><rect x="60" y="56" width="9" height="5" transform="rotate(25 64 58)"/><rect x="66" y="66" width="7" height="4" transform="rotate(-20 70 68)"/><rect x="50" y="68" width="8" height="4" transform="rotate(15 54 70)"/></g></svg><h3>The collapsing beach house</h3><p>Represents Joel's memories deteriorating as the procedure progresses. It also reflects his desperate attempt to preserve something he once took for granted.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><g stroke="#6f8aa5" stroke-width="2"><rect x="16" y="22" width="48" height="46" rx="3" fill="#fff"/><path d="M16 34h48" /></g><g fill="#dbe8f3"><rect x="22" y="40" width="9" height="9"/><rect x="36" y="40" width="9" height="9"/><rect x="50" y="40" width="9" height="9" opacity=".4"/><rect x="22" y="54" width="9" height="9"/><rect x="36" y="54" width="9" height="9" opacity=".4"/><rect x="50" y="54" width="9" height="9" opacity=".15"/></g><path d="M34 14h12M40 8v12" stroke="#d8453f" stroke-width="3" stroke-linecap="round"/></svg><h3>Lacuna Inc.</h3><p>Represents the commercialisation of emotional pain. The company treats memories as unwanted objects that can simply be removed, reducing complex human experiences to a technical problem.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><circle cx="40" cy="34" r="12" fill="#f08a3c" opacity=".85"/><path d="M6 46h68" stroke="#6f8aa5" stroke-width="2"/><g fill="none" stroke="#3b7fd4" stroke-width="3" stroke-linecap="round"><path d="M8 56q8-6 16 0t16 0 16 0 16 0"/><path d="M8 66q8-6 16 0t16 0 16 0 16 0" opacity=".6"/></g></svg><h3>Montauk</h3><p>Represents beginnings, rediscovery and the possibility of starting again. It is where Joel and Clementine's story begins again, even though neither remembers how it began the first time.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><ellipse cx="40" cy="46" rx="34" ry="20" fill="#dbe8f3" stroke="#8aa5bf" stroke-width="2"/><path d="M40 28l-4 10 8 6-6 8 5 12M44 44l14 2M36 38l-14-4" fill="none" stroke="#5f7d99" stroke-width="1.8" stroke-linecap="round"/><g fill="#1c2a3a"><circle cx="32" cy="42" r="3"/><circle cx="48" cy="40" r="3"/></g></svg><h3>The frozen lake</h3><p>A moment of vulnerability and intimacy. Joel and Clementine lie together on fragile ice, unaware of how temporary their happiness may be. The image captures the film's central tension between beauty and impermanence.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>The philosophical ideas <span>behind the film</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Philosopher / Concept</th><th>Connection to the film</th></tr></thead>
+  <tbody>
+  <tr><td>John Locke</td><td>Memory and personal identity</td></tr>
+  <tr><td>Friedrich Nietzsche</td><td>Eternal recurrence and accepting one's past</td></tr>
+  <tr><td>Sigmund Freud</td><td>Repression and avoidance of painful experiences</td></tr>
+  <tr><td>Erich Fromm</td><td>Love as care, responsibility and knowledge</td></tr>
+  <tr><td>Simone de Beauvoir</td><td>Freedom, individuality and relationships</td></tr>
+  <tr><td>Henri Bergson</td><td>Subjective time and emotional memory</td></tr>
+  <tr><td>Aristotle</td><td>Human flourishing beyond pleasure</td></tr>
+  <tr><td>Jean-Paul Sartre</td><td>Freedom and the possibility of choosing differently</td></tr>
+  <tr><td>Plato</td><td>Truth versus comfortable illusion</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+  <svg class="fh" viewBox="0 0 400 270" aria-hidden="true">
+    <defs><radialGradient id="fg"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="200" cy="130" r="150" fill="url(#fg)"/>
+    <ellipse cx="200" cy="248" rx="190" ry="16" fill="#fff" opacity=".9"/>
+    <g stroke="#b08a6a" stroke-width="2" stroke-linejoin="round">
+      <g fill="#d9c4ae"><rect x="110" y="188" width="8" height="58"/><rect x="170" y="188" width="8" height="58"/><rect x="230" y="188" width="8" height="58"/><rect x="290" y="188" width="8" height="58"/></g>
+      <rect x="90" y="180" width="230" height="12" fill="#fff"/><rect x="110" y="104" width="190" height="76" fill="#fffaf2"/>
+      <polygon points="96,106 205,40 314,106" fill="#d6a47c"/><rect x="262" y="52" width="16" height="34" fill="#d9c4ae"/>
+      <rect x="186" y="132" width="30" height="48" fill="#f1dfc9"/>
+      <rect class="glow" x="128" y="120" width="40" height="34" fill="rgb(240,138,60)" opacity=".9"/><rect class="glow" x="238" y="120" width="40" height="34" fill="rgb(240,138,60)" opacity=".9" style="animation-delay:-2s"/>
+    </g>
+  </svg>
+  <h2>The tragedy and beauty of Joel and Clementine. <span>A final reflection</span></h2>
+  <p>Perhaps the most heartbreaking thing about Eternal Sunshine of the Spotless Mind is that Joel and Clementine do not erase each other because their relationship meant nothing.</p>
+  <div class="hl">They erase each other because it meant too much.</div>
+  <p>The memories hurt because they once mattered.</p>
+  <p>And when Joel begins losing those memories, he discovers that he would rather keep the pain than lose the person entirely.</p>
+  <p>There is something deeply human about that contradiction.</p>
+  <p>We sometimes wish we could return to a moment without remembering how it ended. We want to experience the happiness again without the knowledge of the loss that followed.</p>
+  <p>But life does not work that way.</p>
+  <p>We cannot separate every beautiful memory from the circumstances surrounding it. We cannot preserve only the moments that make us happy while discarding everything that makes us uncomfortable.</p>
+  <p>And perhaps we should not want to.</p>
+  <p>The film does not argue that every relationship deserves another chance. Some relationships are genuinely destructive. Some endings are necessary. Some people are better left in the past.</p>
+  <p>What it does challenge is the idea that the existence of pain invalidates the existence of love.</p>
+  <p>Joel and Clementine's relationship was imperfect. They hurt each other. They failed to understand each other in important ways.</p>
+  <p>But that does not mean their happiness was false.</p>
+  <div class="hl">Their story reminds us that something does not have to last forever to have been real.</div>
+  <p>Perhaps the point of loving someone was never to guarantee that they would stay. Perhaps it was to experience something meaningful with them, even knowing that one day it might become a memory.</p>
+  <p>And maybe the real tragedy would not be remembering someone who hurt you.</p>
+  <p class="last">Maybe it would be losing the ability to remember that, for a time, they also made you happy.</p>
+</section>
+
+<section class="sec">
+  <h2>Questions worth <span>sitting with</span></h2>
+  <p style="color:var(--muted)">Tap a card to mark the questions you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="fin">
+    <p>One final question, perhaps the most difficult:</p>
+    <p>If you were given the opportunity to erase someone from your mind, would you choose the peace of forgetting, or would you keep the memories, knowing that some of the most beautiful things in your life might also be the things that hurt you the most?</p>
+  </div>
+</section>
+</main>
+<footer>Eternal Sunshine of the Spotless Mind · a philosophical reading guide</footer>
+
+<script>
+const DRAIN=`<div class="drain" id="drain"><div class="lb"><span>Memories remaining</span><span id="dpct">100%</span></div><div class="tr"><i id="dfill"></i></div><small>Hiding her in a memory that has nothing to do with the relationship…</small></div>`;
+const RINGS=`<div class="viz"><svg viewBox="0 0 300 140"><g class="dl"><circle cx="128" cy="62" r="50" fill="rgb(59,127,212)" opacity=".42"/><text x="104" y="125" font-family="Outfit,sans-serif" font-size="13" fill="#3b6fb5" text-anchor="middle">Joel · reserved</text></g><g class="dr"><circle cx="172" cy="62" r="50" fill="rgb(240,138,60)" opacity=".42"/><text x="196" y="125" font-family="Outfit,sans-serif" font-size="13" fill="#c26a22" text-anchor="middle">Clementine · spontaneous</text></g></svg><small>Differences attract. Then they overwhelm. Then, perhaps, they overlap again.</small></div>`;
+const MOM=`<div class="viz"><div class="mom">
+<div><svg viewBox="0 0 40 40"><g fill="#3b7fd4"><ellipse cx="14" cy="14" rx="4.5" ry="7" transform="rotate(-12 14 14)"/><ellipse cx="26" cy="27" rx="4.5" ry="7" transform="rotate(12 26 27)"/></g></svg>Walking</div>
+<div><svg viewBox="0 0 40 40"><g fill="#f08a3c"><ellipse cx="15" cy="16" rx="10" ry="7"/><ellipse cx="26" cy="24" rx="9" ry="6.5" opacity=".75"/></g></svg>Talking</div>
+<div><svg viewBox="0 0 40 40"><g fill="none" stroke="#d8453f" stroke-width="3" stroke-linecap="round"><circle cx="20" cy="20" r="10"/><path d="M11 17c5 3 13 3 18 0"/></g></svg>Playing</div>
+<div><svg viewBox="0 0 40 40"><g fill="none" stroke="#4aa56b" stroke-width="3.5" stroke-linecap="round"><path d="M6 24h28M10 24v8M30 24v8M8 15h24"/></g></svg>Sitting beside her</div></div><small>Ordinary moments. They glow brightest just as they begin to fade.</small></div>`;
+const ICE=(cap)=>`<div class="viz"><svg viewBox="0 0 400 150"><ellipse cx="200" cy="108" rx="190" ry="36" fill="#dbe8f3" stroke="#a9bfd3" stroke-width="2"/><ellipse class="hb" cx="200" cy="72" rx="34" ry="30" fill="rgb(240,138,60)" opacity=".28"/>
+<path class="crack" d="M200 112l-14 12 10 8-12 10M200 112l16 10-6 8 14 9M186 124l-30-4M216 122l34 2" fill="none" stroke="#5f7d99" stroke-width="2" stroke-linecap="round"/>
+<g><circle cx="178" cy="66" r="11" fill="#3b7fd4"/><path d="M164 106c0-20 6-32 14-32s14 12 14 32z" fill="#3b7fd4" opacity=".85"/></g>
+<g><circle cx="222" cy="66" r="11" fill="#f08a3c"/><path d="M208 106c0-20 6-32 14-32s14 12 14 32z" fill="#f08a3c" opacity=".85"/></g></svg><small>${cap}</small></div>`;
+
+const Q=[
+{t:`If you could erase your painful memories, should you?`,b:[
+["p",`This is the foundation of the entire film.`],
+["p",`Joel and Clementine choose to undergo memory erasure because they cannot bear the emotional consequences of their failed relationship.`],
+["p",`Joel is hurt by Clementine's decision to erase him. Rather than confront the loss, he decides to erase her too.`],
+["p",`Initially, the decision seems reasonable. Why continue carrying memories that cause suffering?`],
+["drain"],
+["p",`But during the procedure, Joel begins experiencing his memories differently. As each memory disappears, he recognises that even the ordinary moments were precious.`],
+["pm",`He remembers the little things: Clementine's personality, their conversations, their affection, their imperfections.`],
+["p",`He tries to hide her in memories unrelated to their relationship because he no longer wants to lose her.`],
+["p",`The irony is that he only fully appreciates what he had when he is about to lose the ability to remember it.`],
+["th",`Friedrich Nietzsche`,`Eternal recurrence`],
+["p",`Nietzsche's thought experiment of eternal recurrence asks us to imagine that we must live our entire lives again, repeatedly, exactly as they happened.`],
+["p",`Would we embrace our lives, including their suffering, or would the thought of repeating them be unbearable?`],
+["p",`This connects beautifully with Joel's experience.`],
+["p",`If Joel had to relive his relationship with Clementine, knowing exactly how it would end, would he still choose it?`],
+["p",`The film seems to suggest that he would.`],
+["p",`But there is an important distinction. Accepting a painful experience does not mean we should seek suffering or remain in destructive relationships. It means recognising that something can have been meaningful even if it did not last.`],
+["deep",`The value of an experience is not determined exclusively by how it ends.`]
+]},
+{t:`Are we the same person without our memories?`,b:[
+["pm",`Imagine waking up tomorrow with no memory of your childhood, your friendships, your mistakes or the people you once loved.`],
+["p",`Would you still be you?`],
+["p",`This is one of the most significant philosophical questions in the film.`],
+["p",`Joel and Clementine do not merely lose information about each other. They lose the memories that shaped their understanding of themselves.`],
+["p",`Their relationship influenced their habits, insecurities, expectations and emotional responses.`],
+["p",`When those memories disappear, something about their identities disappears with them.`],
+["th",`John Locke`,`Personal identity`],
+["p",`John Locke argued that personal identity is closely connected to consciousness and memory.`],
+["p",`In his account, the continuity of a person depends significantly on the ability to recognise past experiences as one's own.`],
+["p",`The film challenges us to consider what happens when that continuity is deliberately interrupted.`],
+["p",`If Joel cannot remember Clementine, is he still the same Joel who loved her?`],
+["p",`Biologically, yes. But psychologically, something important has changed.`],
+["p",`There is also a counterargument to Locke. We remain ourselves even when we forget significant portions of our lives. Someone with amnesia does not become an entirely different human being.`],
+["p",`Memory is essential to our personal narrative, but it is not the entirety of our identity.`],
+["deep",`We are shaped by what we remember, but we are not reducible to our memories.`]
+]},
+{t:`Is forgetting someone the same as moving on?`,b:[
+["p",`This is perhaps the film's most important distinction.`],
+["p",`Joel and Clementine confuse forgetting with healing.`],
+["p",`They believe that if they remove the memories, they will remove the emotional pain associated with them.`],
+["p",`But consider what they are actually doing.`],
+["p",`They are not resolving their conflicts. They are not understanding why their relationship failed. They are not learning how to communicate better.`],
+["p",`They are simply removing the evidence that the relationship ever existed.`],
+["p",`This raises a serious question: If you erase the memory of a mistake, have you learned anything from it?`],
+["th",`Sigmund Freud`,`Repression`],
+["p",`Freud explored how people may push painful or unacceptable thoughts and experiences out of conscious awareness.`],
+["p",`Although the film's fictional memory-erasure procedure is not the same as psychological repression, the comparison is useful.`],
+["p",`Avoiding painful memories does not necessarily resolve the emotions associated with them.`],
+["p",`In fact, refusing to confront difficult experiences can prevent people from recognising recurring patterns in their behaviour.`],
+["p",`Joel and Clementine erase the relationship, but they do not erase the underlying personalities, insecurities and tendencies that contributed to its failure.`],
+["p",`That is why they are drawn toward each other again.`],
+["deep",`You cannot learn from an experience you refuse to confront. Forgetting can remove the memory, but it cannot guarantee that you have changed.`]
+]},
+{t:`Do we love people for who they are, or for who we want them to be?`,b:[
+["p",`Joel and Clementine are fundamentally different people.`],
+["p",`Joel is reserved, introverted and often withdrawn. Clementine is impulsive, expressive and unpredictable.`],
+["rings"],
+["p",`Initially, these differences attract them.`],
+["p",`Joel finds something exciting in Clementine's spontaneity. Clementine finds something comforting in Joel's quiet nature.`],
+["p",`But the qualities that once attracted them eventually become sources of frustration.`],
+["p",`Joel begins finding Clementine overwhelming. Clementine feels that Joel is emotionally distant and unwilling to engage with life.`],
+["p",`This is an important observation about relationships.`],
+["p",`Sometimes, the very qualities we admire in another person become the qualities we struggle to tolerate.`],
+["p",`We may fall in love with someone's spontaneity but later resent their unpredictability. We may appreciate someone's quietness but eventually interpret it as emotional unavailability.`],
+["th",`Erich Fromm`,`The art of loving`],
+["p",`Fromm argued that love is not merely an emotion that happens to us. It is also an active practice involving care, responsibility, respect and knowledge.`],
+["p",`To love someone is to engage with who they actually are, rather than simply enjoying the image we have constructed of them.`],
+["p",`Joel and Clementine initially experience attraction, but they struggle to maintain the mature understanding required for a lasting relationship.`],
+["p",`They love each other, but love alone does not automatically provide the skills necessary to sustain a relationship.`],
+["p",`This is an important distinction: a relationship can contain genuine affection and still be unhealthy or incompatible.`],
+["deep",`Loving someone means gradually discovering who they really are, not endlessly defending the person you imagined them to be.`]
+]},
+{t:`Is love a choice, a feeling, or something beyond both?`,b:[
+["p",`The film deliberately complicates the idea of romantic destiny.`],
+["p",`Joel and Clementine erase each other from their memories, yet they encounter each other again and feel attracted to one another.`],
+["p",`This raises an interesting possibility.`],
+["p",`Are they drawn together because they are somehow meant to be, or because the underlying aspects of their personalities remain unchanged?`],
+["p",`Perhaps their attraction is not evidence of fate. Perhaps it is evidence that memory is not the only thing influencing human relationships.`],
+["p",`Their personalities, preferences, emotional tendencies and ways of interacting still exist.`],
+["pm",`The memories are gone, but the people who created those memories remain.`],
+["th",`Plato`,`The idea of love`],
+["p",`In The Symposium, Plato explores love through different perspectives, including the idea that love can motivate us toward beauty, goodness and something beyond ourselves.`],
+["p",`The film offers a more grounded and complicated interpretation.`],
+["p",`Joel and Clementine are attracted to each other despite having no conscious recollection of their previous relationship.`],
+["p",`But attraction is not the same as compatibility, and compatibility is not the same as commitment.`],
+["p",`Their story challenges the romantic assumption that love will naturally overcome every obstacle.`],
+["p",`Perhaps love creates an opportunity. What people do with that opportunity is another matter entirely.`],
+["deep",`Feeling drawn to someone does not mean you are destined to be together. A relationship is built through choices, not simply discovered through attraction.`]
+]},
+{t:`Can two people love each other and still be wrong for each other?`,b:[
+["p",`This is one of the most realistic aspects of the film.`],
+["p",`We often think relationships end because someone stopped loving the other person.`],
+["p",`But Joel and Clementine demonstrate that this is not always true.`],
+["p",`They have genuine affection for each other. They share meaningful experiences. They make each other happy.`],
+["p",`Yet they also hurt each other.`],
+["p",`Their relationship contains frustration, insecurity, miscommunication and incompatible expectations.`],
+["p",`The film refuses to offer a simple explanation in which one person is entirely responsible for the failure.`],
+["p",`Joel can be emotionally withdrawn and judgmental. Clementine can be impulsive and hurtful. Neither is presented as a perfect partner.`],
+["p",`This is important because relationships are not mathematical equations where one person is always the problem.`],
+["th",`Simone de Beauvoir`,`The ethics of ambiguity`],
+["p",`De Beauvoir argued that human existence is characterised by ambiguity. We are simultaneously free individuals and people who exist in relationships with others.`],
+["p",`A healthy relationship requires recognising both people's freedom.`],
+["p",`The problem arises when we try to control another person, make them responsible for our entire happiness or demand that they become someone they are not.`],
+["p",`Joel and Clementine struggle with this tension.`],
+["p",`They want intimacy, but they also struggle with the vulnerability and compromises that intimacy requires.`],
+["p",`Their relationship raises a difficult possibility: two people can genuinely care about each other without necessarily being capable of building a healthy life together.`],
+["deep",`Love can be real without being sufficient. Sometimes the existence of love does not settle the question of whether a relationship should continue.`]
+]},
+{t:`Why do we remember the smallest moments more than the biggest ones?`,b:[
+["p",`One of the most beautiful aspects of the film is how it portrays memory.`],
+["p",`Joel's most meaningful memories are not necessarily dramatic romantic gestures.`],
+["p",`They are ordinary moments.`],
+["pm",`Walking together. Talking. Playing. Sitting beside Clementine. Sharing experiences that seemed insignificant when they happened.`],
+["moments"],
+["p",`When these memories begin disappearing, Joel discovers how much emotional meaning they contained.`],
+["p",`This reflects something deeply human.`],
+["p",`We often assume that the most important moments in our lives will be obvious while they are happening.`],
+["p",`But many of the experiences we later treasure are ordinary moments that we never expected to miss.`],
+["th",`Henri Bergson`,`Lived time`],
+["p",`Bergson distinguished between measurable clock time and lived psychological time.`],
+["p",`Clock time treats every minute as equivalent.`],
+["p",`But our experience of time is subjective. A few minutes with someone we love can feel more significant than hours spent doing something meaningless.`],
+["p",`Memories are not simply recordings of events. They are experiences reconstructed through emotion and personal significance.`],
+["p",`This explains why Joel's memories of Clementine matter so much.`],
+["p",`He is not merely remembering what happened. He is rediscovering how those moments felt.`],
+["deep",`The importance of a moment is not always visible when it happens. Sometimes its meaning becomes clear only after it has passed.`]
+]},
+{t:`Is an imperfect relationship more meaningful than an idealised one?`,b:[
+["p",`The title itself comes from Alexander Pope's poem Eloisa to Abelard.`],
+["p",`The poem contains the phrase:`],
+["quote",`“How happy is the blameless vestal's lot! The world forgetting, by the world forgot.”`],
+["p",`The phrase suggests the peace of someone untouched by the emotional complications of the world.`],
+["p",`The film uses this idea ironically.`],
+["p",`The characters attempt to achieve a kind of innocence by erasing their memories. They want to become free of the emotional consequences of their past.`],
+["p",`But would a life without painful memories actually be a better life?`],
+["p",`Consider the alternative.`],
+["p",`A person who has never experienced heartbreak may be spared emotional pain, but they may also lack the perspective that comes from having loved, lost and learned.`],
+["p",`That does not mean heartbreak is necessary for personal growth. It means the absence of suffering is not automatically the presence of happiness.`],
+["th",`Aristotle`,`Eudaimonia`],
+["p",`Aristotle described eudaimonia as human flourishing. It is not simply pleasure or the absence of pain.`],
+["p",`A flourishing life involves developing virtues, exercising reason, building relationships and engaging meaningfully with the world.`],
+["p",`From this perspective, Joel and Clementine's attempt to remove every painful trace of their relationship is misguided.`],
+["p",`A meaningful life cannot be reduced to maximising comfort.`],
+["deep",`An emotionally painless life is not necessarily a fulfilling one. Human flourishing involves more than avoiding discomfort.`]
+]},
+{t:`Are we capable of changing, or do we keep repeating ourselves?`,b:[
+["p",`The ending of the film is deliberately ambiguous.`],
+["p",`After discovering the recordings of their previous relationship, Joel and Clementine hear the criticisms they made about each other.`],
+["p",`They now know that their relationship ended badly.`],
+["p",`They know what frustrated them. They know what they disliked. They know that they hurt each other.`],
+["p",`And yet, after confronting all of this, they decide to try again.`],
+["ice",`They know how it ended. They stay anyway.`],
+["p",`This is not necessarily a happy ending in the traditional sense.`],
+["p",`They might repeat the same mistakes. Their attraction might fade. Their differences might eventually become unbearable again.`],
+["p",`But there is something meaningful about their decision.`],
+["p",`For the first time, they are entering the relationship with greater awareness of its possible failure.`],
+["th",`Jean-Paul Sartre`,`Existential freedom`],
+["p",`Sartre argued that human beings are not simply defined by their past. We are also defined by the choices we make in the present.`],
+["p",`Our past influences us, but it does not completely determine our future.`],
+["p",`Joel and Clementine cannot change what happened. But they can decide how to approach what happens next.`],
+["p",`Their decision is not a guarantee of success. It is an exercise of freedom.`],
+["p",`There is also a counterargument: repeating a relationship without addressing the reasons it failed may not be courage. It may simply be repetition.`],
+["p",`The film does not tell us whether they will succeed because that is not the point.`],
+["deep",`A second chance is meaningful only when it creates the possibility of a different response, not merely another repetition of the past.`]
+]},
+{t:`Is ignorance really bliss?`,b:[
+["p",`Mary, one of the employees at Lacuna, discovers that she once had a romantic relationship with Dr. Mierzwiak, the very man performing the memory-erasure procedures.`],
+["p",`She had her memories of that relationship erased.`],
+["p",`When she discovers the truth, she is devastated.`],
+["p",`This subplot expands the film's philosophical argument beyond Joel and Clementine.`],
+["p",`The procedure does not merely remove painful memories. It allows people to continue living without knowing important truths about themselves and others.`],
+["p",`Mary eventually decides to send the patients their original recordings.`],
+["p",`She understands that people deserve to know what happened to them, even if that knowledge is painful.`],
+["p",`This introduces a question about the relationship between truth and happiness.`],
+["p",`Would you rather live comfortably without knowing something important, or experience pain because you finally understand the truth?`],
+["th",`Plato`,`Allegory of the Cave`],
+["p",`In Plato's Allegory of the Cave, prisoners mistake shadows for reality because they have never experienced anything beyond them.`],
+["p",`When one prisoner escapes and discovers the outside world, the truth is initially uncomfortable and difficult to accept.`],
+["p",`Mary's situation has a similar structure.`],
+["p",`She has been living with an incomplete understanding of her own past. Discovering the truth disrupts her sense of reality, but it also restores her ability to make informed decisions.`],
+["p",`There is an important difference, however. Not every painful truth automatically improves someone's life. Timing, context and emotional support matter.`],
+["p",`But deliberately withholding information from someone to preserve their happiness raises serious ethical concerns.`],
+["deep",`Happiness built on the deliberate removal of truth may be comfortable, but it comes at the cost of autonomy.`]
+]},
+{t:`Can love survive the knowledge of its own failure?`,b:[
+["p",`This is the question that makes the ending so powerful.`],
+["p",`Joel and Clementine hear the recordings.`],
+["p",`They learn exactly what they disliked about each other.`],
+["p",`They hear their frustrations, their insecurities and the reasons their relationship collapsed.`],
+["p",`The romantic illusion is gone.`],
+["p",`They cannot pretend that everything was perfect.`],
+["p",`And yet they choose to try again.`],
+["ice",`Love without the illusion.`],
+["p",`This is a very different kind of love from the one we usually see in romantic films.`],
+["p",`Traditional romantic stories often suggest that love means discovering the perfect person.`],
+["p",`This film suggests something more complicated.`],
+["pm",`Love might mean recognising that another person is imperfect, that you are imperfect too, and that the relationship may fail despite your best intentions.`],
+["p",`But this does not mean accepting mistreatment or ignoring incompatibility.`],
+["p",`The decision to try again is meaningful precisely because they are free to walk away.`],
+["th",`Erich Fromm`,`Mature love`],
+["p",`Fromm distinguished mature love from relationships based on dependency, possession or the desire to complete oneself through another person.`],
+["p",`Mature love involves preserving individuality while developing a meaningful connection.`],
+["p",`Joel and Clementine have not necessarily achieved this maturity by the end of the film. Their decision is better understood as an opportunity to attempt it.`],
+["p",`They are no longer choosing each other because they believe the other person is perfect.`],
+["p",`They are choosing each other despite knowing that imperfection.`],
+["deep",`Real love does not require believing that a relationship will never fail. It requires honesty about what the relationship actually is.`]
+]}
+];
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+  q.b.forEach(b=>{const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='pm')s+=`<p class="mem">${b[1]}</p>`;
+    else if(k==='quote')s+=`<div class="quote">${b[1]}</div>`;
+    else if(k==='th')s+=`<div class="thinker"><div class="ic">${b[1][0]}</div><div><small>Philosophical connection</small><strong>${b[1]}${b[2]?`<span>${b[2]}</span>`:''}</strong></div></div>`;
+    else if(k==='deep')s+=`<div class="deep"><b>The deeper idea</b>${b[1]}</div>`;
+    else if(k==='drain')s+=DRAIN;
+    else if(k==='rings')s+=RINGS;
+    else if(k==='moments')s+=MOM;
+    else if(k==='ice')s+=ICE(b[1]);
+  });
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${n}</span>${q.t}</a>`;});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>◆</span>Symbolism</a><a href="#finale"><span>◆</span>A final reflection</a>';
+
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+
+const L=[
+`If you could erase every memory of someone who hurt you, would you do it, knowing you would also lose the moments when they made you happy?`,
+`Are we defined more by what we remember, or by how those experiences changed us?`,
+`Can a relationship be meaningful even if it ultimately fails?`,
+`Is forgetting a form of healing, or can it sometimes be an escape from the work of healing?`,
+`Do we fall in love with people themselves, or with the way they make us feel about ourselves?`,
+`If two people repeatedly make the same mistakes, is choosing each other again an act of courage or an inability to let go?`,
+`Would you rather remember a painful truth or live peacefully with a beautiful illusion?`,
+`Can you genuinely move on from someone without forgetting them?`,
+`If you could relive one ordinary day with someone you have lost, which day would you choose?`,
+`If you knew a relationship would eventually end in heartbreak, would you still choose to experience it?`
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+document.querySelectorAll('.mem').forEach(m=>m.onclick=()=>m.classList.toggle('rec'));
+
+// scroll: progress, accent colour (Clementine's hair), forgetting, drain, warm finale
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=document.getElementById('prog'),fin=document.getElementById('finale');
+const mem=[...document.querySelectorAll('.mem')],q1=document.getElementById('q1');
+const dfill=document.getElementById('dfill'),dpct=document.getElementById('dpct');
+const HAIR=[[59,127,212],[240,138,60],[216,69,63],[74,165,107]];
+let warm=false;
+function onScroll(){
+  const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0,H=innerHeight;
+  prog.style.width=(sp*100)+'%';
+  const rect=fin.getBoundingClientRect();
+  const w=rect.top<H*.55;
+  if(w!==warm){warm=w;document.body.classList.toggle('warm',w)}
+  let c;
+  if(w)c=[240,138,60];
+  else{const t=Math.min(.999,sp/.82)*3,i=Math.floor(t),f=t-i;c=HAIR[i].map((v,k)=>Math.round(v+(HAIR[i+1][k]-v)*f))}
+  document.documentElement.style.setProperty('--acr',c.join(' '));
+  if(!RM)mem.forEach(m=>{const r=m.getBoundingClientRect();m.classList.toggle('gone',r.bottom<H*.28)});
+  if(dfill){const r=q1.getBoundingClientRect();const t=Math.max(0,Math.min(1,(H*.85-r.top)/r.height));const v=Math.round((1-t)*100);dfill.style.width=v+'%';dpct.textContent=v+'%'}
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+// snow
+if(!RM){
+  const cv=document.getElementById('snow'),cx=cv.getContext('2d');let W,H,dpr;
+  function rs(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
+  rs();addEventListener('resize',rs);
+  const N=Math.min(95,Math.floor(innerWidth/5)+30);
+  const fl=Array.from({length:N},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,v:.35+Math.random()*.9,ph:Math.random()*6,s:.3+Math.random()*.6}));
+  let raf;
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    for(const f of fl){f.y+=f.v;f.ph+=.012;f.x+=Math.sin(f.ph)*f.s;
+      if(f.y>H+5){f.y=-6;f.x=Math.random()*W}
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);
+      cx.fillStyle=warm?'rgba(255,246,232,.92)':'rgba(255,255,255,.92)';cx.fill();
+      cx.lineWidth=.8;cx.strokeStyle=warm?'rgba(224,160,100,.45)':'rgba(110,145,180,.45)';cx.stroke()}
+    raf=requestAnimationFrame(frame)}
+  raf=requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(frame)});
+}
+</script>
+</body>
+</html>

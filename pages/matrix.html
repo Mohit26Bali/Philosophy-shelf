@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Matrix Trilogy — Reality, Freedom, Control and the Meaning of Being Human</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Newsreader:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1311;--card:#131b19;--ink:#d7e1dc;--mint:#8fd9b0;--red:#e0525c;--blue:#5b86f0;--gold:#f0b455;--muted:#8da097;--line:#2a3833;--c:#4fbf8a;
+--head:'Space Grotesk',system-ui,sans-serif;--serif:'Newsreader',Georgia,serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;background:var(--bg)}
+.pg{position:fixed;top:0;left:0;right:0;height:5px;z-index:60;background:#1a2421}
+.pf{height:5px;width:0;background:linear-gradient(90deg,#4fbf8a,#8fe0b4 55%,#f0b455);background-size:100vw 100%;background-repeat:no-repeat}
+.pg b{position:absolute;top:0;left:0;width:2px;height:26px;margin-left:-1px;background:linear-gradient(var(--c),transparent);transform-origin:top;animation:dr 1.8s ease-in-out infinite}
+@keyframes dr{0%{transform:scaleY(.25);opacity:.9}70%{transform:scaleY(1);opacity:.5}100%{transform:scaleY(1.1);opacity:0}}
+.bar{position:fixed;top:5px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(13,19,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font:700 15px var(--head);letter-spacing:.02em}
+.bar button{background:transparent;color:var(--mint);border:1px solid var(--mint);border-radius:3px;padding:5px 16px;font:500 13px var(--mono);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#101816;border-left:1px solid var(--mint);z-index:70;transform:translateX(100%);transition:transform .3s;padding:90px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:4px;font-size:16.5px;line-height:1.35}
+.drawer a:hover{background:rgba(143,217,176,.12);color:var(--ink)}
+.drawer a span{font:500 12px var(--mono);color:var(--gold);margin-right:8px}
+.drawer h4{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mint);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:100px 20px 44px;background:radial-gradient(ellipse at 50% 30%,#16231e 0,#0d1311 70%)}
+.rain{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
+.rain .col{position:absolute;top:-340px;font:500 13px/1.15 var(--mono);color:rgba(143,217,176,.3);animation:fall linear infinite;white-space:pre;text-align:center}
+.rain .col span:last-child{color:rgba(200,255,225,.7)}
+@keyframes fall{to{transform:translateY(calc(100vh + 360px))}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.pills{display:flex;justify-content:center;gap:26px;margin:0 0 22px}
+.pill{background:none;border:0;padding:0;cursor:pointer;width:104px;transition:all .6s}
+.pill svg{width:100%;display:block;animation:hv 4s ease-in-out infinite}
+.pill.red{color:var(--red)}.pill.blue{color:var(--blue)}.pill.blue svg{animation-delay:-2s}
+@keyframes hv{50%{transform:translateY(-7px) rotate(3deg)}}
+.pill.dim{opacity:.18;transform:scale(.86)}
+.pill.pick{transform:scale(1.12);filter:drop-shadow(0 0 14px currentColor)}
+.pcap{min-height:30px;text-align:center;font:italic 400 18px var(--serif);color:var(--mint);margin:-8px 0 14px}
+.lt{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#07100c;background:var(--mint);padding:3px 12px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(38px,11vw,74px);line-height:1.04;margin:14px 0 8px;animation:rs 1.8s ease-out both}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,24px)/1.4 var(--serif);color:#aebdb5;animation:rs 1.8s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-left:6px solid var(--gold);background:rgba(19,27,25,.9);font:600 clamp(17px,4.2vw,21px)/1.5 var(--serif);max-width:680px;animation:rs 1.8s .8s ease-out both}
+.cq b{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.scroll{margin-top:14px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);padding:28px 24px}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{padding:10px 16px;border:1px dashed var(--red);background:rgba(224,82,92,.08);font-size:16px;margin:0 0 18px!important}
+.warn b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-right:6px}
+.big{font-family:var(--head);font-weight:500;font-size:clamp(19px,4.6vw,24px);line-height:1.4;color:var(--mint);border-left:4px solid var(--gold);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--mint);padding:30px 24px;position:relative;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:120px;font-weight:700;color:var(--mint);opacity:.08;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0 0 20px}
+.q h2 em{display:inline-block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#07100c;background:var(--gold);padding:2px 10px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:20px;margin:26px 0 10px;color:var(--gold)}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(240,180,85,.1);border:1px solid rgba(240,180,85,.55);font-style:italic;font-size:20px;line-height:1.55}
+.deep b{display:block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#080c0b;color:#d7e1dc;padding:14px;border:1px solid var(--line)}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#b6c4bd;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:400 9.5px var(--mono);fill:#8da097;text-anchor:middle}
+.vt3{font:400 10px var(--mono);fill:#8da097}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#b6c4bd;border:1px solid rgba(255,255,255,.25);padding:6px;font:500 11.5px var(--mono);cursor:pointer}
+.tabs button.on{background:var(--mint);color:#07100c;border-color:var(--mint)}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--mint);border:1px solid var(--mint);padding:10px;font:500 13px var(--mono);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--mint);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8da097}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,5.4vw,30px);margin:0 0 12px;line-height:1.2}
+.sec h2 em{font:500 11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--gold);margin-right:8px}
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:16.5px;min-width:520px}
+th{background:#07100c;color:var(--mint);text-align:left;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(143,217,176,.08)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 260px;overflow:hidden;--lw:0;color:#eef0e6;
+background:linear-gradient(180deg,rgba(13,19,17,0) 0,#0d1311 140px,#151e1b 55%,#2a2216 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.sun{position:absolute;left:50%;bottom:-90px;width:380px;height:380px;margin-left:-190px;border-radius:50%;background:radial-gradient(circle,#ffe3a0 0,#f0b455 32%,rgba(240,180,85,0) 70%);opacity:calc(var(--lw)*.95);transform:translateY(calc((1 - var(--lw))*140px))}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,32px);margin:0 0 20px;line-height:1.25;color:#ffe3a0}
+.finale p{margin:0 0 15px;font-size:20px}
+.finale .hl{font-family:var(--head);font-weight:500;font-size:22px;line-height:1.45;color:#fff3d0;border-left:4px solid rgba(240,180,85,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gold);text-shadow:0 0 20px rgba(240,180,85,.5)}
+.after{background:linear-gradient(180deg,#2a2216 0,#0d1311 360px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,5.4vw,30px);margin:10px 0 12px;line-height:1.2;color:#ffe3a0}
+.fc{margin:10px 0;border:1px solid var(--line);background:var(--card)}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:600 17px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:500 20px var(--mono);font-style:normal;color:var(--gold);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:320px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px 20px;border:1px solid rgba(240,180,85,.5);border-left:6px solid var(--gold);background:rgba(240,180,85,.07)}
+.note b{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.note p{margin:0}
+footer{text-align:center;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:18px}.q{padding:26px 16px 26px 18px}.q::after{font-size:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><div class="pf" id="pf"></div><b id="pm"></b></div>
+<div class="bar"><div class="brand">The Matrix Trilogy</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<div class="rain" id="rain" aria-hidden="true"></div>
+<div class="in">
+<div class="pills">
+<button class="pill red" data-p="r" aria-label="Red pill"><svg viewBox="0 0 100 50"><g transform="rotate(-18 50 25)"><rect x="6" y="10" width="88" height="30" rx="15" fill="currentColor"/><rect x="14" y="14" width="72" height="6" rx="3" fill="#fff" opacity=".28"/></g></svg></button>
+<button class="pill blue" data-p="b" aria-label="Blue pill"><svg viewBox="0 0 100 50"><g transform="rotate(18 50 25)"><rect x="6" y="10" width="88" height="30" rx="15" fill="currentColor"/><rect x="14" y="14" width="72" height="6" rx="3" fill="#fff" opacity=".28"/></g></svg></button>
+</div>
+<div class="pcap" id="pcap">tap a pill</div>
+<span class="lt">A philosophical reading guide</span>
+<h1>The Matrix Trilogy</h1>
+<span class="sub">Reality, Freedom, Control and the Meaning of Being Human</span>
+<div class="cq"><b>Central philosophical question</b>If everything you believe about reality, freedom and identity is constructed by a system designed to control you, how can you know that your choices are truly your own?</div>
+<div class="scroll">↓ follow the code</div>
+</div>
+</header>
+
+<main>
+<section class="card">
+<p class="warn"><b>Spoiler warning:</b>This analysis covers the major revelations and endings of The Matrix (1999), The Matrix Reloaded (2003) and The Matrix Revolutions (2003).</p>
+<p>There are few science-fiction stories that challenge our understanding of reality as effectively as The Matrix.</p>
+<p>At first glance, it is a story about humanity fighting machines. Humans have been enslaved, their bodies are being used as resources, and their minds are trapped inside a simulated world. A group of rebels discovers the truth and fights to liberate humanity.</p>
+<p>But beneath the action lies a much more uncomfortable question.</p>
+<div class="big">What if the greatest prison is not the one that restricts your body, but the one that determines what you believe is possible?</div>
+<p>The Matrix is not simply a computer simulation. It represents a system of beliefs, expectations, habits and structures that shape how people understand the world.</p>
+<p>Neo's journey is therefore more than learning how to fight machines. It is about discovering the nature of reality, questioning the foundations of his identity and deciding what freedom actually means.</p>
+<p>The trilogy explores these questions through philosophy, particularly Plato, Descartes, Kant, Sartre, Baudrillard, Nietzsche and Buddhist thought.</p>
+<p>Let's examine it as one continuous philosophical narrative.</p>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="sym">
+<h2><em>15</em>Symbolism in The Matrix trilogy</h2>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Philosophical meaning</th></tr></thead>
+<tbody>
+<tr><td>Red pill</td><td>Choosing uncomfortable knowledge over familiar ignorance.</td></tr>
+<tr><td>Blue pill</td><td>The temptation of comfort and the refusal to question reality.</td></tr>
+<tr><td>The Matrix</td><td>A constructed system of beliefs, perceptions and control.</td></tr>
+<tr><td>Green code</td><td>The hidden structure beneath what appears to be ordinary reality.</td></tr>
+<tr><td>The mirror</td><td>Self-discovery and the unstable relationship between perception and identity.</td></tr>
+<tr><td>The white room</td><td>The illusion of complete rational control, represented by the Architect.</td></tr>
+<tr><td>The spoon</td><td>Questioning the assumptions through which we understand reality.</td></tr>
+<tr><td>The telephone</td><td>Communication between different realities and the possibility of escape.</td></tr>
+<tr><td>Neo's black coat and sunglasses</td><td>His transformation from an ordinary individual into someone who understands and challenges the system.</td></tr>
+<tr><td>Agent Smith</td><td>The destructive desire to eliminate everything independent of oneself.</td></tr>
+<tr><td>The sunrise</td><td>The possibility of a different future and the beginning of coexistence.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="port">
+<h2><em>16</em>The philosophical portrait of the main characters</h2>
+<div class="tw"><table>
+<thead><tr><th>Character</th><th>Philosophical representation</th></tr></thead>
+<tbody>
+<tr><td>Neo</td><td>Freedom, self-discovery, responsibility and the willingness to sacrifice for others.</td></tr>
+<tr><td>Morpheus</td><td>Faith, hope and the courage to challenge accepted reality.</td></tr>
+<tr><td>Trinity</td><td>Love, loyalty and the recognition of another person's humanity.</td></tr>
+<tr><td>Agent Smith</td><td>Nihilism, domination and the destructive desire for absolute control.</td></tr>
+<tr><td>The Oracle</td><td>Human complexity, uncertainty and the relationship between prediction and choice.</td></tr>
+<tr><td>The Architect</td><td>Determinism, rational calculation and the limitations of purely systematic thinking.</td></tr>
+<tr><td>Cypher</td><td>The temptation to choose comfortable ignorance over difficult freedom.</td></tr>
+<tr><td>The Merovingian</td><td>Causality, determinism and the belief that everything is governed by cause and effect.</td></tr>
+</tbody></table></div>
+</section>
+
+<main style="padding-top:0">
+<article class="q" id="q17" data-n="17">
+<h2><em>Section 17</em><br>What does The Matrix ultimately teach us?</h2>
+<p>The trilogy begins with Neo questioning reality.</p>
+<p>It ends with Neo changing the relationship between two civilisations.</p>
+<p>That progression is important.</p>
+<p>At the beginning, freedom means discovering that the world is not what he thought it was.</p>
+<p>Later, freedom means recognising that even rebellion can become part of a larger system.</p>
+<p>Finally, freedom means accepting responsibility for creating a future in which others can choose their own lives.</p>
+<p>There are several lessons worth taking from this journey.</p>
+<h3>First: Question what you consider normal.</h3>
+<p>Something being familiar does not make it correct.</p>
+<p>Social expectations, cultural beliefs and institutional practices deserve examination rather than automatic acceptance.</p>
+<p>But questioning should not become paranoia. Not every established belief is an illusion, and not every alternative explanation is more truthful.</p>
+<h3>Second: Freedom comes with responsibility.</h3>
+<p>It is easy to demand freedom when we imagine it as the absence of restrictions.</p>
+<p>It is harder when freedom requires us to make difficult decisions and accept their consequences.</p>
+<p>Neo cannot blame the Matrix for every choice he makes after discovering the truth.</p>
+<h3>Third: Love should not become possession.</h3>
+<p>Neo's relationship with Trinity demonstrates that meaningful relationships involve recognising another person as an individual.</p>
+<p>Love becomes destructive when it demands control.</p>
+<h3>Fourth: Hatred can reproduce what it opposes.</h3>
+<p>Smith becomes increasingly similar to the destructive force he claims to hate.</p>
+<p>The trilogy warns that fighting an enemy without questioning our own methods can turn resistance into another form of domination.</p>
+<h3>Fifth: Victory does not always mean destruction.</h3>
+<p>The ending challenges the assumption that peace requires one side to eliminate the other.</p>
+<p>Sometimes the greater achievement is finding a way for opposing sides to coexist without surrendering their dignity.</p>
+</article>
+</main>
+
+<section class="finale" id="finale">
+<div class="sun" aria-hidden="true"></div>
+<div class="fin-in">
+<h2>Conclusion. The courage to wake up</h2>
+<p>The Matrix is ultimately a story about the human desire to understand the world and find freedom within it.</p>
+<p>Neo begins as someone who senses that something is wrong but cannot explain what it is.</p>
+<p>He discovers that his reality is artificial, that his identity has been shaped by forces beyond his knowledge and that even his rebellion may have been anticipated.</p>
+<p>Yet he continues making choices.</p>
+<p>He chooses to trust Morpheus. He chooses to save Trinity. He chooses to confront Smith. And finally, he chooses to sacrifice himself for a possibility of peace.</p>
+<p>His journey is not simply about becoming powerful enough to defeat the system.</p>
+<p>It is about understanding what that power should be used for.</p>
+<p>There is a particularly important distinction between Neo and Smith.</p>
+<p>Both become extraordinarily powerful.</p>
+<p>Both can manipulate the Matrix.</p>
+<p>Both eventually operate beyond the limitations that once defined them.</p>
+<p>But their philosophies are fundamentally different.</p>
+<p>Smith wants everything to become him. He cannot tolerate anything that exists independently of his control.</p>
+<p>Neo, on the other hand, recognises that the world must contain others who are free to make their own choices.</p>
+<div class="hl">Smith represents the desire to control existence.</div>
+<div class="hl">Neo represents the willingness to coexist with it.</div>
+<p>And perhaps this is the trilogy's most important philosophical message:</p>
+<div class="hl">Freedom is not the power to make the world obey you. It is the ability to live without demanding that everything else become an extension of yourself.</div>
+<p>The Matrix asks us to question reality, but it also asks us to question what we would do if we actually discovered the truth.</p>
+<p>Would we choose comfort or uncertainty? Would we choose control or responsibility? Would we destroy what we cannot understand, or attempt to coexist with it?</p>
+<div class="hl">Because waking up is only the beginning.</div>
+<div class="hl">The harder task is deciding what to do once you are awake.</div>
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>A few questions worth thinking about</h2>
+<p>These are the questions I think make The Matrix particularly interesting to revisit after watching it.</p>
+<div class="fc"><button><span>Cypher's choice</span><i>+</i></button><div class="a">If you could live a genuinely happy life inside a convincing illusion, would choosing it necessarily be wrong?</div></div>
+<div class="fc"><button><span>Neo's freedom</span><i>+</i></button><div class="a">If every decision is influenced by your upbringing, memories and environment, how much of your freedom is truly your own?</div></div>
+<div class="fc"><button><span>The Architect</span><i>+</i></button><div class="a">Is a perfectly ordered society worth having if its inhabitants have no meaningful freedom?</div></div>
+<div class="fc"><button><span>Smith</span><i>+</i></button><div class="a">Can a person become so consumed by fighting evil that they eventually reproduce it?</div></div>
+<div class="fc"><button><span>Trinity and Neo</span><i>+</i></button><div class="a">Is love a reason to reject rational calculation, or does it reveal something that rational calculation fails to consider?</div></div>
+<div class="fc"><button><span>The ending</span><i>+</i></button><div class="a">Is coexistence a greater victory than defeating your enemy?</div></div>
+<div class="fc"><button><span>Reality</span><i>+</i></button><div class="a">If our understanding of the world is always influenced by perception, can we ever know reality objectively?</div></div>
+<div class="note"><b>My strongest takeaway</b><p>The Matrix is not asking you to distrust everything. It is asking you to become conscious of the assumptions through which you experience everything. There is a difference between questioning reality and rejecting reality simply because it is uncomfortable.</p></div>
+<div class="note"><b>One final recommendation</b><p>Watch The Matrix Resurrections as a separate philosophical epilogue. It revisits the trilogy's central ideas through memory, emotional manipulation, nostalgia and the possibility of breaking cycles. Its execution is divisive, but the questions it raises are worth examining.</p></div>
+</div>
+</section>
+<footer>THE MATRIX TRILOGY · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const MN='#8fd9b0',RD='#e0525c',BL='#5b86f0',GD='#f0b455',FG='#8da097';
+const S={},B={},V={};
+
+/* 1 Descartes */
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><g fill="none" stroke="${MN}" stroke-width="1.5"><circle class="ra" cx="90" cy="60" r="52"/><circle class="rb" cx="90" cy="60" r="36"/><circle class="rc" cx="90" cy="60" r="21"/></g><circle cx="90" cy="60" r="6" fill="${GD}"/><circle cx="90" cy="60" r="12" fill="${GD}" opacity=".18"/><g class="vt3"><text class="ta" x="170" y="38">senses</text><text class="tb2" x="170" y="62">memories</text><text class="tc" x="170" y="86">body</text><text x="170" y="110" fill="${GD}" style="fill:${GD}">I think</text></g></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>everything trusted</span><span>everything doubted</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{const o=[cl(1-t*3),cl(1-(t*3-1)),cl(1-(t*3-2))];['.ra','.rb','.rc'].forEach((s,i)=>A($(r,s),{opacity:o[i]}));['.ta','.tb2','.tc'].forEach((s,i)=>A($(r,s),{opacity:o[i]}));cp(r,t<.5?'Dreams sometimes feel indistinguishable from waking experiences.':'Even if everything else can be doubted, the existence of the thinking subject cannot be doubted while the act of thinking is occurring.')};
+
+/* 1 cave */
+V.v1b=`<div class="viz"><svg viewBox="0 0 300 120"><g fill="${FG}">${[40,60,80].map(y=>`<circle cx="26" cy="${y}" r="5"/>`).join('')}</g><circle cx="70" cy="60" r="7" fill="${GD}"/><circle cx="70" cy="60" r="17" fill="${GD}" opacity=".2"/><rect x="215" y="10" width="75" height="100" fill="#16221e"/><g class="sh" fill="#030605" stroke="#2c3f38"><path d="M232 36l14 24h-28z"/><circle cx="252" cy="82" r="10"/><rect x="262" y="30" width="16" height="16"/></g><g class="ob" opacity="0" fill="none" stroke="${MN}" stroke-width="2"><path d="M128 44l14 24h-28z"/><circle cx="150" cy="88" r="10"/><rect x="170" y="38" width="16" height="16"/></g></svg><button class="btn" data-b="v1b" data-t="Turn around|Back to the wall">Turn around</button><small class="cp"></small></div>`;
+B.v1b=(on,r)=>{A($(r,'.ob'),{opacity:on?1:0});A($(r,'.sh'),{opacity:on?.25:1});cp(r,on?'One prisoner eventually escapes and discovers the outside world.':'They can only see shadows projected onto a wall.')};
+
+/* 2 pills */
+V.v2=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Blue pill</button><button data-m="B">Red pill</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="${BL}" opacity=".6">${Array.from({length:21},(_,i)=>`<circle cx="${60+(i%7)*30}" cy="${30+Math.floor(i/7)*30}" r="9"/>`).join('')}</g></svg><small>The blue pill allows him to return to his ordinary life.</small></div><div class="B"><svg viewBox="0 0 300 120"><g fill="${FG}" opacity=".4">${Array.from({length:21},(_,i)=>`<circle cx="${(i%7)<3?40+(i%7)*20:190+((i%7)-3)*20}" cy="${30+Math.floor(i/7)*30}" r="7"/>`).join('')}</g><circle cx="150" cy="60" r="13" fill="${RD}"/><circle cx="150" cy="60" r="26" fill="${RD}" opacity=".2"/></svg><small>The red pill reveals the truth.</small></div></div></div>`;
+
+/* 3 watcher */
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><g class="rays" stroke="${GD}" stroke-width="1" opacity=".35">${[40,80,120,160,200,240,280].map(x=>`<path d="M150 20L${x} 84"/>`).join('')}</g><circle class="wt" cx="150" cy="16" r="8" fill="${GD}"/><g fill="${MN}">${Array.from({length:14},(_,i)=>`<circle cx="${40+(i%7)*37}" cy="${90+Math.floor(i/7)*18}" r="5"/>`).join('')}</g></svg><button class="btn" data-b="v3" data-t="Switch the watcher off|Switch it back">Switch the watcher off</button><small class="cp"></small></div>`;
+B.v3=(on,r)=>{A($(r,'.rays'),{opacity:on?0:.35});A($(r,'.wt'),{opacity:on?.15:1});cp(r,on?'Ordinary people do not need to be constantly threatened. They already behave according to the assumptions built into their world.':'Because they cannot know when they are being watched, they begin regulating their own behaviour.')};
+
+/* 4 fork */
+V.v4=`<div class="viz"><svg viewBox="0 0 300 120"><path class="pa" d="M30 60H120C170 60 200 30 260 30" fill="none" stroke="${GD}" stroke-width="2" stroke-dasharray="5 5"/><path class="pb" d="M30 60H120C170 60 200 90 260 90" fill="none" stroke="${FG}" stroke-width="2" opacity=".4"/><text class="vt2" x="262" y="18" style="text-anchor:end">the prescribed path</text><text class="vt2" x="262" y="112" style="text-anchor:end">Trinity</text><circle class="nd" cx="260" cy="30" r="7" fill="${MN}"/></svg><button class="btn" data-b="v4" data-t="Save Trinity|Follow the path">Save Trinity</button><small class="cp"></small></div>`;
+B.v4=(on,r)=>{const n=$(r,'.nd');n.style.transition='all 1.2s';A(n,{cy:on?90:30});A($(r,'.pb'),{stroke:on?MN:FG,opacity:on?1:.4});A($(r,'.pa'),{opacity:on?.35:1});cp(r,on?'Neo\'s decision to save Trinity rather than follow the prescribed path demonstrates his refusal to accept that his identity is entirely determined by the system.':'The Architect wants Neo to understand himself as part of a predictable mechanism.')};
+
+/* 5 calculation / choice */
+V.v5=`<div class="viz"><div class="tabs"><button class="on" data-m="A">The calculation</button><button data-m="B">The choice</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="${FG}" opacity=".7">${Array.from({length:21},(_,i)=>`<rect x="${58+(i%7)*30}" y="${26+Math.floor(i/7)*28}" width="14" height="14"/>`).join('')}</g></svg><small>The Architect sees humanity through mathematical patterns and predictable outcomes.</small></div><div class="B"><svg viewBox="0 0 300 120"><g fill="${FG}" opacity=".18">${Array.from({length:21},(_,i)=>i===10?'':`<rect x="${58+(i%7)*30}" y="${26+Math.floor(i/7)*28}" width="14" height="14"/>`).join('')}</g><circle cx="172" cy="61" r="9" fill="${RD}"/><circle cx="172" cy="61" r="22" fill="none" stroke="${RD}" stroke-width="1.5"/><circle cx="172" cy="61" r="34" fill="${RD}" opacity=".12"/></svg><small>But Neo refuses to treat Trinity as an acceptable sacrifice for the preservation of a system.</small></div></div></div>`;
+
+/* 6 prediction */
+V.v6=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M30 100L270 30" stroke="${FG}" stroke-width="1.5" stroke-dasharray="4 6" fill="none" opacity=".6"/><path class="ac" d="M30 100L270 30" stroke="${MN}" stroke-width="2.5" fill="none"/><circle cx="30" cy="100" r="6" fill="${GD}"/><circle class="en" cx="270" cy="30" r="6" fill="${MN}"/><text class="vt2" x="270" y="16" style="text-anchor:end">predicted</text></svg><input type="range" class="rng" data-s="v6" value="0"><div class="lab"><span>not told</span><span>told the prediction</span></div><small class="cp"></small></div>`;
+S.v6=(t,r)=>{const y=30+t*62,cy=100-(100-y)*.5;A($(r,'.ac'),{d:`M30 100Q${130} ${cy+ (t*30)} 270 ${y}`});A($(r,'.en'),{cy:y});cp(r,t<.5?'She understands that people respond to the information they receive.':'But if you change your behaviour because of that prediction, it has already influenced your decision.')};
+
+/* 7 replication */
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><g class="sm">${Array.from({length:40},(_,i)=>`<circle cx="${34+(i%10)*26}" cy="${22+Math.floor(i/10)*26}" r="7" fill="${i===0?MN:RD}"/>`).join('')}</g></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>one</span><span>everywhere</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{const n=1+Math.floor(t*39);r.querySelectorAll('.sm circle').forEach((c,i)=>A(c,{opacity:i<n?1:0}));cp(r,t<.5?'He begins replicating himself, eventually spreading throughout the Matrix.':'Everything must become an extension of himself.')};
+
+/* 8 behaviour / experience */
+V.v8=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Behaviour</button><button data-m="B">Experience</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="70" cy="76" r="22" fill="${MN}" opacity=".85"/><rect x="198" y="54" width="44" height="44" fill="${MN}" opacity=".85"/><g fill="none" stroke="#d7e1dc" stroke-width="1.5"><rect x="40" y="14" width="60" height="26" rx="8"/><rect x="190" y="14" width="60" height="26" rx="8"/></g><g fill="#d7e1dc"><circle cx="58" cy="27" r="2.5"/><circle cx="70" cy="27" r="2.5"/><circle cx="82" cy="27" r="2.5"/><circle cx="208" cy="27" r="2.5"/><circle cx="220" cy="27" r="2.5"/><circle cx="232" cy="27" r="2.5"/></g></svg><small>It tests observable behaviour, not subjective experience.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="70" cy="62" r="30" fill="none" stroke="${MN}" stroke-width="2"/><rect x="190" y="32" width="60" height="60" fill="none" stroke="${MN}" stroke-width="2"/><text x="70" y="72" fill="${GD}" font-size="28" text-anchor="middle" style="font-family:var(--mono)">?</text><text x="220" y="72" fill="${GD}" font-size="28" text-anchor="middle" style="font-family:var(--mono)">?</text></svg><small>A machine might imitate emotion convincingly without necessarily experiencing it.</small></div></div></div>`;
+
+/* 9 architect / oracle */
+V.v9=`<div class="viz"><div class="tabs"><button class="on" data-m="A">The Architect</button><button data-m="B">The Oracle</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g stroke="${FG}" opacity=".5">${[0,1,2,3].map(i=>`<path d="M40 ${24+i*24}H260"/>`).join('')}${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${40+i*30} 24V96"/>`).join('')}</g><g fill="${MN}">${Array.from({length:32},(_,i)=>`<circle cx="${40+(i%8)*30}" cy="${24+Math.floor(i/8)*24}" r="4"/>`).join('')}</g></svg><small>The Architect is concerned with structure, order, probability and mathematical consistency.</small></div><div class="B"><svg viewBox="0 0 300 120"><g fill="none" stroke="${GD}" opacity=".6" stroke-width="1.5"><path d="M30 80C70 20 110 110 150 50S230 100 270 36"/><path d="M40 30C90 70 130 10 180 70S250 40 266 90"/></g><g fill="${MN}"><circle cx="50" cy="52" r="4"/><circle cx="96" cy="86" r="8"/><circle cx="140" cy="38" r="5"/><circle cx="190" cy="74" r="10"/><circle cx="232" cy="46" r="6"/><circle cx="262" cy="92" r="4"/></g></svg><small>The Oracle is concerned with human behaviour, emotion, choice and uncertainty.</small></div></div></div>`;
+
+/* 10 sacrifice */
+V.v10=`<div class="viz"><svg viewBox="0 0 300 120"><rect x="24" y="44" width="32" height="32" fill="${FG}"/><path class="ar" d="M60 60H128M118 52l10 8-10 8" stroke="${RD}" stroke-width="2.5" fill="none"/><rect x="236" y="30" width="40" height="60" fill="none" stroke="${RD}" stroke-width="1.5" stroke-dasharray="4 4"/><circle class="dt" cx="150" cy="60" r="9" fill="${MN}"/></svg><button class="btn" data-b="v10" data-t="Let him choose it|Back">Let him choose it</button><small class="cp"></small></div>`;
+B.v10=(on,r)=>{const d=$(r,'.dt');d.style.transition='all 1.4s';A(d,{cx:on?256:150});A($(r,'.ar'),{opacity:on?0:1});cp(r,on?'Neo chooses to take the risk himself.':'The machines treat human beings as resources.')};
+
+/* 11 peace */
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><defs><clipPath id="hz"><rect x="0" y="0" width="300" height="92"/></clipPath></defs><rect x="24" y="40" width="30" height="52" fill="${FG}"/><rect x="246" y="40" width="30" height="52" fill="${FG}"/><g class="ax" stroke="${RD}" stroke-width="2.5" fill="none"><path d="M60 66H116M106 58l10 8-10 8"/><path d="M240 66H184M194 58l-10 8 10 8"/></g><g clip-path="url(#hz)"><circle class="su" cx="150" cy="130" r="26" fill="${GD}"/></g><path d="M0 92H300" stroke="${FG}" opacity=".5"/></svg><input type="range" class="rng" data-s="v11" value="0"><div class="lab"><span>total victory</span><span>coexistence</span></div><small class="cp"></small></div>`;
+S.v11=(t,r)=>{A($(r,'.ax'),{opacity:1-t});A($(r,'.su'),{cy:130-t*58});cp(r,t<.5?'Neither side can achieve lasting security through continued conflict.':'Neo\'s agreement introduces a new possibility: peace through negotiation rather than total victory.')};
+
+/* 12 spoon */
+V.v12=`<div class="viz"><svg viewBox="0 0 300 120"><g class="sp"><ellipse class="bw" cx="78" cy="68" rx="22" ry="14" fill="none" stroke="${MN}" stroke-width="3"/><path class="hd" d="M100 68Q170 68 250 68" fill="none" stroke="${MN}" stroke-width="3" stroke-linecap="round"/></g></svg><input type="range" class="rng" data-s="v12" value="0"><div class="lab"><span>a spoon</span><span>there is no spoon</span></div><small class="cp"></small></div>`;
+S.v12=(t,r)=>{const hd=$(r,'.hd');A(hd,{d:`M100 68Q${160} ${68-t*70} 250 ${68-t*18}`,'stroke-dasharray':t>.8?'4 7':'none'});A($(r,'.sp'),{opacity:1-t*.45});cp(r,t<.5?'Neo believes the spoon is an independent object that must be physically bent.':'Understanding the rules of that environment changes how he interacts with it.')};
+
+/* 13 identity */
+V.v13=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="150" cy="68" r="12" fill="${MN}"/><g class="ch" fill="${GD}">${Array.from({length:12},(_,i)=>`<circle cx="${150+Math.cos(i/12*6.283)*44}" cy="${68+Math.sin(i/12*6.283)*36}" r="4" opacity="0"/>`).join('')}</g><text class="n1" x="150" y="14" text-anchor="middle" fill="${FG}" style="font:500 12px var(--mono)">Thomas Anderson</text><text class="n2" x="150" y="14" text-anchor="middle" fill="${GD}" style="font:500 12px var(--mono)" opacity="0">Neo</text></svg><input type="range" class="rng" data-s="v13" value="0"><div class="lab"><span>the past</span><span>the choices</span></div><small class="cp"></small></div>`;
+S.v13=(t,r)=>{r.querySelectorAll('.ch circle').forEach((c,i)=>A(c,{opacity:t*12>i?1:0}));A($(r,'.n1'),{opacity:1-t});A($(r,'.n2'),{opacity:t});cp(r,t<.5?'His physical body existed before and after his awakening.':'He becomes Neo through what he chooses to do.')};
+
+/* 14 frames */
+V.v14=`<div class="viz"><svg viewBox="0 0 300 120"><rect class="f2" x="14" y="8" width="272" height="104" fill="none" stroke="${GD}" stroke-width="1.5" opacity="0"/><rect class="f1" x="62" y="26" width="176" height="68" fill="none" stroke="${MN}" stroke-width="2"/><circle cx="150" cy="60" r="7" fill="${MN}"/><text class="lb" x="150" y="86" text-anchor="middle" fill="${FG}" style="font:400 10px var(--mono)">the Matrix</text><text class="lb2" x="150" y="106" text-anchor="middle" fill="${GD}" style="font:400 10px var(--mono)" opacity="0">still living within systems</text></svg><button class="btn" data-b="v14" data-t="Wake up|Back">Wake up</button><small class="cp"></small></div>`;
+B.v14=(on,r)=>{A($(r,'.f1'),{'stroke-dasharray':on?'4 5':'none',opacity:on?.4:1});A($(r,'.f2'),{opacity:on?1:0});A($(r,'.lb'),{opacity:on?.3:1});A($(r,'.lb2'),{opacity:on?1:0});cp(r,on?'Escaping one illusion does not automatically mean achieving complete freedom.':'The real world is presented as the place where people can finally understand their condition.')};
+
+/* ---------- content ---------- */
+const Q=[
+{t:`The nature of reality. How do you know that the world is real?`,b:[
+`The first and perhaps most important question raised by The Matrix is deceptively simple:`,
+['big',`How do you know that the reality you experience is actually real?`],
+`Neo initially lives an ordinary life. He works, sleeps, interacts with people and experiences the world through his senses.`,
+`Everything appears normal.`,
+`But he discovers that the world he knows is an artificial simulation. His experiences are generated by a system that manipulates his perception while his physical body remains trapped elsewhere.`,
+`This creates a philosophical problem: if all your experiences can be artificially produced, what reason do you have to trust them?`,
+['h',`Descartes and radical doubt`],
+`The philosopher René Descartes explored a similar problem in Meditations on First Philosophy.`,
+`He questioned whether his senses could be trusted. Dreams sometimes feel indistinguishable from waking experiences. If that is possible, how can he be certain that his current experience is not another dream?`,
+`He also introduced the famous thought experiment of an evil deceiver who could manipulate everything he perceives.`,
+`The Matrix turns this philosophical possibility into a literal situation.`,
+`Neo believes he is living in the real world, but his entire experience is being generated by an external system.`,
+`Descartes eventually arrives at the famous proposition:`,
+['big',`Cogito, ergo sum. I think, therefore I am.`],
+`Even if everything else can be doubted, the existence of the thinking subject cannot be doubted while the act of thinking is occurring.`,
+`But The Matrix pushes the question further.`,
+`If your surroundings, memories and experiences can be manipulated, what exactly constitutes your identity?`,
+`Are you your physical body? Your consciousness? Your memories? Your experiences?`,
+`There is no simple answer.`,
+['v1'],
+['h',`Plato's Allegory of the Cave`],
+`The strongest philosophical parallel is Plato's Allegory of the Cave.`,
+`In The Republic, Plato describes prisoners chained inside a cave. They can only see shadows projected onto a wall. Because they have never experienced anything else, they mistake those shadows for reality.`,
+`One prisoner eventually escapes and discovers the outside world.`,
+`When he returns to explain the truth, the others struggle to believe him.`,
+`The parallel with Neo is striking.`,
+['ul',[`The prisoners represent humanity trapped inside the Matrix.`,`The shadows represent the simulated experiences people mistake for reality.`,`The cave represents the limits of accepted knowledge.`,`The escape represents philosophical awakening.`,`The difficulty of returning represents the challenge of convincing people to question their assumptions.`]],
+['v1b'],
+`But there is an important distinction.`,
+`Plato's allegory is about the difference between appearances and deeper truth, particularly the Forms and the Good. The Matrix presents an artificial reality created by intelligent machines.`,
+`They are not identical arguments, but the philosophical structure is remarkably similar.`,
+['deep',`The most dangerous illusion is one that you have never had a reason to question.`]]},
+
+{t:`The red pill and blue pill. Is truth always worth choosing?`,b:[
+`Morpheus offers Neo two choices.`,
+`The blue pill allows him to return to his ordinary life.`,
+`The red pill reveals the truth.`,
+['v2'],
+`This scene is often interpreted as a simple choice between ignorance and knowledge. But the deeper question is more complicated.`,
+`Would you choose an uncomfortable truth if knowing it meant losing everything that made your life familiar?`,
+`Consider Cypher.`,
+`He has already escaped the Matrix and experienced the harsh reality outside it. He knows that the steak he eats inside the simulation is not real.`,
+`Yet he wants to return.`,
+`He tells Agent Smith that ignorance is bliss and willingly betrays his companions in exchange for a comfortable simulated life.`,
+`Cypher represents something important: knowing the truth does not automatically make someone willing to live by it.`,
+['h',`Kant and intellectual autonomy`],
+`Immanuel Kant's concept of enlightenment provides a useful connection.`,
+`Kant describes enlightenment as humanity's emergence from self-imposed immaturity. He argues that people should have the courage to use their own understanding rather than blindly depending on external authorities.`,
+`His famous motto is:`,
+['big',`Sapere aude. Dare to know.`],
+`The Matrix explores precisely this struggle.`,
+`The machines control people partly because people do not know they are being controlled.`,
+`But there is another dimension. Even after discovering the truth, people must decide whether they are willing to accept responsibility for their freedom.`,
+`Cypher's decision demonstrates that truth can be frightening because it removes the comfort of familiar assumptions.`,
+`However, we should not confuse Kant's argument with the idea that every uncomfortable belief is necessarily true. Skepticism requires evidence, not simply a preference for unpleasant explanations.`,
+['deep',`Freedom begins when you are willing to question what you believe, but it becomes meaningful only when you accept responsibility for what you discover.`]]},
+
+{t:`The Matrix as a system of control. Why do people defend their own prisons?`,b:[
+`One of the most interesting aspects of the Matrix is that its control does not depend entirely on physical force.`,
+`Most people inside it do not even know they are prisoners.`,
+`They follow routines, pursue ambitions, maintain relationships and accept social expectations because the simulated world appears natural.`,
+`This raises an uncomfortable question:`,
+['big',`Can a system control people without constantly forcing them to obey?`],
+['h',`Michel Foucault and disciplinary power`],
+`The philosopher Michel Foucault studied how institutions exercise power through surveillance, discipline, classification and the regulation of behaviour.`,
+`In Discipline and Punish, he discusses the Panopticon, a prison design in which prisoners can potentially be observed at any time.`,
+`Because they cannot know when they are being watched, they begin regulating their own behaviour.`,
+['v3'],
+`The Matrix takes this idea to an extreme.`,
+`Its agents monitor the simulated environment, identify threats and enforce the system's rules.`,
+`But the most effective aspect of the Matrix is that ordinary people do not need to be constantly threatened. They already behave according to the assumptions built into their world.`,
+`This has real-world parallels.`,
+`Consider how social expectations influence people:`,
+['ul',[`Choosing careers primarily because society considers them prestigious.`,`Pursuing wealth because success is defined through material possessions.`,`Accepting harmful working conditions because they are considered normal.`,`Avoiding unconventional choices because of fear of judgment.`]],
+`These examples are not equivalent to being literally imprisoned in a simulation. But they illustrate how social structures can shape behaviour without requiring direct physical coercion.`,
+`The important question is not whether society influences us. It inevitably does.`,
+`The question is whether we can recognise that influence and critically examine it.`,
+['deep',`A system does not need to eliminate your freedom if it can convince you that its expectations are your own desires.`]]},
+
+{t:`Neo and the nature of freedom. Are we genuinely free to choose?`,b:[
+`The second film, The Matrix Reloaded, introduces one of the trilogy's most important philosophical developments.`,
+`Neo meets the Architect, the creator of the Matrix.`,
+`The Architect reveals that the Matrix has existed through multiple versions. Previous versions have failed, and the system has developed a method of managing human resistance.`,
+`The existence of Zion itself is part of the larger control mechanism.`,
+`Even rebellion has been anticipated.`,
+`This changes the meaning of Neo's journey.`,
+`He initially believes that escaping the Matrix means becoming free.`,
+`But now he discovers that even his resistance may have been incorporated into the system.`,
+`The question becomes:`,
+['big',`If the system already anticipates your choices, are those choices genuinely yours?`],
+['h',`Determinism and free will`],
+`Determinism is the philosophical position that events are determined by preceding causes.`,
+`If every decision is the inevitable result of prior conditions, then the idea of completely independent free will becomes difficult to defend.`,
+`The Architect represents a deterministic worldview.`,
+`He views human behaviour through patterns, probabilities and predictable outcomes.`,
+`The Oracle, however, presents a different perspective.`,
+`She understands that choices matter, even when their outcomes can be anticipated.`,
+`This creates an interesting philosophical tension.`,
+`If someone knows what you will choose, does that mean they caused your choice?`,
+`Not necessarily.`,
+`Knowing an event will happen is not the same as making it happen.`,
+`For example, if someone accurately predicts that you will choose a particular career because they understand your personality, that prediction does not automatically remove your agency.`,
+['h',`Sartre and existential freedom`],
+`Jean-Paul Sartre argues that human beings are not born with a fixed essence that completely determines who they must become.`,
+`We are shaped by circumstances, but we also make choices that give meaning to our existence.`,
+`Sartre distinguishes between:`,
+['ul',[`Facticity: The circumstances we did not choose, such as our past, environment and limitations.`,`Transcendence: Our ability to project ourselves toward possibilities through action.`]],
+`Neo's existence within the Matrix is his facticity.`,
+`He did not choose to be born into a simulated world.`,
+`But he can still decide how to respond to that situation.`,
+`The Architect wants Neo to understand himself as part of a predictable mechanism.`,
+`Neo's decision to save Trinity rather than follow the prescribed path demonstrates his refusal to accept that his identity is entirely determined by the system.`,
+['v4'],
+`It does not prove that free will exists in an absolute metaphysical sense. It does, however, dramatise the existential conviction that choices matter.`,
+['deep',`You may not control the circumstances that shape your life, but you are still responsible for how you respond to them.`]]},
+
+{t:`Neo and Trinity. Is love a weakness or a source of freedom?`,b:[
+`One of the most important decisions in The Matrix Reloaded occurs when Neo meets the Architect.`,
+`He is presented with two choices.`,
+`He can follow the established process, return to the Source and select survivors to rebuild Zion, or he can attempt to save Trinity, whose death he has foreseen.`,
+`The Architect expects him to choose the survival of humanity over his personal attachment.`,
+`But Neo chooses Trinity.`,
+`This is not merely a romantic decision. It challenges the Architect's understanding of human behaviour.`,
+`The Architect sees humanity through mathematical patterns and predictable outcomes. He assumes that Neo's decision can be understood through the same logic.`,
+`But Neo refuses to treat Trinity as an acceptable sacrifice for the preservation of a system.`,
+['v5'],
+['h',`Erich Fromm and the nature of love`],
+`In The Art of Loving, Erich Fromm argues that mature love involves care, responsibility, respect and knowledge.`,
+`Love is not simply an intense emotional attachment. It requires recognising another person as an independent human being.`,
+`This distinction matters because love can become possessive.`,
+`An individual might claim to love someone while attempting to control their choices, restrict their independence or make them responsible for their own happiness.`,
+`Neo's love for Trinity is meaningful because it eventually becomes connected to respect for her agency and their shared struggle.`,
+`However, there is an interesting complication.`,
+`His decision to save Trinity is not automatically proof that choosing personal love over collective responsibility is always morally correct.`,
+`The Architect's proposed solution also involves sacrificing individuals for a larger system. Neo rejects the idea that such a sacrifice is inevitable.`,
+`The film deliberately places personal love against an abstract calculation of collective survival.`,
+['h',`Is love rational?`],
+`The trilogy challenges the idea that human beings can be understood entirely through rational calculation.`,
+`Love, loyalty, trust and sacrifice cannot always be reduced to predictable formulas.`,
+`But this does not mean that love should replace reason.`,
+`Rather, reason must recognise that human beings are not merely numbers in a calculation.`,
+['deep',`Love becomes powerful not because it makes us irrational, but because it reminds us that people have value beyond their usefulness to a system.`]]},
+
+{t:`The Oracle. Can we choose something if it has already been predicted?`,b:[
+`The Oracle is one of the trilogy's most interesting characters because she complicates the relationship between knowledge and choice.`,
+`She appears to know what will happen, yet she repeatedly tells Neo that he must make his own decisions.`,
+`One of her most important observations is that we do not understand why we make certain choices until after we have made them.`,
+`This suggests that human beings do not always possess complete knowledge of their own motivations.`,
+`We often construct explanations for our decisions retrospectively.`,
+['h',`The problem of prediction`],
+`Imagine that someone tells you:`,
+`"You will eventually choose to leave your current life."`,
+`You might reject the prediction precisely because you want to prove it wrong.`,
+`But if you change your behaviour because of that prediction, it has already influenced your decision.`,
+`This creates a problem known as self-reference.`,
+`Predictions about human behaviour can become part of the circumstances that shape that behaviour.`,
+`The Oracle understands this relationship better than the Architect.`,
+`She does not simply calculate what people will do. She understands that people respond to the information they receive.`,
+`This is one reason her methods are less mechanical than the Architect's.`,
+['v6'],
+['h',`Stoicism and what is within our control`],
+`There is also a useful connection to Stoicism.`,
+`Epictetus distinguishes between what is within our control and what is not.`,
+`We cannot always control external events, other people's decisions or the circumstances in which we find ourselves.`,
+`But we can exercise judgment over how we respond.`,
+`Neo cannot control every prediction, every consequence or every event in the Matrix.`,
+`He can, however, decide what matters enough to act upon.`,
+`The Oracle's role is not to remove Neo's responsibility by telling him the future.`,
+`It is to help him confront the choices he must make.`,
+['deep',`Knowing what might happen is not the same as knowing what you should do. The responsibility of choice remains yours.`]]},
+
+{t:`Agent Smith. What happens when freedom becomes an obsession with control?`,b:[
+`Agent Smith begins as an enforcer of the Matrix.`,
+`He sees humanity as an infection and describes the human species as something that spreads, consumes and destroys its environment.`,
+`He despises the world he is required to maintain.`,
+`But after Neo destroys his original form, Smith becomes something else.`,
+`He begins replicating himself, eventually spreading throughout the Matrix and threatening both human and machine existence.`,
+`His transformation is fascinating because Smith becomes the very kind of uncontrollable force he initially existed to suppress.`,
+['h',`Nietzsche and the will to power`],
+`Friedrich Nietzsche is frequently associated with the concept of the will to power.`,
+`It is often misunderstood as simply the desire to dominate others.`,
+`Nietzsche's philosophy is more complex. The concept concerns the drive to overcome resistance, interpret the world and expand one's capacities.`,
+`Smith can be interpreted as a distorted version of this impulse.`,
+`He does not seek creative growth or self-overcoming.`,
+`He seeks total domination.`,
+`Everything must become an extension of himself.`,
+['v7'],
+`His replication is the ultimate expression of this desire. He cannot tolerate the existence of something independent of him.`,
+['h',`The contradiction of Smith`],
+`Smith initially believes that humanity is the problem because humans reproduce, consume and resist control.`,
+`Yet his own behaviour becomes an extreme form of uncontrolled replication.`,
+`He becomes what he claims to despise.`,
+`This is a powerful illustration of how hatred can reproduce the characteristics it opposes.`,
+`Consider a person who despises authoritarian behaviour but gradually becomes authoritarian in their attempt to eliminate it.`,
+`Or someone who fights against cruelty but begins justifying cruelty because they believe their cause is morally superior.`,
+`The contradiction is not that every opponent becomes identical to what they oppose.`,
+`It is that a person can become so consumed by defeating an enemy that they adopt the enemy's underlying logic.`,
+['h',`Smith and the problem of nihilism`],
+`Smith also represents a form of nihilism.`,
+`He sees no meaningful purpose in existence beyond the elimination of what he hates.`,
+`His existence becomes defined by negation.`,
+`He does not build a better world. He wants to erase the existing one.`,
+['deep',`When your entire identity is built around destroying something, you risk becoming incapable of imagining anything beyond destruction.`]]},
+
+{t:`The machines and humanity. Who deserves to be considered human?`,b:[
+`One of the most overlooked philosophical questions in the trilogy concerns the machines themselves.`,
+`Humanity is fighting against machines that enslaved it.`,
+`But the films gradually complicate the distinction between humans and machines.`,
+`The machines demonstrate intelligence, communication, organisation and even something resembling social structures.`,
+`Some appear capable of developing relationships and experiencing fear, loyalty or attachment.`,
+`The question becomes:`,
+['big',`If an artificial being can think, communicate and develop relationships, what makes it fundamentally different from a human being?`],
+['h',`Descartes and the mind-body problem`],
+`Descartes distinguished between the thinking mind and the physical body.`,
+`His philosophy raises questions about whether consciousness is fundamentally different from physical matter.`,
+`The Matrix takes this question into science fiction.`,
+`If a person's experiences can be generated through artificial signals, is the experience itself any less real to that person?`,
+`And if machines can develop genuine subjective experiences, should their artificial origins determine whether their existence matters?`,
+['h',`The Turing Test`],
+`Alan Turing proposed an influential test for machine intelligence.`,
+`Rather than asking whether a machine thinks in exactly the same way as a human, he suggested evaluating whether its conversational behaviour could be indistinguishable from that of a human.`,
+`The Turing Test does not establish that a machine has consciousness.`,
+`It tests observable behaviour, not subjective experience.`,
+`This distinction is essential.`,
+`A machine might imitate emotion convincingly without necessarily experiencing it.`,
+`The Matrix explores this uncertainty through its portrayal of machine characters and their relationships.`,
+['v8'],
+['h',`The deeper ethical question`],
+`If a machine genuinely possesses consciousness, the fact that it was manufactured does not automatically make its experiences irrelevant.`,
+`The same principle challenges human arrogance.`,
+`Perhaps the most important moral distinction is not between biological and artificial existence, but between beings capable of experiencing the world and systems that merely process information.`,
+`The films do not settle this debate scientifically. They invite us to question the assumptions behind our definition of life.`,
+['deep',`If intelligence is not exclusive to humanity, then humanity must find a more meaningful basis for its moral identity than simply being human.`]]},
+
+{t:`The Architect and the Oracle. Two different understandings of human nature`,b:[
+`The Architect and the Oracle represent two contrasting ways of understanding the world.`,
+`The Architect is concerned with structure, order, probability and mathematical consistency.`,
+`The Oracle is concerned with human behaviour, emotion, choice and uncertainty.`,
+`Neither is simply a representation of good or evil.`,
+`Their disagreement reflects a larger philosophical tension.`,
+`Can human behaviour be understood entirely through systems and predictable patterns, or is there something about human experience that resists complete calculation?`,
+['v9'],
+['h',`Rationalism and human complexity`],
+`The Architect represents the confidence that complex problems can be solved through rational design.`,
+`He believes the Matrix can be perfected by understanding its variables.`,
+`But his earlier versions fail because human beings do not respond only to logical incentives.`,
+`The Oracle understands that people need to feel that their decisions are meaningful.`,
+`The Matrix therefore suggests that a system built around human beings must account for more than mechanical efficiency.`,
+`It must account for human psychology.`,
+['h',`A real-world connection`],
+`Consider organisations that attempt to manage people entirely through performance indicators.`,
+`Metrics can be useful. They help identify problems and measure progress.`,
+`But if an organisation treats employees as nothing more than measurable outputs, it can destroy motivation, creativity and trust.`,
+`A system can become technically efficient while failing the people it exists to serve.`,
+`The Architect makes a similar mistake.`,
+`He understands the mechanics of the Matrix but repeatedly struggles to understand the beings living inside it.`,
+['deep',`Understanding how a system operates is not the same as understanding the people who must live within it.`]]},
+
+{t:`Neo's sacrifice. Is freedom worth dying for?`,b:[
+`By the time of The Matrix Revolutions, Neo understands that defeating Smith is no longer simply a matter of fighting harder.`,
+`Smith has become a threat to both humanity and the machines.`,
+`Neo travels to the machine city and negotiates a final agreement.`,
+`He will confront Smith if the machines agree to end the war and free those who wish to leave the Matrix.`,
+`Neo succeeds, but the confrontation costs him his life.`,
+`This ending transforms the meaning of his journey.`,
+`He began as someone searching for the truth.`,
+`He eventually becomes someone willing to sacrifice himself to create the possibility of peace.`,
+['h',`Kant and the dignity of individuals`],
+`Immanuel Kant's moral philosophy argues that people should never be treated merely as means to someone else's ends.`,
+`This principle is particularly relevant to the conflict between humans and machines.`,
+`The machines treat human beings as resources.`,
+`The Architect treats the survival of Zion as part of a system that must be periodically reset.`,
+`Neo challenges this logic by refusing to accept that individual lives are simply expendable components.`,
+`His sacrifice is different from the sacrifice imposed by the Architect.`,
+`Neo chooses to take the risk himself.`,
+['v10'],
+`This distinction matters.`,
+`There is a moral difference between freely accepting a sacrifice and forcing another person to bear its cost.`,
+`However, Neo's choice should not be interpreted as proving that self-sacrifice is always morally required.`,
+`The trilogy presents it as a particular decision made under extraordinary circumstances.`,
+['h',`The meaning of sacrifice`],
+`Neo's sacrifice also resembles the idea of moral responsibility extending beyond personal survival.`,
+`He does not sacrifice himself because he believes his life has no value.`,
+`He does so because he recognises that the lives of others have value too.`,
+`This is the opposite of Smith's philosophy.`,
+`Smith wants existence to become an extension of himself.`,
+`Neo accepts that the world must contain beings who are independent of him.`,
+['deep',`Freedom is not simply the ability to protect yourself. It also involves recognising the freedom and dignity of others.`]]},
+
+{t:`The final peace. Can enemies ever coexist?`,b:[
+`The ending of the trilogy does not show humanity destroying the machines.`,
+`Instead, it presents the possibility of coexistence.`,
+`The machines agree to honour the arrangement made with Neo. People who wish to leave the Matrix will be allowed to do so.`,
+`The war is suspended, and the Oracle meets the Architect as a new sunrise appears.`,
+`This is a remarkably different conclusion from the conventional science-fiction story in which the heroes destroy the enemy and achieve total victory.`,
+`The trilogy asks a more difficult question:`,
+['big',`Is peace possible without the complete destruction of the opposing side?`],
+['h',`Hobbes and the state of conflict`],
+`Thomas Hobbes argued that without a common authority capable of maintaining order, human beings can fall into a condition of insecurity and conflict.`,
+`His political philosophy emphasises the importance of agreements and institutions that prevent endless violence.`,
+`The Matrix presents a different but related problem.`,
+`Humans and machines have become trapped in a cycle of mutual hostility.`,
+`Neither side can achieve lasting security through continued conflict.`,
+`Neo's agreement introduces a new possibility: peace through negotiation rather than total victory.`,
+['v11'],
+['h',`Hannah Arendt and political action`],
+`Hannah Arendt emphasised the importance of action, plurality and the human capacity to begin something new.`,
+`Her philosophy offers a useful way to interpret the ending.`,
+`Peace is not simply the absence of fighting.`,
+`It requires creating conditions in which different groups can exist without reducing one another to objects of domination.`,
+`The ending is not a guarantee of permanent harmony.`,
+`The machines still exist. The political and ethical problems of the world remain unresolved.`,
+`But a different relationship has become possible.`,
+`This is more convincing than pretending that centuries of conflict can be erased through one victory.`,
+['deep',`Sometimes the most meaningful victory is not defeating your enemy, but creating a world in which neither side needs to destroy the other.`]]},
+
+{t:`Buddhism and the Matrix. Is suffering created by our attachment to the world?`,b:[
+`One of the most interesting philosophical connections in The Matrix is Buddhism.`,
+`The films repeatedly question the nature of desire, attachment, suffering and the way we perceive reality.`,
+`Consider the famous scene in which Neo meets the young boy bending a spoon.`,
+`The boy tells him:`,
+['big',`"There is no spoon."`],
+`The point is not simply that Neo should learn to manipulate the simulation.`,
+`The boy is challenging Neo's assumptions about the nature of the world.`,
+`Neo believes the spoon is an independent object that must be physically bent.`,
+`But inside the Matrix, the spoon is part of a simulated environment. Understanding the rules of that environment changes how he interacts with it.`,
+['v12'],
+['h',`Buddhist philosophy and attachment`],
+`Buddhism identifies craving and attachment as important causes of suffering.`,
+`Human beings become attached to experiences, possessions, relationships and expectations. They want things to remain permanent even though everything is subject to change.`,
+`This does not mean that Buddhism teaches people to stop caring about others.`,
+`It distinguishes between compassion and possessive attachment.`,
+`Compassion recognises suffering and seeks to alleviate it.`,
+`Attachment often demands that reality conform to our desires.`,
+`This distinction is particularly relevant to Neo's relationship with Trinity.`,
+`He cannot accept the possibility of losing her. His attachment becomes a source of fear, but his love also motivates him to challenge the Architect's predetermined choices.`,
+`The film therefore presents an interesting tension: attachment can make us vulnerable, but relationships can also give us reasons to act courageously.`,
+['h',`The illusion of permanence`],
+`Buddhist thought also explores impermanence.`,
+`Everything changes. Nothing in our experience remains permanently fixed.`,
+`The Matrix presents a literal version of this idea through its simulated world.`,
+`Buildings, streets, identities and experiences can be manipulated or rewritten.`,
+`But the deeper philosophical point is about our tendency to mistake familiar appearances for permanent truths.`,
+['deep',`Suffering often grows when we demand that reality remain exactly as we want it to be. Understanding reality requires questioning both our assumptions and our attachments.`]]},
+
+{t:`Identity and memory. If everything about you can be changed, who are you?`,b:[
+`Neo's transformation raises another philosophical question.`,
+`Before discovering the Matrix, he believes he is Thomas Anderson, an ordinary computer programmer.`,
+`After discovering the truth, he begins identifying himself as Neo.`,
+`But what actually changed?`,
+`His physical body existed before and after his awakening. His memories remained largely intact. His personality developed through new experiences.`,
+`Yet his understanding of himself changed dramatically.`,
+`This raises the question:`,
+['big',`Are we defined by our past, our memories, our bodies or the choices we make?`],
+['v13'],
+['h',`John Locke and personal identity`],
+`John Locke argued that personal identity is closely connected to consciousness and memory.`,
+`His account suggests that a person remains the same person insofar as they can extend their consciousness backward to past experiences.`,
+`This raises interesting questions in The Matrix.`,
+`If someone's memories were artificially constructed, would those memories still form part of their identity?`,
+`If Neo remembers a childhood that never physically happened, does that make the emotional experiences associated with those memories meaningless?`,
+`Not necessarily.`,
+`A memory's origin and its psychological influence are different questions.`,
+`However, Locke's theory has well-known philosophical difficulties, particularly around whether memory alone can establish personal identity.`,
+`The Matrix does not resolve those difficulties. It makes them dramatically visible.`,
+['h',`Sartre and becoming`],
+`Sartre offers another perspective.`,
+`He argues that human beings are not simply fixed objects with predetermined identities.`,
+`We continually define ourselves through choices and actions.`,
+`Neo does not become himself merely because Morpheus gives him a new name.`,
+`He becomes Neo through what he chooses to do.`,
+`He repeatedly confronts situations in which he must decide whether to accept the identity imposed upon him or act according to his own judgment.`,
+`This is why his final decision matters so much.`,
+`He does not become free simply by learning that the Matrix exists.`,
+`He becomes free through the choices he makes after learning the truth.`,
+['deep',`Your past influences who you are, but your identity is not simply a prison constructed from your past. It is also something you continually shape through action.`]]},
+
+{t:`The Matrix's greatest philosophical paradox. What if the truth is also a form of control?`,b:[
+`There is one question that deserves particular attention.`,
+`Throughout the trilogy, the characters repeatedly distinguish between the real world and the simulated world.`,
+`The real world is presented as the place where people can finally understand their condition.`,
+`But consider something uncomfortable.`,
+`Even outside the Matrix, humans are still living within systems.`,
+`They depend on technology, political arrangements, communities and institutions. They still have limited knowledge. They still experience uncertainty and conflict.`,
+`Escaping one illusion does not automatically mean achieving complete freedom.`,
+['v14'],
+['h',`Baudrillard and the simulation`],
+`Jean Baudrillard's Simulacra and Simulation explores how representations and simulations can become so influential that the distinction between reality and its representations becomes increasingly difficult to maintain.`,
+`The Matrix explicitly references Baudrillard's work.`,
+`However, the film simplifies some of his ideas.`,
+`Baudrillard was not merely arguing that we might live inside a computer simulation. His work concerns how signs, images and representations shape our experience of reality.`,
+`For example, consider how people increasingly experience the world through:`,
+['ul',[`Social media representations of success.`,`Advertising that constructs ideal lifestyles.`,`News and entertainment that shape public perception.`,`Online identities that differ from private experiences.`,`Digital environments that influence how people understand relationships.`]],
+`The issue is not that all these experiences are fake.`,
+`It is that representations can begin influencing what people consider real, desirable and valuable.`,
+['h',`Can anyone escape completely?`],
+`Perhaps not.`,
+`We cannot experience reality from a completely neutral position.`,
+`Our senses, language, culture and prior knowledge all influence how we interpret the world.`,
+`Even Neo's understanding of the real world is mediated by what Morpheus, the Oracle and other characters tell him.`,
+`This does not mean that truth is impossible.`,
+`It means that discovering the truth should make us more intellectually humble, not more certain that we have understood everything.`,
+['deep',`Escaping one illusion does not make you immune to another. Freedom requires continuous questioning, not simply discovering a single hidden truth.`]]}
+];
+
+/* ---------- render ---------- */
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>The questions</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Part ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#sym"><span>15</span>Symbolism</a><a href="#port"><span>16</span>The characters</a><a href="#q17"><span>17</span>What it ultimately teaches</a><a href="#finale"><span>✦</span>The courage to wake up</a><a href="#fq"><span>?</span>Questions worth thinking about</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* hero: code rain + pills */
+const rain=document.getElementById('rain'),CH='0123456789/|+=:;*#';
+for(let i=0;i<22;i++){const c=document.createElement('div');c.className='col';c.style.left=(i*4.6+1)+'%';c.style.animationDuration=(7+Math.random()*9)+'s';c.style.animationDelay=(-Math.random()*14)+'s';
+for(let k=0;k<20;k++){const s=document.createElement('span');s.textContent=CH[Math.floor(Math.random()*CH.length)];c.appendChild(s);c.appendChild(document.createTextNode('\n'))}
+rain.appendChild(c)}
+const pills=document.querySelectorAll('.pill'),pcap=document.getElementById('pcap');
+pills.forEach(p=>p.onclick=()=>{pills.forEach(x=>{x.classList.toggle('pick',x===p);x.classList.toggle('dim',x!==p)});pcap.textContent=p.dataset.p==='r'?'The red pill reveals the truth.':'The blue pill allows him to return to his ordinary life.'});
+
+/* progress: code drip, cold green to dawn gold */
+const pf=document.getElementById('pf'),pm=document.getElementById('pm'),fin=document.getElementById('finale');
+const lerp=(a,b,t)=>a+(b-a)*t,c1=[79,191,138],c2=[240,180,85];
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+pf.style.width=(sp*100)+'%';pm.style.left=(sp*100)+'%';
+const t=cl((sp-.55)/.45),col=`rgb(${c1.map((v,i)=>Math.round(lerp(v,c2[i],t))).join(',')})`;
+document.documentElement.style.setProperty('--c',col);
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.75));
+fin.style.setProperty('--lw',w.toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

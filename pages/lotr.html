@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lord of the Rings Trilogy — Power, Mortality, Friendship, Sacrifice, and the Meaning of Hope</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--vel:#efe3c6;--ink:#2e2218;--grn:#4f6b3a;--gold:#c9a227;--emb:#b8402a;--dk:#1a120b;--muted:#6a5a44;--line:#d6c59c;
+--head:'Cinzel',Georgia,serif;--serif:'Crimson Pro',Georgia,serif;--fell:'IM Fell English',Georgia,serif;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;background-color:var(--vel);
+background-image:repeating-radial-gradient(circle at 20% 10%,rgba(79,107,58,.06) 0 2px,transparent 2px 46px),repeating-radial-gradient(circle at 85% 70%,rgba(46,34,24,.05) 0 2px,transparent 2px 52px)}
+.pg{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;background:var(--dk)}
+.pg svg{position:absolute;left:0;top:0;width:100%;height:34px}
+.pg b{position:absolute;top:0;left:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 3px rgba(201,162,39,.7)}
+.pg span{position:absolute;bottom:1px;font:500 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a89878}
+.pg .l{left:8px}.pg .r{right:8px}
+.bar{position:fixed;top:34px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(239,227,198,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.brand{font:700 13px var(--head);letter-spacing:.06em}
+.bar button{background:var(--ink);color:var(--vel);border:0;border-radius:3px;padding:5px 16px;font:500 13px var(--mono);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#f6ecd2;border-left:2px solid var(--ink);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:4px;font-size:16.5px;line-height:1.35}
+.drawer a:hover{background:rgba(201,162,39,.25);color:var(--ink)}
+.drawer a span{font:500 12px var(--mono);color:var(--emb);margin-right:8px}
+.drawer h4{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--grn);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(26,18,11,.6);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:100px 20px 44px;
+background:radial-gradient(ellipse at 50% 28%,rgba(201,162,39,.28),transparent 60%),repeating-radial-gradient(circle at 50% 28%,rgba(46,34,24,.07) 0 2px,transparent 2px 34px)}
+.ringbox{width:min(240px,62vw);margin:10px auto 0;position:relative}
+.ringbox svg{width:100%;display:block;filter:drop-shadow(0 0 18px rgba(201,162,39,.65))}
+.spin{transform-origin:100px 100px;animation:sp 26s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.em{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:var(--emb);box-shadow:0 0 8px 2px rgba(184,64,42,.7);animation:fl linear infinite;opacity:0}
+@keyframes fl{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-70vh) translateX(var(--dx))}}
+.hero .in{position:relative;max-width:760px;margin:20px auto 0;width:100%}
+.lt{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--vel);background:var(--grn);padding:3px 12px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(30px,8.4vw,60px);line-height:1.1;margin:14px 0 8px;animation:rs 1.8s ease-out both}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,24px)/1.4 var(--fell);color:#4a3a28;animation:rs 1.8s .4s ease-out both}
+.cq{margin-top:18px;padding:16px 18px;border:1px solid var(--ink);border-left:6px solid var(--gold);background:rgba(250,243,222,.85);font:600 clamp(17px,4.2vw,21px)/1.5 var(--serif);max-width:660px;animation:rs 1.8s .8s ease-out both}
+.cq b{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--emb);margin-bottom:4px}
+.scroll{margin-top:14px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.warn{margin:30px 0 0;padding:10px 16px;border:1px dashed var(--emb);background:rgba(184,64,42,.07);font-size:16px}
+.warn b{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--emb);margin-right:6px}
+.intro{padding:34px 0 10px}
+.intro p{font-size:20px;margin:0 0 16px}
+.intro ul{margin:0 0 18px;padding-left:22px;font-size:20px}
+.intro .big{font-family:var(--fell);font-style:italic;font-size:clamp(22px,5vw,30px);line-height:1.35;color:var(--emb);border-left:4px solid var(--gold);padding-left:16px;margin:24px 0}
+.part{margin:60px 0 -10px;font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);color:var(--grn);border-bottom:2px solid var(--gold);padding-bottom:8px}
+.q{margin:40px 0;background:rgba(250,243,222,.92);border:1px solid var(--ink);border-left:6px solid var(--grn);padding:30px 24px;position:relative;overflow:hidden;box-shadow:6px 6px 0 rgba(46,34,24,.12);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-12px;font-family:var(--head);font-size:110px;font-weight:700;color:var(--grn);opacity:.09;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(19px,4.8vw,26px);line-height:1.28;margin:0 0 20px}
+.q h2 em{display:inline-block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--vel);background:var(--ink);padding:2px 10px;margin-bottom:10px}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(201,162,39,.2);border:1px solid var(--gold);font-family:var(--fell);font-style:italic;font-size:20px;line-height:1.55}
+.deep b{display:block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--emb);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:var(--dk);color:#efe3c6;padding:14px;border:1px solid var(--ink)}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#d3c6a6;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:400 9.5px var(--mono);fill:#b9aa88;text-anchor:middle}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#d3c6a6;border:1px solid rgba(255,255,255,.28);padding:6px;font:500 11.5px var(--mono);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px;font:500 13px var(--mono);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--gold);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#a89878}
+.sec{margin:70px auto 20px;max-width:760px;padding:0 20px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);margin:0 0 10px;line-height:1.25}
+.sec>p{margin:0 0 14px}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:rgba(250,243,222,.92);border:1px solid var(--ink);padding:20px;text-align:center;transition:transform .35s,box-shadow .35s}
+.sym:hover{transform:translateY(-4px);box-shadow:6px 6px 0 var(--gold)}
+.sym svg{width:84px;height:84px;margin-bottom:6px;background:var(--dk);border-radius:50%}
+.sym h3{font:700 16px var(--head);margin:0 0 6px;color:var(--emb);line-height:1.3}
+.sym p{margin:0;font-size:16.5px;color:var(--muted);line-height:1.55}
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--ink);background:rgba(250,243,222,.92)}
+table{border-collapse:collapse;width:100%;font-size:16.5px;min-width:480px}
+th{background:var(--ink);color:var(--vel);text-align:left;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(201,162,39,.2)}
+.finale{position:relative;margin-top:80px;padding:150px 22px 230px;overflow:hidden;--lw:0;color:#f1e6cf;
+background:radial-gradient(circle at 50% 30%,rgba(184,64,42,calc(var(--lw)*.35)),transparent 60%),linear-gradient(180deg,rgba(239,227,198,0) 0,#1a120b 140px,#120c07 calc(100% - 260px),#3a4a2b calc(100% - 110px),#efe3c6 100%)}
+.finale .fin-in{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,28px);margin:0 0 20px;line-height:1.3;color:#f6e7bf}
+.finale h2.s2{margin-top:50px}
+.finale p{margin:0 0 15px;font-size:20px}
+.finale ul{margin:0 0 16px;padding-left:22px;font-size:20px}
+.finale .hl{font-family:var(--fell);font-style:italic;font-size:23px;line-height:1.45;color:#fff1cc;border-left:4px solid rgba(201,162,39,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gold);text-shadow:0 0 20px rgba(201,162,39,.55)}
+.lms{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:26px 0}
+.lms span{width:72px;text-align:center;font:500 9.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a89878}
+.lms span i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 8px;background:#4a3d2e;transition:all 1.2s}
+.lms span.lit{color:#ffe9a8}
+.lms span.lit i{background:#ffd76a;box-shadow:0 0 18px 6px rgba(255,200,80,.6)}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:rgba(250,243,222,.92);border:1px solid var(--ink);padding:16px 20px 16px 62px;position:relative;cursor:pointer;transition:all .3s}
+.fc.open{background:rgba(201,162,39,.28);box-shadow:4px 4px 0 var(--ink)}
+.fc i{position:absolute;left:14px;top:12px;width:34px;height:34px;border:1px solid var(--ink);border-radius:50%;font:500 14px var(--mono);font-style:normal;display:grid;place-items:center;background:var(--vel)}
+.fc.open i{background:var(--ink);color:var(--gold)}
+.fin{margin:34px 0 0;padding:28px 24px;border:1px dashed var(--emb);font-family:var(--fell);font-style:italic;font-size:20px;line-height:1.65;text-align:center;background:rgba(250,243,222,.92)}
+.fin p{margin:0 0 12px}.fin p:first-child{font:500 11px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--emb)}.fin p:last-child{margin:0;font-weight:700}
+footer{text-align:center;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:18px}.q{padding:26px 16px 26px 18px}.q::after{font-size:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><svg viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" stop-color="#7fa35a"/><stop offset=".55" stop-color="#c9a227"/><stop offset="1" stop-color="#d4502e"/></linearGradient></defs><path d="M0 14C150 4 250 24 400 14S650 4 780 14S930 24 1000 14" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><path id="pp" d="M0 14C150 4 250 24 400 14S650 4 780 14S930 24 1000 14" stroke="url(#rg)" stroke-width="2.6" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b id="pm"></b><span class="l">The Shire</span><span class="r">Mount Doom</span></div>
+<div class="bar"><div class="brand">The Lord of the Rings</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<div class="ringbox" aria-hidden="true"><svg viewBox="0 0 200 200"><g class="spin"><circle cx="100" cy="100" r="62" fill="none" stroke="#c9a227" stroke-width="20"/><circle cx="100" cy="100" r="62" fill="none" stroke="#f0d070" stroke-width="3" stroke-dasharray="40 350" transform="rotate(-50 100 100)"/><circle cx="100" cy="100" r="52" fill="none" stroke="#8a6c14" stroke-width="2"/></g></svg><div id="embers"></div></div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>The Lord of the Rings Trilogy</h1>
+<span class="sub">Power, Mortality, Friendship, Sacrifice, and the Meaning of Hope</span>
+<div class="cq"><b>Central question</b>In a world where power corrupts, suffering seems endless and even the smallest person can be crushed by history, what makes goodness worth defending?</div>
+<div class="scroll">↓ begin the road</div>
+</div>
+</header>
+
+<main>
+<section class="intro">
+<p>The three films directed by Peter Jackson are adaptations of J. R. R. Tolkien's literary world:</p>
+<ul><li>The Fellowship of the Ring (2001)</li><li>The Two Towers (2002)</li><li>The Return of the King</li></ul>
+<p>Together, they tell a story about a world threatened by an ancient evil, but their real subject is not simply the struggle between good and evil.</p>
+<p>It is the struggle within individuals.</p>
+<p>Frodo carries a burden that gradually threatens to consume him. Aragorn must decide whether to accept the responsibility of leadership. Boromir discovers how easily noble intentions can become corrupted. Gollum shows what happens when a person becomes consumed by possession. Sam demonstrates a form of loyalty that does not depend on power or recognition.</p>
+<p>And Sauron represents something particularly disturbing: the desire to control everything.</p>
+<p>The trilogy asks whether goodness can survive in a world where evil often appears stronger, more organised and more powerful.</p>
+<p>Its answer is not that goodness always wins easily.</p>
+<div class="big">Its answer is that goodness depends on choices, relationships and sacrifices that power cannot always understand.</div>
+<div class="warn"><b>Spoilers</b>Major spoilers for all three films.</div>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="symbols">
+<h2>Part II. The symbolism of the trilogy</h2>
+<div class="syms" id="symgrid"></div>
+</section>
+
+<section class="sec" id="portraits">
+<h2>Part III. The philosophical portraits of the major characters</h2>
+<p>The characters are particularly interesting because they represent different responses to power, responsibility and suffering.</p>
+<div class="syms" id="portgrid"></div>
+</section>
+
+<section class="sec" id="glance">
+<h2>Part IV. The philosophical connections at a glance</h2>
+<div class="tw"><table>
+<thead><tr><th>Philosopher / Concept</th><th>What the trilogy explores</th></tr></thead>
+<tbody>
+<tr><td>Plato</td><td>Power, temptation and the divided soul</td></tr>
+<tr><td>Aristotle</td><td>Virtue, friendship and human flourishing</td></tr>
+<tr><td>Immanuel Kant</td><td>Good intentions versus moral responsibility</td></tr>
+<tr><td>Friedrich Nietzsche</td><td>Power, desire and self-overcoming</td></tr>
+<tr><td>Erich Fromm</td><td>Possession versus meaningful existence</td></tr>
+<tr><td>Martin Buber</td><td>Friendship and genuine human relationships</td></tr>
+<tr><td>Hannah Arendt</td><td>Responsibility, mercy and forgiveness</td></tr>
+<tr><td>Viktor Frankl</td><td>Meaning amid suffering</td></tr>
+<tr><td>Albert Camus</td><td>Hope and resistance despite uncertainty</td></tr>
+<tr><td>Martin Heidegger</td><td>Mortality and finite existence</td></tr>
+<tr><td>Søren Kierkegaard</td><td>Commitment and the courage to choose</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="fin-in">
+<h2>Part V. The deeper meaning: What makes goodness worth defending?</h2>
+<p>There is something remarkable about the way The Lord of the Rings approaches good and evil.</p>
+<p>It does not suggest that goodness belongs exclusively to the strongest, wisest or most powerful individuals.</p>
+<p>In fact, some of the most powerful characters are the ones most vulnerable to corruption.</p>
+<p>Saruman possesses knowledge but becomes consumed by ambition. Boromir possesses courage but is overcome by temptation. Gollum possesses an opportunity for redemption but remains deeply divided against himself.</p>
+<p>Meanwhile, the Hobbits, who appear insignificant by the standards of the wider world, become central to its survival.</p>
+<p>The trilogy repeatedly challenges the assumption that greatness and power are the same thing.</p>
+<p>But there is another idea that I consider even more important.</p>
+<p>The Lord of the Rings is ultimately a story about preserving the things that make life worth living.</p>
+<p>Think about what the characters are fighting for:</p>
+<ul>
+<li>Sam wants to return home.</li>
+<li>Frodo wants to complete a responsibility that may destroy him.</li>
+<li>Aragorn wants to restore a broken kingdom.</li>
+<li>Gandalf wants to preserve freedom.</li>
+<li>Merry and Pippin discover that even small individuals can influence great events.</li>
+<li>Arwen chooses a finite life because she believes love makes it worthwhile.</li>
+</ul>
+<p>They are fighting for different things, but their goals are connected.</p>
+<p>They want a world in which people can live without being dominated by an absolute power.</p>
+<p>And that brings us back to the Shire.</p>
+<p>After all the battles, armies, kings and ancient powers, what does the story return to?</p>
+<p>Gardens. Families. Food. Friendship. Peace.</p>
+<div class="lms"><span><i></i>Gardens</span><span><i></i>Families</span><span><i></i>Food</span><span><i></i>Friendship</span><span><i></i>Peace</span></div>
+<p>The ordinary things.</p>
+<div class="hl">The very things that Sauron could never understand.</div>
+<h2 class="s2">The trilogy's greatest philosophical lesson</h2>
+<p>I would argue that its most profound lesson comes from the relationship between Frodo and Sam.</p>
+<p>Frodo carries the burden, but Sam helps him endure it.</p>
+<p>Frodo has the responsibility, but Sam provides the companionship that makes continuing possible.</p>
+<p>The Ring promises power over others. Sam offers something entirely different: the willingness to stand beside another person without demanding anything in return.</p>
+<p>And perhaps this is the trilogy's strongest argument against the philosophy of domination.</p>
+<p>Power says: Everything must belong to me.</p>
+<p>Friendship says: I will help you, even when there is nothing for me to gain.</p>
+<p>One seeks control. The other creates connection.</p>
+<div class="hl">The Ring represents the desire to possess the world. Sam represents the willingness to care for it.</div>
+</div>
+</section>
+
+<main>
+<section class="sec" style="padding:0;margin-top:30px">
+<h2>Questions worth sitting with</h2>
+<p style="color:var(--muted)">Tap a card to mark the questions you want to think about.</p>
+<div class="qs" id="qs"></div>
+<div class="fin">
+<p>One final thought</p>
+<p>Frodo begins his journey believing that he must carry the Ring to save Middle-earth.</p>
+<p>By the end, he discovers that saving the world does not necessarily mean saving himself.</p>
+<p>He cannot return to the Shire as the same person. He cannot simply forget what happened. His victory has come at a personal cost that others cannot fully understand.</p>
+<p>And yet, the story does not regard his journey as meaningless.</p>
+<p>Sam returns home and continues living. Aragorn rebuilds the kingdom. The world moves forward.</p>
+<p>Perhaps that is the most beautiful thing about the trilogy.</p>
+<p>Not every hero gets to enjoy the peace they helped create. Not every sacrifice is rewarded in the way we expect. Not every wound disappears when the battle ends.</p>
+<p>But the actions of one person can still make life better for countless others.</p>
+<p>The world is not saved because its greatest individuals possess enough power to control it. It is saved because ordinary individuals refuse to surrender what makes it worth living in.</p>
+</div>
+</section>
+</main>
+<footer>THE LORD OF THE RINGS · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const GD='#c9a227',VL='#efe3c6',EM='#b8402a';
+const pts=(n,rad,cx=150,cy=60)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return [cx+Math.cos(a)*rad,cy+Math.sin(a)*rad*.8]});
+const S={},B={},V={};
+
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="g" cx="150" cy="60" r="28" fill="${GD}" opacity=".15"/><circle cx="150" cy="60" r="15" fill="none" stroke="${GD}" stroke-width="5"/><g fill="${VL}"><circle class="a" cx="40" cy="96" r="7"/><circle class="b" cx="150" cy="14" r="7"/><circle class="c" cx="260" cy="96" r="7"/></g><text class="vt2" x="40" y="114">defend</text><text class="vt2" x="170" y="17" style="text-anchor:start">become</text><text class="vt2" x="260" y="114">refuse</text></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>the Ring far</span><span>the Ring near</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{const p=(e,x,y,k)=>A($(r,e),{cx:x+(150-x)*t*k,cy:y+(60-y)*t*k});p('.a',40,96,.82);p('.b',150,14,.6);p('.c',260,96,0);A($(r,'.g'),{opacity:.15+t*.55});
+cp(r,t<.5?'It appeals to what each individual already desires.':'The Ring does not tempt everyone in exactly the same way.')};
+
+V.v2=`<div class="viz"><svg viewBox="0 0 300 120"><g class="big" fill="#7a6a52"><rect x="40" y="30" width="22" height="70"/><rect x="85" y="20" width="22" height="80"/><rect x="130" y="36" width="22" height="64"/></g><circle class="sg" cx="230" cy="86" r="24" fill="${GD}" opacity="0"/><circle cx="230" cy="86" r="9" fill="${VL}"/><path d="M20 100h260" stroke="#8a7a5e" stroke-width="2"/><text class="vt2" x="230" y="114">a Hobbit</text></svg><button class="btn" data-b="v2" data-t="Who is chosen?|Back">Who is chosen?</button><small class="cp"></small></div>`;
+B.v2=(on,r)=>{A($(r,'.big'),{opacity:on?.22:1});A($(r,'.sg'),{opacity:on?.55:0});cp(r,on?'Yet he becomes the Ring-bearer.':'Frodo is not the strongest warrior. He is not the greatest strategist.')};
+
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="p" cx="90" cy="56" r="14" fill="${VL}"/><text class="vt2" x="90" y="100">Frodo's freedom</text><rect class="gb" x="200" y="46" width="20" height="20" fill="${GD}"/><text class="vt2" x="210" y="100">the goal</text></svg><input type="range" class="rng" data-s="v3" value="0"><div class="lab"><span>protect</span><span>whatever it takes</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{A($(r,'.p'),{r:14-t*9});const w=20+t*60;A($(r,'.gb'),{x:210-w/2,y:56-w/2,width:w,height:w});cp(r,t<.5?'He genuinely wants to protect Gondor.':'He eventually treats Frodo\'s freedom as an obstacle.')};
+
+V.v4=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Domination</button><button data-m="B">Cooperation</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g stroke="#8a7a5e" stroke-width="1.5">${pts(8,46).map(p=>`<path d="M150 60L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`).join('')}</g><g fill="#9a8a6e">${pts(8,46).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5"/>`).join('')}</g><circle cx="150" cy="60" r="15" fill="${EM}"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="${pts(8,46).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}Z" fill="none" stroke="${GD}" stroke-width="1.5"/><g fill="${VL}">${pts(8,46).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6"/>`).join('')}</g></svg></div></div><small>Everything must belong to him, serve him or submit to him. The Fellowship is built around cooperation rather than domination.</small></div>`;
+
+V.v5=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M10 84H290" stroke="#6a5a44" stroke-width="2"/><g class="g"><line class="lk" x1="60" y1="66" x2="84" y2="66" stroke="${GD}" stroke-width="2"/><circle class="f" cx="60" cy="66" r="9" fill="${VL}"/><circle class="s" cx="84" cy="66" r="9" fill="${GD}"/><text class="vt2" x="60" y="102">Frodo</text><text class="vt2" x="84" y="114" style="fill:#e6c85a">Sam</text></g></svg><input type="range" class="rng" data-s="v5" value="0"><div class="lab"><span>the Shire</span><span>the mountain</span></div><small class="cp"></small></div>`;
+S.v5=(t,r)=>{$(r,'.g').setAttribute('transform',`translate(${t*190} 0)`);A($(r,'.f'),{opacity:1-t*.65});A($(r,'.s'),{r:9+t*3});A($(r,'.lk'),{'stroke-width':1+t*6});cp(r,t<.5?'Sam is not the most powerful member of the Fellowship.':'Sam continues to recognise his friend even when Frodo struggles to recognise himself.')};
+
+V.v6=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Justice</button><button data-m="B">Mercy</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M30 80H130" stroke="${VL}" stroke-width="3"/><circle cx="132" cy="80" r="5" fill="${EM}"/><path d="M262 80l10-34 10 34z" fill="#4a3d2e"/><text class="vt2" x="132" y="102">the thread ends</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M30 80H130C175 80 185 46 235 46H260" fill="none" stroke="${GD}" stroke-width="3"/><path d="M252 52l20-34 20 34z" fill="#4a3d2e"/><circle cx="272" cy="14" r="18" fill="${GD}" opacity=".25"/><text class="vt2" x="150" y="102">the thread reaches the mountain</text></svg></div></div><small>He suggests that mercy may influence the fate of the world in ways no one can anticipate.</small></div>`;
+
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="rg" cx="150" cy="60" r="4" fill="${GD}" opacity=".9"/><circle class="c" cx="150" cy="60" r="32" fill="none" stroke="${VL}" stroke-width="3"/><text class="vt2" x="150" y="114">the Hobbit who left the Shire</text></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>the Shire</span><span>Mount Doom</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{A($(r,'.c'),{'stroke-dasharray':`${(190-t*120).toFixed(0)} ${(t*30).toFixed(0)}`,opacity:1-t*.4});A($(r,'.rg'),{r:4+t*22});cp(r,t<.5?'Frodo\'s journey is not simply a physical journey towards Mordor.':'By the time he reaches Mount Doom, Frodo is no longer the same Hobbit who left the Shire.')};
+
+V.v8=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Blind obedience</button><button data-m="B">Loyalty</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="#9a8a6e"><circle cx="90" cy="60" r="8"/><circle cx="130" cy="60" r="8"/><circle cx="170" cy="60" r="8"/></g><circle cx="230" cy="60" r="10" fill="${VL}"/><path d="M60 90H240M226 84l14 6-14 6" stroke="#8a7a5e" stroke-width="2" fill="none"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M40 60H260" stroke="#6a5a44" stroke-width="2"/><circle cx="150" cy="60" r="10" fill="${VL}"/><circle cx="178" cy="60" r="10" fill="${GD}"/><path d="M178 50C190 24 215 24 225 34" fill="none" stroke="${GD}" stroke-width="2" stroke-dasharray="3 4"/><text class="vt2" x="228" y="28" style="text-anchor:start">honest</text></svg></div></div><small>However, there is an important distinction between loyalty and blind obedience. Sam's loyalty is therefore active rather than passive.</small></div>`;
+
+V.v9=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="g" cx="178" cy="60" r="14" fill="${EM}"/><circle class="s" cx="122" cy="60" r="32" fill="${VL}" opacity=".9"/><text class="vt2" x="110" y="112">Sméagol</text><text class="vt2" x="190" y="112">Gollum</text></svg><input type="range" class="rng" data-s="v9" value="0"><div class="lab"><span>Sméagol</span><span>Gollum</span></div><small class="cp"></small></div>`;
+S.v9=(t,r)=>{A($(r,'.s'),{r:32-t*22,opacity:.9-t*.35});A($(r,'.g'),{r:14+t*22});cp(r,t<.5?'Sméagol, who still possesses some capacity for affection and cooperation,':'and Gollum, who is consumed by possession and suspicion.')};
+
+V.v10=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Heritage</button><button data-m="B">Responsibility</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M70 104L150 40L230 104z" fill="#4a3d2e"/><path d="M130 40l8-16 12 12 12-12 8 16z" fill="${GD}"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><g fill="#9a8a6e">${pts(8,60,150,86).map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${(p[1]+8).toFixed(1)}" r="4"/>`).join('')}</g><path d="M128 80l8-16 14 12 14-12 8 16z" fill="${GD}"/><circle cx="150" cy="82" r="30" fill="${GD}" opacity=".12"/></svg></div></div><small>Being born into authority does not automatically make someone a good leader. His kingship is meaningful because it is about accepting an obligation to others.</small></div>`;
+
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><rect x="200" y="14" width="90" height="92" fill="#3a2a22"/><rect x="200" y="14" width="90" height="6" fill="${EM}" opacity=".7"/><g class="g" fill="${GD}">${Array.from({length:7},(_,i)=>`<circle cx="${14+i*15}" cy="62" r="3.5"/>`).join('')}</g><circle class="gl" cx="60" cy="62" r="50" fill="${GD}" opacity="0"/></svg><input type="range" class="rng" data-s="v11" value="0"><div class="lab"><span>the army of the West</span><span>the Black Gate</span></div><small class="cp"></small></div>`;
+S.v11=(t,r)=>{$(r,'.g').setAttribute('transform',`translate(${t*84} 0)`);A($(r,'.gl'),{opacity:t*.18,cx:60+t*84});cp(r,t<.5?'They know their army is vastly outnumbered.':'Yet they march.')};
+
+V.v12=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M30 60H270" stroke="#4a3d2e" stroke-width="2"/>${[['spared',30],['mercy',90],['loyalty',150],['the struggle',210],['the Ring',268]].map((n,i)=>`<circle class="n" cx="${n[1]}" cy="60" r="${i==4?12:8}" fill="#4a3d2e"/><text class="vt2" x="${n[1]}" y="96">${n[0]}</text>`).join('')}</svg><button class="btn" data-b="v12" data-t="Follow the chain|Reset">Follow the chain</button><small class="cp"></small></div>`;
+B.v12=(on,r)=>{(r._t||[]).forEach(clearTimeout);r._t=[];const ns=r.querySelectorAll('.n');
+if(on){ns.forEach((n,i)=>r._t.push(setTimeout(()=>{n.setAttribute('fill',i==4?'#ffd76a':GD);if(i==4)n.setAttribute('r',20)},i*600)));cp(r,'All become parts of the same chain of events.')}
+else{ns.forEach((n,i)=>{n.setAttribute('fill','#4a3d2e');n.setAttribute('r',i==4?12:8)});cp(r,'Small decisions can produce outcomes far beyond what the decision-maker could have anticipated.')}};
+
+V.v13=`<div class="viz"><div class="tabs"><button class="on" data-m="A">The Shire freed</button><button data-m="B">Two endings</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M0 104C60 70 110 70 170 92S260 78 300 90V120H0z" fill="#3a4a2b"/><circle cx="120" cy="80" r="8" fill="${VL}"/><circle cx="144" cy="82" r="8" fill="${GD}"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M0 104C60 70 110 70 170 92V120H0z" fill="#3a4a2b"/><circle cx="90" cy="80" r="8" fill="${GD}"/><rect x="110" y="70" width="26" height="22" fill="none" stroke="${GD}" stroke-width="2"/><path d="M180 96H290" stroke="#6a5a44" stroke-width="2"/><circle cx="220" cy="90" r="8" fill="${VL}" opacity=".8"/><circle cx="256" cy="90" r="8" fill="${VL}" opacity=".35"/><circle cx="286" cy="90" r="8" fill="${VL}" opacity=".1"/></svg></div></div><small>Their endings are not equally easy, but both reflect different ways of carrying the past.</small></div>`;
+
+V.v14=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Endless</button><button data-m="B">Finite</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="${VL}">${Array.from({length:14},(_,i)=>`<circle cx="${20+i*19}" cy="60" r="4" opacity="${(1-i/15).toFixed(2)}"/>`).join('')}</g><text class="vt2" x="150" y="98">no moment weighs more than another</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><g fill="${GD}">${Array.from({length:6},(_,i)=>`<circle cx="${30+i*36}" cy="60" r="${5+i%2*2}"/>`).join('')}</g><path d="M222 44V76" stroke="${VL}" stroke-width="3"/><text class="vt2" x="120" y="98">each one counts</text></svg></div></div><small>Is immortality necessarily better than a finite life? A life can be valuable precisely because it is finite.</small></div>`;
+
+V.v15=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M0 104C70 84 130 84 190 98S260 90 300 96V120H0z" fill="#3a4a2b"/><path d="M110 70L150 38L190 70z" fill="#5a3f2a"/><rect x="116" y="70" width="68" height="34" fill="#6a4a30"/><circle class="gl" cx="150" cy="84" r="34" fill="#ffd76a" opacity="0"/><rect class="w" x="140" y="78" width="20" height="16" fill="#2a1f14"/><g class="gd" opacity="0" fill="#7fa35a"><circle cx="40" cy="96" r="4"/><circle cx="56" cy="100" r="4"/><circle cx="238" cy="100" r="4"/><circle cx="256" cy="96" r="4"/></g></svg><button class="btn" data-b="v15" data-t="Light the window|Dim it">Light the window</button><small class="cp"></small></div>`;
+B.v15=(on,r)=>{A($(r,'.w'),{fill:on?'#ffd76a':'#2a1f14'});A($(r,'.gl'),{opacity:on?.3:0});A($(r,'.gd'),{opacity:on?1:0});cp(r,on?'It is to preserve the possibility of ordinary life.':'The Shire is not simply a beautiful setting at the beginning of the story.')};
+
+const Q=[
+{part:'Part I. The philosophical questions',t:`Why does power corrupt, and why do people desire it?`,b:[
+`The One Ring is the central symbol of the entire trilogy.`,
+`It offers power, but its true danger is not simply that it makes its bearer physically stronger.`,
+`It gradually changes the relationship between the bearer and the world.`,
+`The Ring promises control. It makes people believe that they could solve their problems, defeat their enemies and impose their vision of order if only they possessed enough power.`,
+`Boromir wants the Ring to defend Gondor. Galadriel imagines what she might become if she accepted it. Gandalf refuses even to touch it because he understands the danger. Frodo struggles to resist its influence.`,
+`Their reactions reveal an important truth: the Ring does not tempt everyone in exactly the same way.`,
+`It appeals to what each individual already desires.`,
+['v1'],
+`This connects with Plato's theory of the soul.`,
+`In The Republic, Plato describes different aspects of the human soul, including reason, spirit and appetite. A just person is one in whom reason governs the other desires.`,
+`The Ring represents the possibility of desire overwhelming judgment.`,
+`Someone may initially want power for a seemingly good reason, but eventually the desire for control can become more important than the original purpose.`,
+`This also connects with Lord Acton's famous observation that power tends to corrupt, and absolute power tends to corrupt absolutely.`,
+`However, the trilogy suggests something more subtle.`,
+`Power itself is not necessarily evil. Aragorn becomes king. Gandalf exercises considerable authority. Leadership and strength can protect others.`,
+`The real danger is the desire to possess power without limits or accountability.`,
+['deep',`The greatest danger of power is not always what it allows us to do to others. It is what it gradually allows us to justify to ourselves.`]]},
+{t:`Why is Frodo chosen to carry the Ring?`,b:[
+`One of the most interesting decisions in the story is that the fate of Middle-earth is entrusted to a Hobbit.`,
+`Frodo is not the strongest warrior. He is not the greatest strategist. He has no royal lineage or extraordinary magical abilities.`,
+`Yet he becomes the Ring-bearer.`,
+`Why?`,
+['v2'],
+`Because the story challenges the assumption that greatness must come from strength, authority or exceptional talent.`,
+`This connects with Aristotle's concept of virtue.`,
+`Aristotle believed that moral character is developed through choices and habits. A person's worth is not determined simply by their abilities, but by how they use them.`,
+`Frodo's significance comes from his willingness to accept a responsibility that he never wanted.`,
+`He does not volunteer because he believes himself superior. He volunteers because he recognises that someone must act.`,
+`There is also a connection with Hannah Arendt's reflections on moral responsibility. Ordinary individuals are capable of meaningful moral action even when they do not occupy positions of authority.`,
+`Frodo's importance lies partly in his ordinariness.`,
+`The fate of the world does not depend exclusively on kings and warriors. It also depends on someone who would ordinarily be overlooked.`,
+`But we should not romanticise his suffering. Frodo is profoundly damaged by his journey, and his willingness to carry the Ring does not make him invulnerable.`,
+['deep',`Greatness is not always the ability to accomplish extraordinary things. Sometimes it is the willingness to accept a responsibility that no one else wants.`]]},
+{t:`Can good intentions justify terrible actions?`,b:[
+`Boromir is one of the trilogy's most tragic characters because he is not motivated by simple cruelty.`,
+`He genuinely wants to protect Gondor.`,
+`His homeland is under attack, his people are suffering, and he believes the Ring could provide the strength necessary to defeat Sauron.`,
+`From his perspective, using the Ring appears practical.`,
+`But his desire gradually overwhelms his judgment.`,
+['v3'],
+`He attempts to take it from Frodo, demonstrating how quickly the pursuit of a supposedly noble objective can become destructive.`,
+`This connects with Immanuel Kant's moral philosophy.`,
+`Kant argued that morality cannot be reduced to achieving desirable consequences. We must also consider whether our actions respect other people as individuals.`,
+`Boromir begins treating the Ring as an instrument that can be used to save his people, but he eventually treats Frodo's freedom as an obstacle.`,
+`His intentions do not automatically justify his behaviour.`,
+`The same dilemma appears in political life whenever people argue that extraordinary circumstances justify abandoning moral principles.`,
+`But if every person believes their cause is sufficiently important to justify any action, what remains of morality?`,
+`Boromir eventually recognises his failure and gives his life defending Merry and Pippin.`,
+`His final actions matter, but they do not erase his earlier mistake.`,
+['deep',`A noble objective does not make every method noble. The morality of an action depends on both what we seek and what we are willing to do to achieve it.`]]},
+{t:`What is the difference between evil and the desire to control?`,b:[
+`Sauron is not simply a villain who wants to destroy the world.`,
+`He wants to dominate it.`,
+`He seeks a world in which everything exists under his authority.`,
+`This makes him a representation of domination rather than merely destruction.`,
+`His vision of order is completely incompatible with freedom.`,
+`This connects with Friedrich Nietzsche's philosophy of the will to power, although Sauron should not be treated as a straightforward embodiment of Nietzsche's ideas.`,
+`Nietzsche explored the role of power, ambition and self-overcoming in human life. But his philosophy is not simply an endorsement of political domination or cruelty.`,
+`The important distinction is between developing one's abilities and attempting to control the existence of others.`,
+`Sauron does not want others to flourish independently. He wants them subordinated.`,
+`The Ring is the instrument through which this desire becomes possible.`,
+`This also connects with Erich Fromm's distinction between having and being.`,
+`Fromm criticised the tendency to define existence through possession, ownership and control.`,
+`Sauron represents an extreme form of this mentality. Everything must belong to him, serve him or submit to him.`,
+['v4'],
+`The opposing characters are not perfect, but the Fellowship is built around cooperation rather than domination.`,
+['deep',`Evil often begins when someone stops seeing other people as independent beings and starts seeing them as things to possess, control or use.`]]},
+{t:`Why is friendship more powerful than strength?`,b:[
+`The relationship between Frodo and Sam is arguably the emotional heart of the trilogy.`,
+`Sam is not the most powerful member of the Fellowship. He does not possess extraordinary magical abilities or exceptional military skill.`,
+`Yet he becomes indispensable.`,
+`He accompanies Frodo when the others are separated. He protects him, supports him and continues when the journey becomes almost unbearable.`,
+['v5'],
+`This connects with Aristotle's concept of friendship.`,
+`Aristotle believed that the highest form of friendship involves wishing the good of another person for their own sake.`,
+`Sam does not help Frodo because he expects wealth, power or recognition.`,
+`He helps because Frodo matters to him.`,
+`Their friendship is not based on equal abilities. It is based on loyalty and genuine concern.`,
+`There is also a connection with Martin Buber's I-Thou philosophy.`,
+`A genuine relationship recognises another person as a complete individual rather than an instrument for achieving a goal.`,
+`Sam does not see Frodo merely as the Ring-bearer. He sees the person beneath the responsibility.`,
+`This distinction becomes crucial when Frodo begins losing himself to the Ring.`,
+`Sam continues to recognise his friend even when Frodo struggles to recognise himself.`,
+['deep',`Strength may help someone begin a difficult journey, but genuine friendship can help them continue when their own strength is no longer enough.`]]},
+{t:`Is mercy more powerful than justice?`,b:[
+`One of the most important philosophical conversations in the trilogy concerns Gollum.`,
+`Frodo wonders why Bilbo did not kill Gollum when he had the opportunity.`,
+`Gandalf responds by explaining that many who deserve death live, and many who deserve life die. We cannot easily judge who deserves what.`,
+`He suggests that mercy may influence the fate of the world in ways no one can anticipate.`,
+`This is one of the trilogy's most profound ideas.`,
+['v6'],
+`Gollum is dangerous, deceptive and consumed by the Ring. Yet he is also a creature who has been profoundly corrupted.`,
+`Frodo recognises something in Gollum that others cannot: the possibility that a person can be both responsible for terrible actions and worthy of compassion.`,
+`This connects with Aristotle's concept of practical wisdom, or phronesis.`,
+`Moral judgment requires more than mechanically applying rules. It requires understanding particular circumstances and recognising what a situation demands.`,
+`It also connects with Hannah Arendt's reflections on forgiveness.`,
+`Arendt argued that forgiveness can interrupt cycles of retaliation and allow human relationships to move beyond the irreversible consequences of past actions.`,
+`But mercy should not be confused with denying accountability.`,
+`Frodo does not have to pretend Gollum is harmless. He can recognise Gollum's humanity while remaining aware of the danger he represents.`,
+`And the consequences are extraordinary: Gollum ultimately plays a decisive role in the destruction of the Ring.`,
+['deep',`Mercy does not mean ignoring wrongdoing. It means recognising that a person's worst actions may not tell the entire story of who they are or what they may yet become.`]]},
+{t:`Can suffering destroy a person's identity?`,b:[
+`Frodo's journey is not simply a physical journey towards Mordor.`,
+`It is a gradual psychological and emotional struggle.`,
+`The Ring becomes increasingly difficult to resist. It affects his thoughts, his relationships and his ability to trust others.`,
+`By the time he reaches Mount Doom, Frodo is no longer the same Hobbit who left the Shire.`,
+`He is exhausted, traumatised and increasingly consumed by the object he was supposed to destroy.`,
+['v7'],
+`This raises a difficult question:`,
+`How much suffering can someone endure before it changes who they are?`,
+`This connects with Viktor Frankl's philosophy of meaning.`,
+`Frankl argued that people can sometimes discover meaning even under extremely difficult circumstances. He emphasised the importance of purpose, relationships and the attitude one adopts towards unavoidable suffering.`,
+`Frodo's purpose gives his journey direction, but the film does not suggest that suffering automatically makes him stronger.`,
+`In fact, his suffering leaves lasting wounds.`,
+`This is important because stories about heroic endurance can sometimes create the impression that people should always be able to overcome whatever happens to them.`,
+`Frodo's experience challenges that expectation.`,
+`He succeeds in carrying the Ring almost to the end, but he cannot ultimately surrender it voluntarily at the Cracks of Doom.`,
+`His failure does not erase the extraordinary burden he has carried.`,
+['deep',`Strength is not the ability to remain untouched by suffering. Sometimes it is the willingness to continue despite knowing that the experience may permanently change you.`]]},
+{t:`What makes Sam's loyalty different from blind obedience?`,b:[
+`One of the trilogy's most memorable moments occurs when Sam carries Frodo towards Mount Doom.`,
+`He cannot carry the Ring itself, but he can carry his friend.`,
+`His declaration captures the emotional foundation of their relationship.`,
+`Sam's loyalty is remarkable because it does not depend on Frodo always being right, strong or easy to support.`,
+`However, there is an important distinction between loyalty and blind obedience.`,
+['v8'],
+`Sam does not simply follow Frodo's every decision. He challenges him when necessary, questions Gollum's intentions and tries to protect Frodo from decisions that could destroy him.`,
+`This connects with Aristotle's virtuous friendship.`,
+`A good friend does not merely agree with everything another person does. They want what is genuinely good for that person.`,
+`Sometimes that means offering comfort. Sometimes it means disagreement.`,
+`Sam's loyalty is therefore active rather than passive.`,
+`He does not surrender his judgment. He uses it in service of someone he loves.`,
+`This is also a useful lesson about friendship in real life.`,
+`Supporting someone does not mean approving of every decision they make. It means caring enough to be honest while remaining present when things become difficult.`,
+['deep',`True loyalty is not obedience. It is standing beside someone while still having the courage to challenge them when they are losing their way.`]]},
+{t:`Is Gollum a victim of the Ring, or is he responsible for his actions?`,b:[
+`Gollum is perhaps the trilogy's most psychologically complex character.`,
+`Before becoming Gollum, he was Sméagol.`,
+`His discovery of the Ring transforms his existence. His desire to possess it becomes increasingly destructive, eventually isolating him from everything that once connected him to the world.`,
+`The Ring does not merely make him want something.`,
+`It gradually becomes the centre of his identity.`,
+`His conversations with himself reveal an internal conflict between Sméagol, who still possesses some capacity for affection and cooperation, and Gollum, who is consumed by possession and suspicion.`,
+['v9'],
+`This connects with Plato's theory of the divided soul.`,
+`Plato believed that human beings experience competing desires and impulses. A just and balanced individual requires reason to govern those competing elements.`,
+`Gollum represents a person whose desires have become overwhelmingly dominant.`,
+`But there is another philosophical question:`,
+`If an external force corrupts someone's desires, how responsible are they for their actions?`,
+`The Ring influences Gollum, but it does not make every moral question disappear. His choices still matter, even though his capacity to resist has been profoundly damaged.`,
+`This distinction is essential.`,
+`Understanding the forces that influence someone's behaviour does not automatically excuse everything they do.`,
+`Gollum is simultaneously a victim of corruption and a character responsible for harmful choices.`,
+['deep',`A person can be shaped by forces beyond their control without becoming entirely free of responsibility for what they choose to do.`]]},
+{t:`Why is Aragorn's journey about accepting responsibility rather than gaining power?`,b:[
+`Aragorn is the heir to the throne of Gondor, but he initially resists embracing his heritage.`,
+`He fears that he might repeat the failure of Isildur, whose inability to destroy the Ring allowed Sauron's threat to survive.`,
+`His reluctance is not simply a lack of ambition.`,
+`He is afraid of becoming the kind of ruler who fails those depending on him.`,
+`Eventually, he accepts his identity and becomes king.`,
+`This connects with Plato's concept of the philosopher-king.`,
+`In The Republic, Plato argues that the best rulers are those who possess wisdom and are not primarily motivated by the desire to rule.`,
+`The idea is that leadership should be understood as responsibility rather than personal reward.`,
+`Aragorn's development follows a similar pattern.`,
+`He does not become worthy of leadership merely because of his ancestry. He demonstrates his character through courage, restraint, compassion and service.`,
+`This is an important distinction between legitimacy and virtue.`,
+`Being born into authority does not automatically make someone a good leader.`,
+['v10'],
+`Aragorn must become worthy of the responsibility associated with his heritage.`,
+`His kingship is meaningful because it is not simply about possessing a crown. It is about accepting an obligation to others.`,
+['deep',`The best leaders do not pursue authority merely to stand above others. They accept it because they are willing to carry responsibilities on behalf of others.`]]},
+{t:`Can hope survive when there is no reasonable guarantee of victory?`,b:[
+`In The Return of the King, Aragorn and the remaining forces of the West march towards the Black Gate.`,
+`They know their army is vastly outnumbered.`,
+`They are not expecting an easy victory. Their purpose is to distract Sauron's forces and create an opportunity for Frodo.`,
+`From a purely strategic perspective, their chances appear terrible.`,
+`Yet they march.`,
+['v11'],
+`This connects with Albert Camus and absurdism.`,
+`Camus examined the conflict between humanity's desire for meaning and a universe that does not guarantee justice, success or reward.`,
+`His response was not surrender.`,
+`He argued that human beings can affirm life through resistance, action and the refusal to surrender their values simply because victory is uncertain.`,
+`The march towards the Black Gate resembles this attitude.`,
+`The characters do not know whether their sacrifice will succeed. They act because they believe the alternative is allowing evil to dominate everything.`,
+`However, hope should not be confused with blind optimism.`,
+`The characters recognise the danger. Their courage comes partly from understanding how serious the situation is.`,
+['deep',`Hope is not certainty that things will improve. It is the decision that something remains worth fighting for even when improvement is uncertain.`]]},
+{t:`Why does the smallest act sometimes change the course of history?`,b:[
+`The fate of Middle-earth does not ultimately depend on a grand military victory.`,
+`It depends on a small Hobbit reaching a mountain and destroying a Ring.`,
+`This is one of Tolkien's most important narrative choices.`,
+`The great kingdoms, armies and powerful individuals cannot solve the problem through strength alone.`,
+`The final outcome depends on a seemingly insignificant individual and the unexpected actions of someone who has been repeatedly dismissed as a creature of little worth.`,
+`This connects with Aristotle's understanding of moral action, but it also has a strong connection with the philosophical idea of unintended consequences.`,
+`Small decisions can produce outcomes far beyond what the decision-maker could have anticipated.`,
+`Bilbo's decision to spare Gollum, Frodo's decision to show mercy, Sam's decision to remain loyal and Gollum's final struggle over the Ring all become parts of the same chain of events.`,
+['v12'],
+`The story suggests that we cannot always predict the historical importance of an apparently minor act.`,
+`There is also a broader lesson about humility.`,
+`People often assume that the world is changed by the most powerful individuals. But history is also shaped by ordinary people whose contributions are not immediately recognised.`,
+['deep',`You do not need to be powerful to make a difference. Sometimes the smallest person has the greatest influence on the future.`]]},
+{t:`Why can victory still feel like loss?`,b:[
+`The destruction of the Ring does not restore everything that was lost.`,
+`The Shire is eventually freed, but Frodo is not able to return to his former life in the way Sam does.`,
+`His wounds remain.`,
+`He has accomplished something extraordinary, but the experience has changed him so deeply that ordinary life no longer feels entirely possible.`,
+`This is one of the most mature aspects of the trilogy.`,
+`It refuses to treat victory as a magical cure for suffering.`,
+`This connects with Heidegger's philosophy of mortality and finitude.`,
+`Human beings cannot return to earlier versions of themselves simply because a difficult period has ended.`,
+`Experiences become part of our existence. Some losses cannot be reversed, and some wounds cannot be completely repaired.`,
+`There is also a connection with the idea of continuing bonds in grief: people can move forward while remaining connected to what they have lost.`,
+`Frodo's departure from Middle-earth is not simply a reward or an escape. It represents the recognition that his experiences have left him unable to live as he once did.`,
+`Sam's return to the Shire offers a different ending. He can rebuild, marry and continue living.`,
+['v13'],
+`Their endings are not equally easy, but both reflect different ways of carrying the past.`,
+['deep',`Winning a battle does not necessarily restore the person who fought it. Some journeys change us in ways that victory cannot undo.`]]},
+{t:`What does the trilogy say about death and the desire for immortality?`,b:[
+`The contrast between Elves and Men introduces another important philosophical theme.`,
+`The Elves possess extraordinarily long lives, while Men are mortal.`,
+`Aragorn and Arwen's relationship makes this difference deeply personal.`,
+`Arwen chooses a mortal existence in order to be with Aragorn.`,
+`This raises a question:`,
+`Is immortality necessarily better than a finite life?`,
+`This connects with Martin Heidegger's understanding of mortality.`,
+`Heidegger argued that death is not merely an event that happens at the end of life. The awareness of mortality shapes how we understand our existence.`,
+`Our time is limited. We cannot experience every possibility or postpone every decision indefinitely.`,
+`Mortality gives urgency to our relationships and choices.`,
+['v14'],
+`The contrast between the Elves and Men suggests that an endless existence is not automatically a more meaningful one.`,
+`A life can be valuable precisely because it is finite.`,
+`This also connects with the ancient myth of Tithonus, who was granted immortality but not eternal youth. His story illustrates how immortality without the possibility of renewal can become a curse.`,
+`Arwen's decision is not simply a rejection of immortality. It is an affirmation of a particular relationship and a finite life.`,
+['deep',`A life does not need to last forever to be meaningful. Its value can come from what we choose to do with the time we have.`]]},
+{t:`Why does the Shire matter so much?`,b:[
+`The Shire is not simply a beautiful setting at the beginning of the story.`,
+`It represents a particular way of living.`,
+`The Hobbits value food, friendship, celebrations, family, gardens and the ordinary pleasures of everyday existence.`,
+`Compared with the grand kingdoms and military conflicts of Middle-earth, their lives appear small.`,
+`But the trilogy gradually reveals why these ordinary things are worth protecting.`,
+`The purpose of the struggle is not simply to defeat Sauron.`,
+`It is to preserve the possibility of ordinary life.`,
+['v15'],
+`This connects with Aristotle's eudaimonia.`,
+`A flourishing life is not necessarily one filled with fame, power or extraordinary achievements.`,
+`It can involve friendship, community, meaningful activity and the simple experience of living well.`,
+`There is also a connection with Epicurean philosophy.`,
+`Epicurus argued that a good life is closely connected with friendship, tranquillity and freedom from unnecessary desires. He did not advocate endless indulgence, as his philosophy is sometimes misunderstood.`,
+`The Shire embodies many of these values.`,
+`Its ordinary pleasures become extraordinary because the characters understand what could be lost.`,
+['deep',`Sometimes the greatest thing worth defending is not a kingdom or a legacy, but the simple possibility of living an ordinary, peaceful life.`]]}
+];
+
+const SY=[
+['The One Ring',`Represents temptation, domination and the desire for absolute control. It reveals the weaknesses already present within individuals and gradually consumes their freedom.`,`<circle cx="40" cy="40" r="17" fill="none" stroke="${GD}" stroke-width="7"/><circle cx="40" cy="40" r="26" fill="${GD}" opacity=".15"/>`],
+['Mount Doom',`Represents the final confrontation with temptation. Destroying the Ring requires confronting the very thing that has gradually become almost impossible to surrender.`,`<path d="M10 64L40 18L70 64z" fill="#4a3d2e"/><path d="M32 30L40 18L48 30z" fill="${EM}"/><circle cx="40" cy="14" r="8" fill="${EM}" opacity=".3"/>`],
+['The Evenstar',`Represents love, mortality and the choice to value a finite life. Arwen's decision gives the symbol a deeper meaning beyond romantic attachment.`,`<path d="M40 12L45 34L66 40L45 46L40 68L35 46L14 40L35 34z" fill="#e8e3d0"/><circle cx="40" cy="40" r="22" fill="#e8e3d0" opacity=".1"/>`],
+['Andúril, the reforged sword',`Represents inherited responsibility and the restoration of hope. Aragorn must accept his identity and become worthy of the legacy he carries.`,`<path d="M40 10V54" stroke="#e8e3d0" stroke-width="5"/><path d="M26 54H54M40 54V68" stroke="${GD}" stroke-width="4"/><path d="M34 22L40 40M46 30L40 44" stroke="#1a120b" stroke-width="1.5"/>`],
+['The White Tree',`Represents the survival and renewal of Gondor. Its restoration reflects the return of legitimate leadership and the possibility of a new beginning.`,`<path d="M40 68V38M40 50L26 36M40 44L54 30M40 38L32 22M40 38L48 22" stroke="#e8e3d0" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#fff"><circle cx="26" cy="35" r="3"/><circle cx="54" cy="29" r="3"/><circle cx="32" cy="21" r="3"/><circle cx="48" cy="21" r="3"/></g>`],
+['The Light of Eärendil',`Represents hope in darkness. Even a small source of light can become meaningful when everything around it appears overwhelming.`,`<circle cx="40" cy="40" r="22" fill="#ffd76a" opacity=".2"/><circle cx="40" cy="40" r="10" fill="#ffd76a" opacity=".35"/><path d="M40 28V52M28 40H52" stroke="#fff3c0" stroke-width="2.5"/>`],
+['The Grey Havens',`Represent departure, healing and the acceptance that some journeys cannot simply be undone. Frodo's departure is both an ending and a beginning.`,`<path d="M10 56H70" stroke="#8a7a5e" stroke-width="2"/><path d="M26 54L54 54L48 62H32z" fill="#b9aa88"/><path d="M40 52V22L56 50z" fill="#efe3c6"/><circle cx="62" cy="24" r="6" fill="#ffd76a" opacity=".5"/>`]
+];
+const PO=[
+['Frodo. The burden of responsibility',`Represents the cost of carrying something destructive while trying to protect others. His tragedy is that he succeeds in reaching the end of his journey but cannot completely escape what it has done to him.`,`<circle cx="40" cy="48" r="11" fill="#efe3c6"/><circle cx="40" cy="26" r="9" fill="none" stroke="${GD}" stroke-width="4"/><path d="M40 35V37" stroke="${GD}" stroke-width="2"/>`],
+['Sam. Loyalty and ordinary goodness',`Represents compassion, perseverance and friendship. He demonstrates that moral greatness does not require extraordinary power.`,`<circle cx="40" cy="30" r="9" fill="${GD}"/><circle cx="40" cy="52" r="9" fill="#efe3c6" opacity=".6"/><path d="M30 42Q40 36 50 42" stroke="${GD}" stroke-width="2.5" fill="none"/>`],
+['Aragorn. Responsibility and leadership',`Represents the acceptance of duty. His journey is not about acquiring a throne but becoming worthy of the responsibility that comes with it.`,`<path d="M24 52L28 32L36 42L40 28L44 42L52 32L56 52z" fill="none" stroke="${GD}" stroke-width="3" stroke-linejoin="round"/><path d="M20 60H60" stroke="#8a7a5e" stroke-width="2"/>`],
+['Gandalf. Wisdom and restraint',`Represents guidance without domination. He understands that the powerful cannot solve every problem and that even small individuals must be allowed to exercise their own agency.`,`<path d="M32 66L44 18" stroke="#b9aa88" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="14" r="8" fill="#e8e3d0" opacity=".5"/><circle cx="46" cy="14" r="3" fill="#fff"/>`],
+['Boromir. Good intentions and human weakness',`Represents the danger of allowing fear and desperation to corrupt noble intentions. His redemption demonstrates that failure need not be the final definition of a person.`,`<path d="M24 20H56V42Q56 58 40 66Q24 58 24 42z" fill="none" stroke="#b9aa88" stroke-width="3"/><path d="M42 20L36 40L44 48L38 62" stroke="${EM}" stroke-width="2" fill="none"/>`],
+['Gollum. Addiction and corrupted identity',`Represents the destructive relationship between desire and possession. His tragedy is that he becomes increasingly incapable of imagining an existence beyond the Ring.`,`<circle cx="40" cy="40" r="20" fill="#efe3c6" opacity=".85"/><path d="M40 20A20 20 0 0 1 40 60z" fill="${EM}"/><circle cx="40" cy="40" r="6" fill="none" stroke="${GD}" stroke-width="3"/>`],
+['Sauron. Domination and absolute control',`Represents the desire to eliminate freedom and make everything subordinate to a single will.`,`<rect x="30" y="26" width="20" height="42" fill="#2a1f14" stroke="#4a3d2e" stroke-width="2"/><path d="M30 26L34 14L40 22L46 14L50 26z" fill="#2a1f14"/><path d="M34 14L40 22L46 14" stroke="${EM}" stroke-width="2" fill="none"/><circle cx="40" cy="12" r="9" fill="${EM}" opacity=".25"/>`]
+];
+document.getElementById('symgrid').innerHTML=SY.map(s=>`<div class="sym"><svg viewBox="0 0 80 80">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+document.getElementById('portgrid').innerHTML=PO.map(s=>`<div class="sym"><svg viewBox="0 0 80 80">${s[2]}</svg><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>Part I. The questions</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=(q.part?`<div class="part">${q.part}</div>`:'')+`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#symbols"><span>II</span>The symbolism</a><a href="#portraits"><span>III</span>The portraits</a><a href="#glance"><span>IV</span>At a glance</a><a href="#finale"><span>V</span>What makes goodness worth defending?</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.lms span').forEach((s,i)=>setTimeout(()=>s.classList.add('lit'),i*700));io3.disconnect()}}),{threshold:.8});
+io3.observe(document.querySelector('.lms'));
+
+// embers
+const em=document.getElementById('embers');
+for(let i=0;i<14;i++){const d=document.createElement('span');d.className='em';d.style.left=(10+Math.random()*80)+'%';d.style.animationDuration=(7+Math.random()*7)+'s';d.style.animationDelay=(Math.random()*8)+'s';d.style.setProperty('--dx',((Math.random()-.5)*60)+'px');em.appendChild(d)}
+
+// tabs, sliders, buttons
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+
+// closing questions
+const L=[
+`If you possessed the Ring, what desire would it exploit in you?`,
+`Is Frodo a failure because he cannot voluntarily destroy the Ring, or does his achievement lie in carrying it as far as he possibly can?`,
+`Can someone who has committed terrible actions genuinely change, or are some actions permanently defining?`,
+`Is mercy a strength when the person receiving it may hurt others again?`,
+`Would you choose power if you genuinely believed it was the only way to protect the people you loved?`,
+`Is Sam a greater hero than Aragorn because his contribution comes without the promise of a crown or recognition?`,
+`Can a person return to an ordinary life after experiencing something that permanently changes them?`,
+`Is immortality desirable if it means eventually watching everything you love disappear?`,
+`Does the world need extraordinary heroes, or does it need ordinary people willing to do extraordinary things?`,
+`If you could save the world but knew that you would never be able to enjoy the world you saved, would you still do it?`
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+// road progress
+const pp=document.getElementById('pp'),pm=document.getElementById('pm'),fin=document.getElementById('finale');
+const len=pp.getTotalLength();pp.style.strokeDasharray=len;
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+pp.style.strokeDashoffset=len*(1-sp);
+const pt=pp.getPointAtLength(len*sp);pm.style.left=(pt.x/10)+'%';pm.style.top=pt.y+'px';
+pm.style.background=sp>.85?'#ff7a4d':'#c9a227';pm.style.boxShadow=sp>.85?'0 0 12px 4px rgba(255,100,60,.7)':'0 0 10px 3px rgba(201,162,39,.7)';
+const r=fin.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.6)));
+fin.style.setProperty('--lw',t.toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

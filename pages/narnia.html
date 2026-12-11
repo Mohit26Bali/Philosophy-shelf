@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chronicles of Narnia: The Lion, the Witch and the Wardrobe (2005) — The Philosophy of Sacrifice, Faith, Temptation, Courage and Redemption</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Josefin+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1a2b;--bg2:#17283f;--card:#eef3f8;--ink:#16212e;--gold:#f0b84a;--goldd:#8a5f0e;--ice:#a9d3ec;--frost:#d7e6f2;--mt:#8aa0b6;--line:#c8d6e3;
+--head:'Cormorant',Georgia,serif;--body:'EB Garamond',Georgia,serif;--lab:'Josefin Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.66;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 600px at 50% -5%,#1f3858,transparent 65%),var(--bg);background-attachment:fixed}
+.pg{position:fixed;top:0;left:0;right:0;height:24px;z-index:60;background:#d5e3ef;border-bottom:2px solid #8ea8c0}
+.pf{position:absolute;left:0;top:0;bottom:0;width:0;background-color:#c3d6e6;background-image:radial-gradient(ellipse 3px 5px at 6px 8px,#5d7e99 98%,transparent),radial-gradient(ellipse 3px 5px at 16px 16px,#5d7e99 98%,transparent);background-size:20px 24px}
+.pm{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 5px rgba(240,184,74,.7)}
+.pe{position:absolute;right:8px;top:4px;width:16px;height:16px;border-radius:50%;background:radial-gradient(#fff2c4,#f0b84a 60%,transparent 70%);opacity:.9}
+.pn{position:absolute;left:8px;top:4px;font:700 11px var(--lab);color:#17283f;letter-spacing:.08em}
+.bar{position:fixed;top:24px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:rgba(14,26,43,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2c4666}
+.brand{font:700 18px var(--head);letter-spacing:.06em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{flex:none;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font:700 12px var(--lab);cursor:pointer;letter-spacing:.06em}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(370px,88vw);background:#0b1522;border-left:2px solid var(--gold);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:#c3d1de;padding:8px 10px;font-size:17px;line-height:1.35;border-radius:4px}
+.drawer a:hover{background:rgba(240,184,74,.14);color:#fff}
+.drawer a span{font:700 12px var(--lab);color:var(--gold);margin-right:8px}
+.drawer h4{font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(2,6,12,.7);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:100px 20px 44px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(30px,110vh)}}
+.ward{position:relative;z-index:1;max-width:340px;margin:0 auto 10px;width:100%;cursor:pointer}
+.ward svg{width:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.dl,.dr{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.hint{position:relative;z-index:1;text-align:center;font:700 11px var(--lab);letter-spacing:.2em;color:var(--ice);text-transform:uppercase;margin-bottom:8px}
+.hero .in{position:relative;z-index:1;max-width:760px;margin:0 auto;width:100%}
+.lt{display:inline-block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:#17283f;background:var(--gold);padding:3px 12px;border-radius:999px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,12vw,76px);line-height:1;margin:14px 0 8px;color:#fff;animation:rs 1.6s ease-out both}
+.hero h1 small{display:block;font:italic 600 clamp(20px,5.2vw,30px)/1.2 var(--head);color:var(--gold);margin-top:8px}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,23px)/1.4 var(--body);color:#d2e0ec;animation:rs 1.6s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border-radius:6px;border-top:5px solid var(--gold);background:var(--card);font:600 clamp(18px,4.3vw,21px)/1.5 var(--body);max-width:700px;animation:rs 1.6s .8s ease-out both}
+.cq b{display:block;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.scroll{margin-top:14px;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{margin:0 0 20px;padding:12px 16px;border:1px dashed var(--goldd);background:rgba(240,184,74,.14);font:15px/1.5 var(--lab);color:#5a3f08}
+.big{font-family:var(--head);font-weight:700;font-size:clamp(23px,5.6vw,29px);line-height:1.25;color:#2a4a6d;border-left:4px solid var(--gold);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:30px 24px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-weight:700;font-size:130px;color:var(--bg2);opacity:.08;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,6vw,32px);line-height:1.15;margin:0 0 20px}
+.q h2 em{display:inline-block;font:700 11px var(--lab);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--bg2);padding:3px 11px;border-radius:999px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:24px;margin:26px 0 10px;color:#2a4a6d}
+.q p{margin:0 0 15px}
+.q ul.l,.card ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li,.card ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(240,184,74,.16);border:1px solid #c9a042;border-radius:6px;font-style:italic;font-size:21px;line-height:1.5}
+.deep b{display:block;font:700 11px var(--lab);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#0f1d30;color:#e8f0f7;padding:14px;border-radius:10px;border:1px solid #2c4666}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#d6e3ee;font-size:17px;margin-top:8px;line-height:1.45}
+.vt2{font:700 9.5px var(--lab);fill:#9fb6ca;text-anchor:middle}
+.vt3{font:700 10px var(--lab);fill:#9fb6ca}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#d6e3ee;border:1px solid rgba(215,230,242,.35);border-radius:999px;padding:6px;font:700 12px var(--lab);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#17283f;border-color:var(--gold)}
+.tb .A,.tb .B,.tb .C{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B,.tb[data-m="C"] .C{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px;font:700 13px var(--lab);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--gold);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:700 10px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:#9fb6ca}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px;color:#fff}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(27px,6.2vw,35px);margin:0 0 12px;line-height:1.15}
+.sec h2 em{font:700 12px var(--lab);font-style:normal;letter-spacing:.14em;color:var(--gold);margin-right:10px}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:8px;background:var(--card);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+table{border-collapse:collapse;width:100%;font-size:17.5px;min-width:480px}
+th{background:var(--bg2);color:#fff;text-align:left;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(240,184,74,.16)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 340px;overflow:hidden;color:#eaf1f7;background:linear-gradient(180deg,rgba(14,26,43,0) 0,#0b1522 140px,#0b1522 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.thaw{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:0}
+.thaw svg{width:100%;height:100%;display:block}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,36px);margin:0 0 20px;line-height:1.15;color:#fff}
+.finale p{margin:0 0 15px;font-size:21px}
+.finale .hl{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,30px);line-height:1.25;color:#fff;border-left:4px solid rgba(240,184,74,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gold);text-shadow:0 0 22px rgba(240,184,74,.55)}
+.after{background:linear-gradient(180deg,#0b1522 0,rgba(14,26,43,0) 340px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,34px);margin:10px 0 12px;line-height:1.15;color:#fff}
+.fc{margin:10px 0;border-radius:8px;background:var(--card);box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:700 22px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:700 20px var(--lab);font-style:normal;color:var(--goldd);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:360px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px;border-radius:8px;border-top:6px solid var(--gold);background:var(--card);color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.note b.t{display:block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--goldd);margin-bottom:8px}
+.note p{margin:0 0 12px}.note p:last-child{margin-bottom:0}
+.note p.bg{font:700 clamp(22px,5.4vw,27px)/1.25 var(--head);color:#2a4a6d}
+footer{text-align:center;color:var(--ice);font:700 11px var(--lab);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:19.5px}.q{padding:26px 16px 26px 18px}.q::after{font-size:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><div class="pf" id="pf"></div><div class="pm" id="pm"></div><div class="pe"></div><span class="pn" id="pn">0%</span></div>
+<div class="bar"><div class="brand">The Chronicles of Narnia</div><button id="menuBtn">INDEX ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero" id="hero">
+<div class="snow" id="snow"></div>
+<div class="ward" id="ward" aria-label="A wardrobe with a snowy forest behind it. Tap to open or close the doors."><svg id="wsvg" viewBox="0 0 300 250"></svg></div>
+<div class="hint" id="hint">tap the doors</div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>The Chronicles of Narnia<small>The Lion, the Witch and the Wardrobe (2005)</small></h1>
+<span class="sub">The Philosophy of Sacrifice, Faith, Temptation, Courage and Redemption</span>
+<div class="cq"><b>Central philosophical question</b>What makes someone worthy of being called good? Is it their ability to resist temptation, their willingness to sacrifice themselves, or their courage to do what is right even when it costs them something?</div>
+<div class="scroll">↓ read on</div>
+</div>
+</header>
+
+<main>
+<section class="card" id="intro"></section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="chars"><h2><em>13</em>The philosophical portrait of the major characters</h2>
+<div class="tw"><table><thead><tr><th>Character</th><th>Central philosophical theme</th></tr></thead><tbody><tr><td>Aslan</td><td>Sacrifice, compassion, justice and moral authority.</td></tr><tr><td>Edmund Pevensie</td><td>Temptation, responsibility, guilt and redemption.</td></tr><tr><td>Peter Pevensie</td><td>Leadership, courage and responsibility.</td></tr><tr><td>Susan Pevensie</td><td>Practical judgment, caution and protection.</td></tr><tr><td>Lucy Pevensie</td><td>Faith, innocence, trust and compassion.</td></tr><tr><td>White Witch (Jadis)</td><td>Tyranny, manipulation and power through fear.</td></tr><tr><td>Mr Tumnus</td><td>Conscience, moral conflict and choosing what is right over obedience.</td></tr><tr><td>Professor Kirke</td><td>Intellectual openness and the limits of conventional assumptions.</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sym"><h2><em>14</em>Symbolism in The Lion, the Witch and the Wardrobe</h2>
+<div class="tw"><table><thead><tr><th>Symbol</th><th>Deeper meaning</th></tr></thead><tbody><tr><td>The wardrobe</td><td>Discovery, imagination and the possibility of a reality beyond familiar assumptions.</td></tr><tr><td>The endless winter</td><td>Oppression, stagnation and the absence of hope.</td></tr><tr><td>The lamppost</td><td>A connection between familiar reality and the unknown world.</td></tr><tr><td>Turkish delight</td><td>Temptation, immediate gratification and manipulation.</td></tr><tr><td>The Stone Table</td><td>Justice, punishment, sacrifice and the apparent finality of death.</td></tr><tr><td>Aslan</td><td>Sacrificial love, moral authority and redemption.</td></tr><tr><td>The Witch's wand</td><td>Control, domination and the power to deprive others of freedom.</td></tr><tr><td>The healing cordial</td><td>Compassion, preservation of life and the importance of care.</td></tr><tr><td>The crown</td><td>Responsibility and the moral obligations of leadership.</td></tr></tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="thaw" aria-hidden="true"><svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMax slice">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1522" stop-opacity="0"/><stop offset=".6" stop-color="#f0b84a" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8"/></linearGradient></defs>
+<rect id="skyr" x="0" y="0" width="600" height="230" fill="url(#sk)" opacity="0"/>
+<circle id="sun" cx="300" cy="226" r="40" fill="#fff4c9" opacity="0"/>
+<g id="pines"></g>
+<rect id="gnd" x="0" y="228" width="600" height="62" fill="#e9f1f8"/>
+</svg></div>
+<div class="fin-in">
+<h2>Conclusion. The real battle is not simply between good and evil. It is between the person we are and the person we choose to become.</h2>
+<p>What makes The Lion, the Witch and the Wardrobe meaningful is that its characters are not presented as morally perfect.</p>
+<p>Edmund is selfish and betrays his family.</p>
+<p>Peter struggles with responsibility.</p>
+<p>Susan is cautious.</p>
+<p>Lucy is trusting.</p>
+<p>The White Witch exploits people's weaknesses.</p>
+<p>And Aslan chooses sacrifice rather than domination.</p>
+<div class="hl">The film suggests that goodness is not simply something we possess.</div>
+<div class="hl">It is something we demonstrate through our decisions.</div>
+<p>Edmund's story is particularly important.</p>
+<p>He is not redeemed because his betrayal did not matter.</p>
+<p>He is redeemed because he eventually recognises what he did, accepts the opportunity to change and begins acting differently.</p>
+<p>Aslan's sacrifice makes that transformation possible, but Edmund must still take responsibility for his own choices.</p>
+<p>Peter's story teaches us that leadership is not about authority.</p>
+<p>It is about responsibility.</p>
+<p>Lucy's story teaches us that believing in something unfamiliar requires intellectual openness.</p>
+<p>And Aslan's story presents the film's deepest moral idea: power does not have to be exercised through domination. It can be expressed through compassion and sacrifice.</p>
+<p>There is also a significant contrast between Aslan and the White Witch.</p>
+<p>The Witch wants everyone to submit to her.</p>
+<p>Aslan is willing to give himself for someone who has betrayed him.</p>
+<p>One understands power as the ability to make others suffer.</p>
+<p>The other understands power as the ability to protect and restore.</p>
+<div class="hl">The film's central message is that evil often exploits our weaknesses, but those weaknesses do not have to define the rest of our lives.</div>
+
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>Questions worth thinking about</h2>
+<div class="fc"><button><span>Temptation</span><i>+</i></button><div class="a">Why do people sometimes sacrifice something genuinely valuable for something that provides only temporary pleasure?</div></div>
+<div class="fc"><button><span>Edmund</span><i>+</i></button><div class="a">Should someone be judged by their worst decision, or by the choices they make after recognising their mistake?</div></div>
+<div class="fc"><button><span>Aslan</span><i>+</i></button><div class="a">Is sacrifice the highest expression of love, or can sacrifice sometimes become an unhealthy expectation?</div></div>
+<div class="fc"><button><span>Justice</span><i>+</i></button><div class="a">Can mercy exist without weakening justice?</div></div>
+<div class="fc"><button><span>Power</span><i>+</i></button><div class="a">Why do some people use power to protect others while others use it to control them?</div></div>
+<div class="fc"><button><span>Leadership</span><i>+</i></button><div class="a">Is a good leader someone who makes people obey, or someone who helps them become better?</div></div>
+<div class="fc"><button><span>Courage</span><i>+</i></button><div class="a">Which requires greater courage: fighting an enemy or admitting that you were wrong?</div></div>
+<div class="fc"><button><span>Forgiveness</span><i>+</i></button><div class="a">Can someone genuinely change without first accepting responsibility for their wrongdoing?</div></div>
+<div class="fc"><button><span>Faith</span><i>+</i></button><div class="a">Is believing in something without complete evidence a form of courage, or can it become dangerous?</div></div>
+<div class="fc"><button><span>Growing up</span><i>+</i></button><div class="a">Do extraordinary experiences change who we are, or do they simply reveal qualities that were already within us?</div></div>
+
+<div class="note"><b class="t">My final thought</b>
+<p>There is one idea I particularly like about this film.</p>
+<p>Edmund enters Narnia wanting to become important.</p>
+<p>He wants power, recognition and the feeling that he is better than his siblings.</p>
+<p>But he discovers that the pursuit of these things can make him vulnerable to manipulation and betrayal.</p>
+<p>His transformation begins when he stops asking what he can gain and starts considering what he owes to others.</p>
+<p class="bg">That is a meaningful definition of growing up.</p>
+<p>And perhaps the most important lesson of Aslan's sacrifice is not simply that someone died for Edmund.</p>
+<p>It is that Edmund's past did not have to be the final word on his future.</p>
+<p class="bg">You cannot change the person who made yesterday's mistake. But you can decide whether that person is going to make tomorrow's choices too.</p>
+</div>
+</div>
+</section>
+<footer>THE CHRONICLES OF NARNIA · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const W='#eef3f8',GD='#f0b84a',IC='#a9d3ec',RS='#e07a7a',MT='#8aa0b6';
+const S={},B={},V={};
+const NS='http://www.w3.org/2000/svg';
+
+/* 1 out of the cave */
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M20 100V50Q20 14 70 14H150V100Z" fill="#06101c" stroke="${MT}" stroke-width="2"/><rect x="150" y="14" width="130" height="86" fill="rgba(240,184,74,.18)"/><g fill="#27405c">${[44,76,108].map(x=>`<ellipse cx="${x}" cy="60" rx="9" ry="16"/>`).join('')}</g><circle cx="262" cy="30" r="10" fill="${GD}"/><circle class="dt" cx="40" cy="84" r="8" fill="${W}"/></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>shadows</span><span>the world outside</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{A($(r,'.dt'),{cx:40+t*220,fill:t>.55?GD:W});cp(r,t<.35?`Lucy's experience resembles this movement.`:t<.7?`The wardrobe is a doorway out of the ordinary world she knows.`:`Narnia reveals possibilities that her siblings cannot initially imagine.`)};
+
+/* 1b the circle of the known */
+V.v1b=`<div class="viz"><svg viewBox="0 0 300 130"><circle cx="150" cy="65" r="58" fill="none" stroke="${IC}" stroke-dasharray="4 5" opacity=".7"/><circle class="kn" cx="150" cy="65" r="22" fill="rgba(240,184,74,.25)" stroke="${GD}" stroke-width="2" style="transition:r .8s"/><text class="vt2" x="150" y="69">what we know</text></svg><button class="btn" data-b="v1b" data-t="Widen the circle|Back">Widen the circle</button><small class="cp"></small></div>`;
+B.v1b=(on,r)=>{A($(r,'.kn'),{r:on?50:22});cp(r,on?`But they make a mistake when they assume that something must be false simply because they have never encountered it.`:`Our existing knowledge is useful, but it is not necessarily complete.`)};
+
+/* 2 the divided soul */
+V.v2=`<div class="viz"><svg viewBox="0 0 300 130">${['reason','spirit','appetite'].map((n,i)=>`<text class="vt3" x="20" y="${28+i*34}">${n}</text><rect x="90" y="${16+i*34}" width="190" height="16" fill="#1b3050"/><rect class="b${i}" x="90" y="${16+i*34}" height="16" fill="${[IC,GD,RS][i]}"/>`).join('')}</svg><input type="range" class="rng" data-s="v2" value="0"><div class="lab"><span>well ordered</span><span>appetite takes over</span></div><small class="cp"></small></div>`;
+S.v2=(t,r)=>{A($(r,'.b0'),{width:150-110*t});A($(r,'.b1'),{width:100-30*t});A($(r,'.b2'),{width:40+140*t});cp(r,t<.5?`A well-ordered person allows reason to guide the other elements.`:`Edmund's behaviour illustrates what happens when appetite and wounded pride overpower judgment.`)};
+
+/* 2b now and later */
+V.v2b=`<div class="viz"><svg viewBox="0 0 300 130"><path d="M30 106H270" stroke="${MT}"/><text class="vt2" x="40" y="122">now</text><text class="vt2" x="260" y="122">later</text><rect class="rw" x="70" y="30" width="26" height="76" fill="${GD}"/><text class="vt2" x="83" y="22">reward</text><rect class="ct" x="204" y="106" width="26" height="0" fill="${RS}"/><text class="vt2" x="217" y="22">cost</text></svg><input type="range" class="rng" data-s="v2b" value="0"><div class="lab"><span>in the moment</span><span>once it arrives</span></div><small class="cp"></small></div>`;
+S.v2b=(t,r)=>{const h=8+t*92;A($(r,'.ct'),{y:106-h,height:h});A($(r,'.rw'),{y:30+t*40,height:76-t*40});cp(r,t<.5?`Sometimes they make them because they want something pleasant now and refuse to consider the consequences.`:`Edmund is offered something pleasurable in exchange for something far more important: his loyalty and moral judgment.`)};
+
+/* 3 one act among many */
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120">${Array.from({length:11},(_,i)=>`<circle class="ac" cx="${28+i*24.4}" cy="60" r="8" fill="${i===2?RS:MT}"/>`).join('')}<text class="vt2" x="77" y="94">one betrayal</text><text class="vt2" x="214" y="94">what follows</text></svg><input type="range" class="rng" data-s="v3" value="0"><div class="lab"><span>the mistake</span><span>the choices after it</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{r.querySelectorAll('.ac').forEach((c,i)=>{if(i>2){A(c,{fill:t*12>i-2?GD:MT,r:t*12>i-2?10:8})}});cp(r,t<.35?`Edmund's decision reflects poor judgment and selfishness.`:`People can recognise their mistakes, develop better judgment and change their behaviour.`)};
+
+/* 3b two extremes */
+const bal=(a)=>`<svg viewBox="0 0 300 120"><path d="M150 108V50" stroke="${MT}" stroke-width="3"/><g transform="rotate(${a} 150 48)"><path d="M50 48H250" stroke="${W}" stroke-width="3"/><circle cx="70" cy="34" r="12" fill="${GD}" opacity=".9"/><circle cx="230" cy="34" r="12" fill="${RS}" opacity=".9"/></g></svg>`;
+V.v3b=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Excuse</button><button data-m="B">Condemn</button><button data-m="C">Neither</button></div><div class="tb" data-m="A"><div class="A">${bal(-14)}<small>The first is to excuse everything because the person was tempted or manipulated.</small></div><div class="B">${bal(14)}<small>The second is to treat one mistake as proof that the person is permanently bad.</small></div><div class="C">${bal(0)}<small>At the same time, responsibility does not require believing that he is incapable of change.</small></div></div></div>`;
+
+/* 4 fear or loyalty */
+V.v4=`<div class="viz"><svg viewBox="0 0 300 130"><circle class="wc" cx="150" cy="65" r="12" fill="${IC}"/>${Array.from({length:8},(_,i)=>`<circle class="sb" r="7" fill="${MT}"/>`).join('')}<g class="pr" stroke="${IC}" stroke-width="1.5" opacity=".7">${Array.from({length:8},(_,i)=>`<path d=""/>`).join('')}</g></svg><button class="btn" data-b="v4" data-t="Remove the fear|Bring the fear back">Remove the fear</button><small class="cp"></small></div>`;
+B.v4=(on,r)=>{const bs=r.querySelectorAll('.sb'),ps=r.querySelectorAll('.pr path');bs.forEach((b,i)=>{const a=i*Math.PI/4,R=on?[96,64,110,74,100,60,90,108][i]:50;const x=150+R*Math.cos(a)*(on?1.25:1),y=65+R*Math.sin(a)*(on?.5:.8);A(b,{cx:x,cy:y,fill:on?GD:MT});A(ps[i],{d:on?'M0 0':`M${150+16*Math.cos(a)} ${65+14*Math.sin(a)}L${x} ${y}`})});A($(r,'.wc'),{r:on?6:12,opacity:on?.4:1});cp(r,on?`There is a difference between possessing power and deserving authority.`:`Her subjects obey because resistance is dangerous, not because they believe her rule is legitimate.`)};
+
+/* 5 two kinds of authority */
+V.v5=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Through fear</button><button data-m="B">Through trust</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><polygon points="150,10 164,50 206,60 164,70 150,110 136,70 94,60 136,50" fill="${IC}"/>${[[60,30],[60,90],[240,30],[240,90],[40,60],[260,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${MT}"/>`).join('')}</svg><small>The White Witch demands obedience through fear.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="24" fill="rgba(240,184,74,.35)"/><circle cx="150" cy="60" r="11" fill="${GD}"/>${[[70,26],[90,96],[226,30],[214,98],[40,62],[262,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${W}"/><path d="M${p[0]} ${p[1]}L150 60" stroke="${GD}" stroke-dasharray="2 5" opacity=".5"/>`).join('')}</svg><small>Aslan inspires loyalty through trust, compassion and moral authority.</small></div></div></div>`;
+
+/* 7 justice and mercy */
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M150 108V48" stroke="${MT}" stroke-width="3"/><g class="bm"><path d="M50 48H250" stroke="${W}" stroke-width="3"/><rect x="58" y="26" width="26" height="22" fill="${IC}"/><circle class="ms" cx="230" cy="38" r="10" fill="${GD}"/></g><text class="vt2" x="70" y="116">justice</text><text class="vt2" x="230" y="116">mercy</text></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>what someone deserves</span><span>another possible response</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{A($(r,'.bm'),{transform:`rotate(${(.5-t)*10} 150 48)`});A($(r,'.ms'),{r:8+t*14});cp(r,t<.5?`Justice asks what someone deserves based on their actions.`:`Mercy asks whether punishment is the only possible response.`)};
+
+/* 7b interrupting the chain */
+V.v7b=`<div class="viz"><svg viewBox="0 0 300 120">${[0,1,2,3,4,5].map(i=>`<circle class="ch" cx="${30+i*48}" cy="${70}" r="9" fill="${MT}"/>`).join('')}<path class="lk" d="M39 70H69M87 70H117M135 70H165M183 70H213M231 70H261" stroke="${MT}" stroke-width="2"/><path class="nw" d="M165 70C185 70 200 40 262 34" stroke="${GD}" stroke-width="3" fill="none" opacity="0"/></svg><button class="btn" data-b="v7b" data-t="Forgive|Reset">Forgive</button><small class="cp"></small></div>`;
+B.v7b=(on,r)=>{r.querySelectorAll('.ch').forEach((c,i)=>{if(i>=3)A(c,{opacity:on?.25:1})});A($(r,'.lk'),{d:on?'M39 70H69M87 70H117M135 70H165':'M39 70H69M87 70H117M135 70H165M183 70H213M231 70H261'});A($(r,'.nw'),{opacity:on?1:0});cp(r,on?`But forgiveness can prevent the past from completely determining the future.`:`Once something has happened, we cannot simply reverse it.`)};
+
+/* 8 remorse, forgiveness, redemption */
+V.v8=`<div class="viz"><svg viewBox="0 0 300 100"><path d="M50 50H250" stroke="${MT}" stroke-width="2"/>${['Remorse','Forgiveness','Redemption'].map((n,i)=>`<circle class="st" cx="${50+i*100}" cy="50" r="12" fill="${MT}"/><text class="vt2" x="${50+i*100}" y="86">${n}</text>`).join('')}</svg><input type="range" class="rng" data-s="v8" value="0"><div class="lab"><span>feeling it</span><span>living it</span></div><small class="cp"></small></div>`;
+S.v8=(t,r)=>{const k=t<.34?0:t<.67?1:2;r.querySelectorAll('.st').forEach((c,i)=>A(c,{fill:i<=k?GD:MT,r:i===k?15:12}));cp(r,[`Remorse: Recognising that your actions were wrong.`,`Forgiveness: Another person choosing not to hold your wrongdoing against you forever.`,`Redemption: Demonstrating through subsequent actions that you are capable of moral change.`][k])};
+
+/* 9 status and responsibility */
+V.v9=`<div class="viz"><svg viewBox="0 0 300 100"><text class="vt3" x="20" y="28">status</text><rect x="100" y="16" width="170" height="16" fill="#1b3050"/><rect class="s1" x="100" y="16" height="16" fill="${IC}"/><text class="vt3" x="20" y="72">responsibility</text><rect x="100" y="60" width="170" height="16" fill="#1b3050"/><rect class="s2" x="100" y="60" height="16" fill="${GD}"/></svg><input type="range" class="rng" data-s="v9" value="0"><div class="lab"><span>wanting to be recognised</span><span>what leadership demands</span></div><small class="cp"></small></div>`;
+S.v9=(t,r)=>{A($(r,'.s1'),{width:160-130*t});A($(r,'.s2'),{width:20+150*t});cp(r,t<.5?`He initially treats his authority as the eldest brother as something that should automatically command respect.`:`His development is a movement from wanting to be recognised as the leader to learning what leadership actually demands.`)};
+
+/* 10 the mean */
+V.v10=`<div class="viz"><svg viewBox="0 0 300 100"><rect x="20" y="42" width="260" height="10" rx="5" fill="#1b3050"/><rect x="108" y="42" width="84" height="10" fill="${GD}" opacity=".6"/><text class="vt2" x="60" y="80">too cautious</text><text class="vt2" x="150" y="80">courage</text><text class="vt2" x="240" y="80">too trusting</text><circle class="mk" cx="150" cy="47" r="10" fill="${W}"/></svg><input type="range" class="rng" data-s="v10" value="50"><div class="lab"><span>excessive caution</span><span>trust without judgment</span></div><small class="cp"></small></div>`;
+S.v10=(t,r)=>{A($(r,'.mk'),{cx:30+t*240,fill:(t>.33&&t<.67)?GD:W});cp(r,t<.25?`Susan represents caution, but excessive caution can prevent someone from taking necessary risks.`:t>.75?`Lucy represents openness and trust, but trust without judgment can become dangerous.`:`Courage, for example, lies between cowardice and recklessness.`)};
+
+/* 11 the cause, and the conduct */
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><g><circle cx="90" cy="54" r="22" class="l1" fill="${GD}"/><text class="vt2" x="90" y="100">the cause</text></g><g><circle cx="210" cy="54" r="22" class="l2" fill="#27405c"/><text class="vt2" x="210" y="100">how it is pursued</text></g></svg><button class="btn" data-b="v11" data-t="Judge the conduct|Judge the cause">Judge the conduct</button><small class="cp"></small></div>`;
+B.v11=(on,r)=>{A($(r,'.l1'),{fill:on?'#27405c':GD});A($(r,'.l2'),{fill:on?GD:'#27405c'});cp(r,on?`But that does not mean every possible action during the conflict would automatically be justified.`:`The Narnians are fighting to end an oppressive regime and restore freedom.`)};
+
+/* 12 clock time and memory */
+V.v12=`<div class="viz"><svg viewBox="0 0 300 120"><text class="vt3" x="20" y="34">in Narnia</text><rect x="20" y="42" width="260" height="14" fill="${IC}"/><text class="vt3" x="20" y="86">the ordinary world</text><rect x="20" y="94" width="10" height="14" fill="${W}"/><path class="th" d="M280 56C280 80 40 70 25 94" stroke="${GD}" stroke-width="3" fill="none" opacity="0"/></svg><button class="btn" data-b="v12" data-t="Follow the memory|Back to the clock">Follow the memory</button><small class="cp"></small></div>`;
+B.v12=(on,r)=>{A($(r,'.th'),{opacity:on?1:0});cp(r,on?`Their memories, however, remain.`:`Only moments have passed in their original world.`)};
+
+/* ---------- content ---------- */
+const INTRO=["At first glance, The Lion, the Witch and the Wardrobe appears to be a fantasy adventure about four children who discover a magical world.", "But beneath its fantasy setting lies a story about moral responsibility, temptation, betrayal, forgiveness, sacrifice and the struggle between good and evil.", "Each of the four Pevensie children represents a different aspect of growing up.", ["ul", ["Peter struggles with responsibility and leadership.", "Susan represents caution and practical reasoning.", "Edmund struggles with temptation, selfishness and guilt.", "Lucy represents innocence, trust and moral courage."]], "And then there is Aslan.", "He represents something larger than physical strength or political authority. His power is accompanied by compassion, justice and a willingness to sacrifice himself for another.", "The White Witch, meanwhile, represents the corruption of power and the desire to control others through fear.", "The film raises a question that extends beyond its fantasy world:", ["big", "When we are tempted to do something wrong, when we betray people who trust us, and when we discover that we are not as good as we imagined, is redemption still possible?"]];
+const Q1=[{"n": 1, "t": "The wardrobe. Why do we sometimes need to enter another world to understand our own?", "b": ["Lucy's discovery of Narnia is more than a magical adventure.", "She enters a world that operates according to unfamiliar rules. It is beautiful, mysterious and dangerous.", "But what makes her experience important is that she approaches this unfamiliar world with curiosity rather than suspicion.", "Her siblings initially struggle to believe her.", "Edmund even mocks her.", "Yet Lucy continues insisting that what she experienced was real.", ["h", "Plato and the limits of perception"], "Plato's Allegory of the Cave explores how people can mistake their limited understanding of reality for the entirety of reality.", "The prisoners in the cave see only shadows and believe those shadows represent everything that exists.", "When one prisoner escapes and discovers the outside world, he realises how incomplete his previous understanding was.", "Lucy's experience resembles this movement.", "The wardrobe is a doorway out of the ordinary world she knows.", "Narnia reveals possibilities that her siblings cannot initially imagine.", ["v1"], "But there is an important distinction.", "Plato's allegory concerns knowledge, truth and philosophical understanding. Lucy's experience is a fantasy discovery, not a literal demonstration of Plato's theory.", ["h", "The significance of believing Lucy"], "Peter and Susan initially doubt Lucy because her account does not fit their understanding of the world.", "Their reaction is understandable.", "But they make a mistake when they assume that something must be false simply because they have never encountered it.", "This is an important lesson about intellectual humility.", "Our existing knowledge is useful, but it is not necessarily complete.", ["v1b"], ["deep", "Sometimes the limitation is not that reality lacks possibilities. It is that our assumptions prevent us from recognising them."]]}, {"n": 2, "t": "Edmund and the White Witch. Why is temptation so effective?", "b": ["Edmund's encounter with the White Witch is one of the most important scenes in the film.", "The Witch offers him Turkish delight and promises him power, status and the possibility of becoming king.", "But she is not simply offering food.", "She is identifying his emotional vulnerabilities.", "Edmund feels overshadowed by Peter.", "He resents being treated as the younger brother.", "He is frustrated with Lucy and wants to feel important.", "The Witch recognises these feelings and uses them.", ["h", "Plato and the divided soul"], "In The Republic, Plato describes the soul as having different aspects.", ["ul", ["Reason seeks understanding and what is genuinely good.", "Spirit is associated with honour, pride and recognition.", "Appetite seeks immediate satisfaction and pleasure."]], "A well-ordered person allows reason to guide the other elements.", "Edmund's behaviour illustrates what happens when appetite and wounded pride overpower judgment.", ["v2"], "He wants the Turkish delight.", "He wants recognition.", "He wants to feel powerful.", "And he becomes willing to betray his siblings to obtain those things.", ["h", "Why does the Witch use Turkish delight?"], "The food is symbolic.", "It represents immediate gratification.", "Edmund is offered something pleasurable in exchange for something far more important: his loyalty and moral judgment.", "The Witch understands that people do not always make destructive decisions because they consciously want to become evil.", "Sometimes they make them because they want something pleasant now and refuse to consider the consequences.", "This is also connected to the psychological concept of present bias. People often give disproportionate importance to immediate rewards compared with future costs.", ["v2b"], ["h", "The deeper danger"], "Edmund does not initially think of himself as betraying his family.", "He rationalises his behaviour.", "He convinces himself that he deserves something better.", "This is how temptation often works.", "It rarely introduces itself as a demand to become a bad person.", "It presents itself as an opportunity to get something you believe you deserve.", ["deep", "Temptation becomes dangerous when immediate satisfaction feels more important than the relationships and principles we risk destroying to obtain it."]]}, {"n": 3, "t": "Edmund's betrayal. Does one mistake define someone's character?", "b": ["Edmund's betrayal has serious consequences.", "He reveals information to the White Witch and eventually leaves his siblings to join her.", "But once he arrives at her castle, he discovers that the promises she made were deceptive.", "He is not treated as a future king.", "He is treated as a prisoner.", "This is the moment when Edmund begins confronting the difference between what he wanted and what he actually received.", ["h", "Aristotle and moral character"], "Aristotle's virtue ethics argues that character is developed through habits and repeated choices.", "A person does not become virtuous simply by claiming to possess good intentions.", "Virtue is demonstrated through action.", "Edmund's decision reflects poor judgment and selfishness.", "However, Aristotle's approach also helps us understand why a single action does not necessarily determine someone's entire moral identity.", "People can recognise their mistakes, develop better judgment and change their behaviour.", "This is important because Edmund is not permanently defined by his betrayal.", ["v3"], ["h", "Responsibility versus condemnation"], "There are two extreme responses to wrongdoing.", "The first is to excuse everything because the person was tempted or manipulated.", "The second is to treat one mistake as proof that the person is permanently bad.", "Both are inadequate.", "Edmund was manipulated by the Witch, but he still made choices that harmed his family.", "Understanding his vulnerability explains his behaviour. It does not remove his responsibility.", "At the same time, responsibility does not require believing that he is incapable of change.", ["v3b"], ["h", "Edmund's redemption"], "Edmund eventually understands that the Witch does not care about him.", "He recognises that his desire for power has made him vulnerable to manipulation.", "His redemption begins when he stops defending his actions and starts making different choices.", ["deep", "A mistake can reveal a weakness in someone's character without permanently defining who they must become. What matters is whether they acknowledge the mistake and change their behaviour."]]}, {"n": 4, "t": "The White Witch. Is power still legitimate when it rules through fear?", "b": ["The White Witch has ruled Narnia for a century.", "Her rule has created an endless winter.", "There is no Christmas, no celebration and no genuine freedom.", "She maintains control through fear, punishment and the threat of violence.", "Her authority is based on the assumption that nobody can challenge her.", ["h", "Thomas Hobbes and political authority"], "Thomas Hobbes believed that political authority is necessary to prevent society from collapsing into violent insecurity.", "People need order and protection.", "But Narnia under the White Witch demonstrates an important distinction between order and justice.", "The Witch maintains control, but she does not create a flourishing society.", "Her subjects are frightened.", "Her enemies are punished.", "Her power exists primarily to preserve itself.", ["h", "Niccolò Machiavelli and the use of fear"], "Machiavelli famously discusses whether a ruler should be loved or feared.", "He argues that if a ruler cannot be both, being feared may be politically safer.", "However, he also warns that a ruler should avoid becoming hated.", "The White Witch represents an extreme form of domination.", "She uses fear without cultivating genuine loyalty.", "Her subjects obey because resistance is dangerous, not because they believe her rule is legitimate.", ["v4"], ["h", "The deeper distinction"], "There is a difference between possessing power and deserving authority.", "The Witch possesses enormous power.", "But power alone does not establish moral legitimacy.", "A ruler's authority should be judged by how it treats those subject to it.", ["deep", "Fear can produce obedience, but obedience is not the same as loyalty, and control is not the same as legitimate leadership."]]}, {"n": 5, "t": "Aslan. What makes someone worthy of being followed?", "b": ["Aslan is fundamentally different from the White Witch.", "Both possess extraordinary power, but they represent opposing understandings of authority.", "The White Witch demands obedience through fear.", "Aslan inspires loyalty through trust, compassion and moral authority.", "When the children first encounter him, they are understandably nervous. He is powerful, mysterious and capable of commanding the entire world around him.", "Yet he does not demand that they worship him through terror.", "He treats them as individuals who must learn to make their own decisions.", ["v5"], ["h", "Plato and the philosopher-king"], "In The Republic, Plato imagines a ruler who governs through wisdom rather than personal ambition.", "The ideal ruler does not seek power simply for its own sake. They understand that leadership involves responsibility toward the community.", "Aslan resembles this ideal in several ways.", "He does not seek authority to satisfy his ego.", "He uses his power to restore Narnia and protect those who are vulnerable.", "But there is an important distinction: Aslan is a mythic, supernatural figure, whereas Plato's philosopher-king is a political ideal. The comparison is philosophical, not literal.", ["h", "Leadership through service"], "Aslan's authority is also connected to a broader ethical principle: genuine leadership requires concern for those who depend upon you.", "The White Witch sees others as subjects to control.", "Aslan sees them as individuals whose lives matter.", "This distinction becomes particularly significant when Edmund's betrayal is discovered.", "Aslan does not simply dismiss Edmund as a traitor.", "He recognises that Edmund has made a terrible mistake, but also that he remains capable of becoming better.", ["deep", "The difference between a tyrant and a worthy leader is not simply how much power they possess. It is what they believe that power is for."]]}, {"n": 6, "t": "Aslan's sacrifice. Can someone take responsibility for another person's wrongdoing?", "b": ["This is arguably the philosophical and emotional centre of the entire film.", "Edmund has betrayed his siblings and joined the White Witch.", "According to the Deep Magic, every traitor belongs to the Witch.", "She demands Edmund's life.", "Aslan negotiates with her privately and agrees to sacrifice himself in Edmund's place.", "That night, he walks to the Stone Table.", "The Witch and her followers humiliate him, restrain him and kill him.", "The scene is deeply significant because Aslan has the power to resist, yet chooses not to.", ["h", "Christianity and substitutionary sacrifice"], "The film deliberately draws on Christian symbolism.", "Aslan represents a Christ-like figure.", "His sacrifice resembles the Christian understanding of Jesus accepting death on behalf of humanity.", "The parallels are substantial:", ["ul", ["Edmund's betrayal represents human wrongdoing.", "The Witch's claim represents the demand for justice under the Deep Magic.", "Aslan voluntarily accepts the punishment.", "His death occurs on the Stone Table.", "His resurrection follows the discovery of a deeper law."]], "The film's central religious idea is that sacrifice and love can overcome the apparent finality of death.", "However, we should distinguish the film's theological symbolism from a complete explanation of Christian theology. Different Christian traditions interpret atonement in different ways.", ["h", "Kant and moral responsibility"], "There is an interesting philosophical tension here.", "Immanuel Kant argues that individuals must be treated as responsible moral agents.", "One person cannot simply erase another person's moral responsibility by taking their place.", "So how should we understand Aslan's sacrifice?", "It is not that Edmund suddenly becomes innocent of his betrayal.", "His actions remain his own.", "Rather, Aslan chooses to bear the consequences of Edmund's wrongdoing out of compassion.", "This is a symbolic act of mercy, not a demonstration that wrongdoing never matters.", ["h", "The deeper meaning of sacrifice"], "There is another important distinction.", "Aslan's sacrifice is voluntary.", "He does not demand that Edmund sacrifice himself to prove his worth.", "He chooses to bear the cost himself.", "That makes the act an expression of love rather than an exercise of domination.", ["deep", "True compassion does not pretend wrongdoing never happened. It recognises the wrong while refusing to believe that the person who committed it is beyond redemption."]]}, {"n": 7, "t": "The Deeper Magic. Why does evil fail to understand the power of love?", "b": ["After Aslan's death, the Witch believes she has won.", "But something extraordinary happens.", "The Stone Table breaks, and Aslan returns to life.", "He explains that the Witch understood the Deep Magic but failed to understand a deeper law.", "When an innocent person willingly sacrifices themselves for a traitor, death itself can be reversed.", ["h", "The philosophical meaning"], "The White Witch understands justice as a system of punishment and entitlement.", "She believes that Edmund's betrayal gives her an absolute claim over his life.", "Her understanding is legalistic.", "She recognises the rule but fails to understand that the moral universe contains something beyond punishment.", "Aslan's sacrifice introduces mercy.", ["h", "Justice versus mercy"], "Justice asks what someone deserves based on their actions.", "Mercy asks whether punishment is the only possible response.", ["v7"], "These are not necessarily enemies.", "A society without justice risks allowing wrongdoing to go unchallenged.", "But a society without mercy risks reducing people permanently to their worst actions.", "The Witch understands punishment but not transformation.", "Aslan understands that Edmund can become something more than the person who betrayed his family.", ["h", "A philosophical connection to Hannah Arendt"], "Hannah Arendt explored forgiveness as a way of interrupting the otherwise endless consequences of human action.", "Once something has happened, we cannot simply reverse it.", "But forgiveness can prevent the past from completely determining the future.", ["v7b"], "Aslan's sacrifice symbolically interrupts the cycle of betrayal, punishment and death.", "It allows Edmund's story to continue.", ["deep", "Justice recognises that wrongdoing has consequences. Mercy recognises that a person's future does not have to be permanently imprisoned by their past."]]}, {"n": 8, "t": "Edmund's redemption. Is forgiveness something we deserve or something we must earn?", "b": ["Edmund's redemption is not complete simply because Aslan sacrifices himself.", "He still has to change.", "When he returns to his siblings, he understands the consequences of his betrayal.", "He no longer behaves as though he deserves special treatment.", "He begins acting with responsibility and courage.", "During the final battle, he helps destroy the Witch's wand, even though doing so puts him in danger.", "This is a particularly important moment.", "Earlier, Edmund betrayed his family because he wanted power and recognition.", "Now he risks himself to protect them.", ["h", "Aristotle and moral transformation"], "Aristotle argues that virtue develops through repeated action.", "A person becomes courageous by performing courageous actions.", "A person becomes just by practising justice.", "Edmund's transformation follows this principle.", "He does not become a good person merely because he regrets his actions.", "He begins demonstrating a different character through his behaviour.", "His decision to confront the Witch is evidence that his priorities have changed.", ["h", "Forgiveness and accountability"], "There is a useful distinction between three concepts:", ["ul", ["Remorse: Recognising that your actions were wrong.", "Forgiveness: Another person choosing not to hold your wrongdoing against you forever.", "Redemption: Demonstrating through subsequent actions that you are capable of moral change."]], "These concepts are connected, but they are not identical.", "Edmund's redemption is meaningful because he does more than feel sorry.", "He changes how he acts.", ["v8"], ["h", "Does everyone deserve forgiveness?"], "This question requires nuance.", "Forgiveness is not an obligation that victims owe to people who hurt them.", "In Edmund's case, his siblings and Aslan choose to welcome him back.", "But that does not mean every victim must forgive every perpetrator.", "Forgiveness cannot be demanded as proof of moral superiority.", ["deep", "Regret becomes meaningful when it changes behaviour. A person cannot undo their past, but they can take responsibility for what they become next."]]}, {"n": 9, "t": "Peter Pevensie. What does it mean to become a leader?", "b": ["Peter initially struggles with responsibility.", "He is the eldest sibling, but that does not automatically make him a capable leader.", "He argues with Edmund, becomes frustrated with Lucy and finds himself in situations where his decisions have consequences for everyone.", "Over time, he begins to understand that leadership is not simply about being in charge.", "It is about accepting responsibility for others.", ["h", "Aristotle and courage"], "Aristotle's virtue ethics distinguishes genuine courage from recklessness.", "Courage is not the absence of fear.", "It is the ability to face danger for a worthwhile reason, with appropriate judgment.", "Peter demonstrates this when he accepts the responsibility of protecting his siblings and eventually leads Narnia's forces against the Witch.", "He does not become fearless.", "He learns to act despite uncertainty.", ["h", "Leadership versus ego"], "Peter's early conflict with Edmund also reveals something important.", "He initially treats his authority as the eldest brother as something that should automatically command respect.", "But leadership cannot be sustained through status alone.", "He must demonstrate judgment and responsibility.", "His development is a movement from wanting to be recognised as the leader to learning what leadership actually demands.", ["v9"], ["deep", "Leadership is not about having the authority to make decisions. It is about accepting responsibility for the consequences of those decisions."]]}, {"n": 10, "t": "Lucy and Susan. Is courage always about fighting?", "b": ["Peter and Edmund receive much of the attention during the final battle, but Lucy and Susan represent other forms of courage.", "Lucy consistently demonstrates faith and compassion.", "She believes in Narnia even when others doubt her.", "She trusts Aslan even when the situation looks hopeless.", "Susan is more cautious and practical.", "She questions things, worries about danger and often tries to protect her siblings.", "These differences are valuable because courage does not always look the same.", ["h", "Aristotle and the doctrine of the mean"], "Aristotle's doctrine of the mean suggests that virtue often lies between two extremes.", "Courage, for example, lies between cowardice and recklessness.", "Lucy represents openness and trust, but trust without judgment can become dangerous.", "Susan represents caution, but excessive caution can prevent someone from taking necessary risks.", "The film does not require us to conclude that one temperament is superior.", "Rather, the siblings' different strengths help them respond to different situations.", ["v10"], ["h", "Compassion as courage"], "Lucy also demonstrates that courage can take the form of caring for others.", "Her use of the healing cordial during the battle represents a different kind of contribution from Peter's fighting.", "Not every act of heroism involves defeating an enemy.", "Some acts involve preserving life.", ["deep", "Courage is not always the willingness to fight. Sometimes it is the willingness to trust, protect, heal or stand by what you believe when others disagree."]]}, {"n": 11, "t": "The final battle. Can goodness defeat evil through force?", "b": ["The final battle is the film's physical confrontation between Aslan's forces and the White Witch.", "It raises an important question.", "If the Witch's rule is unjust, is violence justified to remove her?", ["h", "Just war theory"], "The philosophical tradition of just war theory examines when the use of force can be morally justified.", "It generally distinguishes between:", ["ul", ["Jus ad bellum: the justice of going to war.", "Jus in bello: the morality of conduct during war."]], "The Narnians are fighting to end an oppressive regime and restore freedom.", "Their cause has a strong moral justification.", "But that does not mean every possible action during the conflict would automatically be justified.", "The morality of a cause and the morality of how it is pursued are separate questions.", ["v11"], ["h", "The importance of Edmund's role"], "Edmund's destruction of the Witch's wand is especially significant.", "His earlier betrayal helped strengthen the Witch.", "Now he directly contributes to ending her power.", "The same person who once allowed selfishness to guide his decisions now acts courageously for others.", ["h", "Goodness and violence"], "The film does not suggest that goodness always means refusing to fight.", "Sometimes protecting others requires resisting those who use violence to dominate them.", "But the ultimate victory does not come simply from Peter's sword or the army's strength.", "It comes through Aslan's return.", "The story therefore places physical victory within a larger moral framework of sacrifice, justice and restoration.", ["deep", "Refusing to tolerate oppression can be morally necessary, but the goal of resistance should be to restore freedom, not replace one form of domination with another."]]}, {"n": 12, "t": "The ending. Why do the children return to the ordinary world?", "b": ["After the Witch is defeated, the four children are crowned rulers of Narnia.", "They grow into adults and rule for many years.", "Eventually, they discover the lamppost and wardrobe again.", "When they pass through it, they return to the ordinary world as children.", "Only moments have passed in their original world.", "This ending creates a fascinating contrast between chronological time and lived experience.", ["h", "Henri Bergson and lived time"], "Henri Bergson distinguished between clock time and the subjective experience of time.", "Clock time measures duration in equal units.", "But our experience of time is shaped by memory, emotion and experience.", "A few minutes can feel enormous during a frightening event.", "Years can feel compressed when remembered later.", "The Pevensie children experience this distinction dramatically.", "They have lived entire adult lives in Narnia, but return to a world where almost no time has passed.", "Their memories, however, remain.", ["v12"], "They cannot simply forget the people they met, the responsibilities they carried or the experiences that changed them.", ["h", "Growing up and identity"], "The children return physically as children, but they are no longer psychologically identical to the children who entered the wardrobe.", "Peter understands leadership.", "Edmund understands the consequences of selfishness.", "Susan and Lucy have experienced responsibility, danger and loss.", "Their experiences have changed them.", "This resembles the philosophical question of personal identity.", "John Locke argued that memory plays an important role in personal identity because consciousness connects us to our past experiences.", "The children's memories allow them to carry their Narnian experiences into their ordinary lives.", ["h", "Why the return matters"], "Narnia is not simply an escape from reality.", "It is a place where the children discover aspects of themselves that they had not previously understood.", "They return with greater maturity.", ["deep", "Growing up is not necessarily about leaving extraordinary experiences behind. It is about carrying what they taught you into ordinary life."]]}];
+
+/* ---------- render ---------- */
+function rb(bs){let s='';bs.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});return s}
+document.getElementById('intro').innerHTML=`<div class="warn">Spoiler warning: This analysis covers the entire first film, including Aslan's sacrifice and the final battle.</div>`+rb(INTRO);
+document.getElementById('questions').innerHTML=Q1.map(q=>`<article class="q" id="q${q.n}" data-n="${q.n}"><h2><em>Part ${q.n} of ${Q1.length}</em><br>${q.t}</h2>${rb(q.b)}</article>`).join('');
+const drawer=document.getElementById('drawer');
+drawer.innerHTML='<h4>The parts</h4>'+Q1.map(q=>`<a href="#q${q.n}"><span>${String(q.n).padStart(2,'0')}</span>${q.t}</a>`).join('')+`<h4>More</h4><a href="#chars"><span>13</span>The philosophical portrait</a><a href="#sym"><span>14</span>Symbolism</a><a href="#finale"><span>✦</span>Conclusion</a><a href="#fq"><span>?</span>Questions worth thinking about</a>`;
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* hero: a wardrobe that opens on a snowy wood */
+const ws=document.getElementById('wsvg');
+const PINES=[[40,150,22],[78,160,30],[120,146,24],[168,158,32],[212,148,26],[250,160,30]];
+ws.innerHTML=`<defs><linearGradient id="hk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a33"/><stop offset=".7" stop-color="#3a5c85"/><stop offset="1" stop-color="#cfe2f1"/></linearGradient></defs><rect x="28" y="6" width="244" height="238" rx="6" fill="#2b1d14" stroke="#120c08" stroke-width="3"/><rect x="42" y="20" width="216" height="210" fill="url(#hk)"/><circle cx="214" cy="52" r="14" fill="#fff6d8"/>${PINES.map(p=>`<polygon points="${p[0]},${p[1]-p[2]*2} ${p[0]+p[2]*.8},${p[1]} ${p[0]-p[2]*.8},${p[1]}" fill="#dcebf6"/><polygon points="${p[0]},${p[1]-p[2]*1.3} ${p[0]+p[2]*.95},${p[1]+p[2]*.5} ${p[0]-p[2]*.95},${p[1]+p[2]*.5}" fill="#9fc0d8" opacity=".7"/>`).join('')}<rect x="42" y="190" width="216" height="40" fill="#eef5fb"/><circle cx="150" cy="138" r="7" fill="#f0b84a"/><circle cx="150" cy="138" r="18" fill="#f0b84a" opacity=".28"/><g class="dl" style="transform-origin:42px 125px"><rect x="42" y="20" width="108" height="210" fill="#4a3022" stroke="#120c08" stroke-width="2"/><rect x="56" y="36" width="80" height="78" fill="none" stroke="#2b1d14" stroke-width="3"/><rect x="56" y="126" width="80" height="88" fill="none" stroke="#2b1d14" stroke-width="3"/><circle cx="138" cy="126" r="4" fill="#d9b66a"/></g><g class="dr" style="transform-origin:258px 125px"><rect x="150" y="20" width="108" height="210" fill="#4a3022" stroke="#120c08" stroke-width="2"/><rect x="164" y="36" width="80" height="78" fill="none" stroke="#2b1d14" stroke-width="3"/><rect x="164" y="126" width="80" height="88" fill="none" stroke="#2b1d14" stroke-width="3"/><circle cx="162" cy="126" r="4" fill="#d9b66a"/></g>`;
+const dl=ws.querySelector('.dl'),dr=ws.querySelector('.dr'),hint=document.getElementById('hint');let open=false;
+function setDoors(o){open=o;dl.style.transform=o?'scaleX(.07)':'none';dr.style.transform=o?'scaleX(.07)':'none';hint.textContent=o?'tap to close the doors':'tap the doors'}
+document.getElementById('ward').onclick=()=>setDoors(!open);setTimeout(()=>setDoors(true),1800);
+const snow=document.getElementById('snow');
+for(let i=0;i<44;i++){const f=document.createElement('i'),s=2+(i*7)%4;f.style.left=((i*23)%100)+'%';f.style.width=f.style.height=s+'px';f.style.animationDuration=(7+(i*5)%9)+'s';f.style.animationDelay=-((i*3)%11)+'s';snow.appendChild(f)}
+
+/* finale: the thaw */
+const fin=document.getElementById('finale'),pines=document.getElementById('pines');
+const FP=[];for(let i=0;i<14;i++){const x=20+i*42,h=54+((i*29)%34);FP.push([x,h]);pines.insertAdjacentHTML('beforeend',`<polygon points="${x},${228-h} ${x+22},228 ${x-22},228"/><polygon points="${x},${228-h*1.45} ${x+17},${228-h*.45} ${x-17},${228-h*.45}"/>`)}
+const pEls=[...pines.children],skyr=document.getElementById('skyr'),sun=document.getElementById('sun'),gnd=document.getElementById('gnd');
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const SNOWC=[215,230,243],GRN=[58,122,74],GR0=[233,241,248],GR1=[96,150,84];
+
+/* progress: footprints in the snow */
+const pf=document.getElementById('pf'),pm=document.getElementById('pm'),pn=document.getElementById('pn');
+function onScroll(){const hh=document.documentElement,max=hh.scrollHeight-hh.clientHeight,sp=max>0?hh.scrollTop/max:0;
+pf.style.width=(sp*100)+'%';pm.style.left=(sp*100)+'%';pn.textContent=Math.round(sp*100)+'%';
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.8));
+skyr.setAttribute('opacity',cl(w*1.8-.1).toFixed(2));sun.setAttribute('opacity',cl(w*2-.5).toFixed(2));
+const c=mix(SNOWC,GRN,cl(w*1.7-.3));pEls.forEach(p=>p.setAttribute('fill',`rgb(${c})`));
+const g=mix(GR0,GR1,cl(w*1.5-.4));gnd.setAttribute('fill',`rgb(${g})`)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

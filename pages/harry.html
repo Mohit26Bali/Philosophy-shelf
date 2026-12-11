@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harry Potter — The Philosophy of Choice, Death, Power, Love and What Makes Us Human</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0d1c;--card:#12162b;--ink:#e3e1ec;--candle:#f2b94b;--silver:#a9d4ee;--plum:#8d6fb5;--muted:#8f93ad;--line:#272c4a;--c:#f2b94b;
+--head:'Fraunces',Georgia,serif;--serif:'Lora',Georgia,serif;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:18.5px;line-height:1.72;-webkit-font-smoothing:antialiased;background:var(--bg)}
+.pg{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:#1a1f3a}
+.pf{height:4px;width:0;background:linear-gradient(90deg,#f2b94b,#f7d68a 55%,#a9d4ee);background-size:100vw 100%;background-repeat:no-repeat}
+.pg b{position:absolute;top:-4px;left:0;width:12px;height:16px;margin-left:-6px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:var(--c);box-shadow:0 0 12px 4px var(--c);animation:fk 1.4s ease-in-out infinite}
+@keyframes fk{0%,100%{transform:scale(1,1)}30%{transform:scale(.88,1.12) rotate(-4deg)}60%{transform:scale(1.06,.94) rotate(3deg)}}
+.bar{position:fixed;top:4px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(11,13,28,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font:700 15px var(--head);letter-spacing:.02em}
+.bar button{background:transparent;color:var(--candle);border:1px solid var(--candle);border-radius:3px;padding:5px 16px;font:500 13px var(--mono);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#0f1226;border-left:1px solid var(--candle);z-index:70;transform:translateX(100%);transition:transform .3s;padding:90px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:4px;font-size:16px;line-height:1.35}
+.drawer a:hover{background:rgba(242,185,75,.12);color:var(--ink)}
+.drawer a span{font:500 12px var(--mono);color:var(--candle);margin-right:8px}
+.drawer h4{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:100px 20px 44px;background:radial-gradient(ellipse at 50% 25%,#1d2347 0,#0b0d1c 72%)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#dfe6ff;opacity:.5;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1}}
+.cds{position:absolute;inset:0 0 40% 0}
+.cd{position:absolute;width:14px;cursor:pointer;animation:fl 7s ease-in-out infinite}
+.cd .w{width:14px;height:34px;background:linear-gradient(90deg,#d9cfb5,#fff4d6 50%,#cdbf9c);border-radius:2px}
+.cd .f{position:absolute;left:50%;top:-18px;width:10px;height:18px;margin-left:-5px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff3c0,#f2b94b 55%,rgba(242,185,75,0));box-shadow:0 0 22px 8px rgba(242,185,75,.4);animation:fk 1.3s ease-in-out infinite;transition:opacity .5s}
+.cd.out .f{opacity:0}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.hint{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.lt{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#1a1204;background:var(--candle);padding:3px 12px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,12vw,78px);line-height:1.03;margin:14px 0 8px;animation:rs 1.8s ease-out both}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(17px,4.5vw,23px)/1.4 var(--serif);color:#b9bdd6;animation:rs 1.8s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-left:6px solid var(--candle);background:rgba(18,22,43,.92);font:600 clamp(17px,4.2vw,21px)/1.5 var(--serif);max-width:680px;animation:rs 1.8s .8s ease-out both}
+.cq b{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--candle);margin-bottom:4px}
+.scroll{margin-top:14px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--candle);padding:28px 24px}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{padding:10px 16px;border:1px dashed #d96b6b;background:rgba(217,107,107,.08);font-size:16px;margin:0 0 18px!important}
+.warn b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#e58a8a;margin-right:6px}
+.big{font-family:var(--head);font-weight:600;font-size:clamp(19px,4.6vw,24px);line-height:1.4;color:var(--silver);border-left:4px solid var(--candle);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--silver);padding:30px 24px;position:relative;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:120px;font-weight:700;color:var(--candle);opacity:.07;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0 0 20px}
+.q h2 em{display:inline-block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#1a1204;background:var(--candle);padding:2px 10px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:20px;margin:26px 0 10px;color:var(--candle)}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(169,212,238,.09);border:1px solid rgba(169,212,238,.5);font-style:italic;font-size:19.5px;line-height:1.55}
+.deep b{display:block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--silver);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#070918;color:#e3e1ec;padding:14px;border:1px solid var(--line)}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#bfc3da;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:400 9.5px var(--mono);fill:#8f93ad;text-anchor:middle}
+.vt3{font:400 10px var(--mono);fill:#8f93ad}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#bfc3da;border:1px solid rgba(255,255,255,.25);padding:6px;font:500 11.5px var(--mono);cursor:pointer}
+.tabs button.on{background:var(--candle);color:#1a1204;border-color:var(--candle)}
+.tb .A,.tb .B,.tb .C{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B,.tb[data-m="C"] .C{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--candle);border:1px solid var(--candle);padding:10px;font:500 13px var(--mono);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--candle);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8f93ad}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,5.4vw,30px);margin:0 0 12px;line-height:1.2}
+.sec h2 em{font:500 11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--candle);margin-right:8px}
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:16px;min-width:480px}
+th{background:#070918;color:var(--candle);text-align:left;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(242,185,75,.07)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 330px;overflow:hidden;--lw:0;color:#eceaf5;
+background:linear-gradient(180deg,rgba(11,13,28,0) 0,#0b0d1c 140px,#12163a 55%,#1b2347 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.orb{position:absolute;left:50%;bottom:-60px;width:420px;height:420px;margin-left:-210px;border-radius:50%;background:radial-gradient(circle,rgba(220,240,255,.95) 0,rgba(169,212,238,.45) 30%,rgba(169,212,238,0) 70%);opacity:calc(var(--lw)*.9);transform:scale(calc(.4 + var(--lw)*.6))}
+.gather{position:absolute;left:50%;bottom:120px;width:0;height:0}
+.gather i{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:#dff1ff;box-shadow:0 0 8px 2px rgba(169,212,238,.7)}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,32px);margin:0 0 20px;line-height:1.25;color:#cfe8fb}
+.finale p{margin:0 0 15px;font-size:19.5px}
+.finale .hl{font-family:var(--head);font-weight:600;font-size:22px;line-height:1.45;color:#f2f8ff;border-left:4px solid rgba(169,212,238,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--silver);text-shadow:0 0 20px rgba(169,212,238,.6)}
+.after{background:linear-gradient(180deg,#1b2347 0,#0b0d1c 360px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,5.4vw,30px);margin:10px 0 12px;line-height:1.2;color:#cfe8fb}
+.fc{margin:10px 0;border:1px solid var(--line);background:var(--card)}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:600 17px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:500 20px var(--mono);font-style:normal;color:var(--candle);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:320px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px;border:1px solid rgba(242,185,75,.5);border-left:6px solid var(--candle);background:rgba(242,185,75,.06)}
+.note b.t{display:block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--candle);margin-bottom:8px}
+.note p{margin:0 0 12px}.note p:last-child{margin-bottom:0}
+.note ul{margin:0 0 12px;padding-left:20px}.note li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:18px}.q{padding:26px 16px 26px 18px}.q::after{font-size:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><div class="pf" id="pf"></div><b id="pm"></b></div>
+<div class="bar"><div class="brand">Harry Potter</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<div class="stars" id="stars" aria-hidden="true"></div>
+<div class="cds" id="cds"></div>
+<div class="in">
+<div class="hint">tap a candle</div>
+<span class="lt">A philosophical reading guide</span>
+<h1>Harry Potter</h1>
+<span class="sub">The Philosophy of Choice, Death, Power, Love and What Makes Us Human</span>
+<div class="cq"><b>Central philosophical question</b>Are we defined by our abilities, our circumstances and our past, or by the choices we make when confronted with the possibility of becoming something else?</div>
+<div class="scroll">↓ follow the flame</div>
+</div>
+</header>
+
+<main>
+<section class="card">
+<p class="warn"><b>Spoiler warning:</b>This analysis covers all eight Harry Potter films, including the revelations surrounding Snape, Dumbledore, Voldemort and the final battle.</p>
+<p>There is something extraordinary about Harry Potter.</p>
+<p>On the surface, it is a story about a young wizard discovering a hidden magical world, attending Hogwarts and eventually confronting the most dangerous dark wizard of his time.</p>
+<p>But beneath the magic lies a much more complicated philosophical narrative.</p>
+<p>It is a story about a boy who grows up without love and discovers that love is perhaps the most important thing he possesses. It is about a man who fears death so deeply that he destroys his own humanity trying to escape it. It is about a brilliant wizard whose greatest mistake was believing that he could control the future by controlling other people.</p>
+<p>And, most importantly, it is about the choices people make when life gives them reasons to become something terrible.</p>
+<p>Harry and Voldemort share several characteristics. Both are orphans. Both possess unusual magical abilities. Both experience isolation, loss and a complicated relationship with their identities.</p>
+<p>Yet their lives move in opposite directions.</p>
+<div class="big">Why?</div>
+<p>The answer is not simply that Harry is good and Voldemort is evil.</p>
+<p>The deeper answer concerns how they respond to suffering, how they understand power and whether they recognise the humanity of others.</p>
+<p>Let's explore the philosophy behind the entire series.</p>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="sym">
+<h2><em>16</em>Symbolism throughout Harry Potter</h2>
+<p>Several recurring objects and images carry philosophical significance beyond their role in the plot.</p>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Deeper meaning</th></tr></thead>
+<tbody>
+<tr><td>Hogwarts</td><td>Belonging, intellectual discovery and the possibility of finding a family beyond one's origins.</td></tr>
+<tr><td>The Sorting Hat</td><td>Identity, personal choice and the danger of reducing people to categories.</td></tr>
+<tr><td>The Mirror of Erised</td><td>Desire, longing and the danger of becoming trapped in an idealised version of what we lack.</td></tr>
+<tr><td>The Patronus</td><td>Hope, emotional resilience and the ability to find light amid darkness.</td></tr>
+<tr><td>The Horcruxes</td><td>The destruction of one's humanity through the obsessive pursuit of immortality.</td></tr>
+<tr><td>The Deathly Hallows</td><td>Three different responses to mortality: domination, denial and acceptance.</td></tr>
+<tr><td>The Elder Wand</td><td>The illusion that power and possession guarantee superiority.</td></tr>
+<tr><td>The Resurrection Stone</td><td>Grief, memory and the impossibility of reversing death.</td></tr>
+<tr><td>The Invisibility Cloak</td><td>Acceptance of mortality and the possibility of living without constantly seeking control.</td></tr>
+<tr><td>The lightning scar</td><td>The lasting consequences of violence and the connection between past and present.</td></tr>
+<tr><td>The phoenix</td><td>Renewal, resilience and the possibility of rising after destruction.</td></tr>
+<tr><td>The final King's Cross scene</td><td>The confrontation between life, death, choice and the acceptance of one's mortality.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="port">
+<h2><em>17</em>The philosophical portrait of the major characters</h2>
+<div class="tw"><table>
+<thead><tr><th>Character</th><th>Central philosophical theme</th></tr></thead>
+<tbody>
+<tr><td>Harry Potter</td><td>Choice, sacrifice, love and moral responsibility.</td></tr>
+<tr><td>Lord Voldemort</td><td>Fear of death, domination and the destruction of humanity through power.</td></tr>
+<tr><td>Albus Dumbledore</td><td>Ambition, moral responsibility and the dangers of paternalism.</td></tr>
+<tr><td>Severus Snape</td><td>Love, resentment, guilt and morally complicated redemption.</td></tr>
+<tr><td>Hermione Granger</td><td>Knowledge, rationality, justice and intellectual courage.</td></tr>
+<tr><td>Ron Weasley</td><td>Loyalty, insecurity, friendship and personal growth.</td></tr>
+<tr><td>Neville Longbottom</td><td>Courage, self-belief and the rejection of predetermined greatness.</td></tr>
+<tr><td>Sirius Black</td><td>Freedom, injustice, identity and the consequences of lost years.</td></tr>
+<tr><td>Remus Lupin</td><td>Social prejudice, self-worth and the struggle to accept oneself.</td></tr>
+<tr><td>Draco Malfoy</td><td>Inherited prejudice, moral cowardice and the possibility of choosing differently.</td></tr>
+<tr><td>Bellatrix Lestrange</td><td>Fanaticism, obsession and the surrender of individual judgment.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="orb" aria-hidden="true"></div>
+<div class="gather" id="gather" aria-hidden="true"></div>
+<div class="fin-in">
+<h2>Conclusion. We are defined by what we choose to become</h2>
+<p>Harry Potter begins with a boy who knows almost nothing about his identity.</p>
+<p>He grows up believing that he is unwanted, insignificant and unimportant.</p>
+<p>Then he discovers that he belongs to an extraordinary world.</p>
+<p>But the most important discovery is not that he is a wizard, that he possesses unusual abilities or that a prophecy connects him to Voldemort.</p>
+<p>It is that his life does not have to follow the path that others have imagined for him.</p>
+<p>He could have become bitter because of his childhood. He could have used his abilities to dominate others. He could have allowed his connection to Voldemort to define him.</p>
+<p>But he chooses differently.</p>
+<p>And this brings us back to the central contrast between Harry and Voldemort.</p>
+<p>Voldemort spends his entire life trying to escape the limitations of being human.</p>
+<p>He refuses to accept death, vulnerability, love and the possibility of losing control.</p>
+<p>Harry gradually accepts all of these things.</p>
+<p>He understands that loving someone means accepting the possibility of losing them. That being powerful does not give you the right to dominate others. That death is not something you can always defeat. And that your past does not have to determine your future.</p>
+<p>There is a profound irony here.</p>
+<p>Voldemort possesses almost everything he believes will make him superior. He has extraordinary magical abilities, followers, forbidden knowledge and a degree of power that few wizards could imagine.</p>
+<p>Yet he cannot understand the things that give human existence its meaning.</p>
+<p>Harry, meanwhile, repeatedly loses the things he wants to protect.</p>
+<p>But he never loses his capacity to care.</p>
+<p>And perhaps that is the most important difference between them.</p>
+<div class="hl">Voldemort wants to live forever because he is afraid of losing himself. Harry is willing to die because he has learned that life is about more than preserving himself.</div>
+<p>The series ultimately suggests that a meaningful life is not measured by how much power we accumulate, how long we survive or how extraordinary our abilities are.</p>
+<p>It is measured, at least partly, by how we treat others, what we stand for and what we are willing to do when our values are tested.</p>
+<p>The most powerful magic in Harry Potter is therefore not the Elder Wand, the Horcruxes or even the magic of the Deathly Hallows.</p>
+<div class="hl">It is the ability to choose compassion in a world that repeatedly gives us reasons to choose hatred.</div>
+<p>And that is why Harry defeats Voldemort in a way that goes beyond magical ability.</p>
+<div class="hl">He refuses to become him.</div>
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>Questions worth thinking about</h2>
+<p>These are the questions I think deserve the most attention after watching the series.</p>
+<div class="fc"><button><span>Choice versus destiny</span><i>+</i></button><div class="a">If our past shapes our personality so deeply, how much freedom do we genuinely have to become different people?</div></div>
+<div class="fc"><button><span>Voldemort and death</span><i>+</i></button><div class="a">Is the fear of death natural, or does the refusal to accept it prevent us from truly living?</div></div>
+<div class="fc"><button><span>Snape and redemption</span><i>+</i></button><div class="a">Can someone be considered a good person if their greatest act of love coexists with years of cruelty?</div></div>
+<div class="fc"><button><span>Dumbledore and manipulation</span><i>+</i></button><div class="a">Is it morally acceptable to deceive someone if you believe you are protecting them?</div></div>
+<div class="fc"><button><span>Power</span><i>+</i></button><div class="a">Would most people remain morally good if they possessed enough power to avoid every consequence?</div></div>
+<div class="fc"><button><span>Love</span><i>+</i></button><div class="a">Is love meaningful because it makes us stronger, or because it gives us something worth sacrificing for?</div></div>
+<div class="fc"><button><span>Prejudice</span><i>+</i></button><div class="a">Can a society genuinely defeat hatred if its institutions continue to reproduce inequality?</div></div>
+<div class="fc"><button><span>Neville</span><i>+</i></button><div class="a">Does greatness come from being chosen, or from choosing to act when everyone else is afraid?</div></div>
+<div class="fc"><button><span>Death</span><i>+</i></button><div class="a">Would immortality actually make human life better, or would it destroy the urgency that gives life meaning?</div></div>
+<div class="fc"><button><span>Identity</span><i>+</i></button><div class="a">If Harry and Voldemort had experienced identical childhoods, would they necessarily have become the same people?</div></div>
+<div class="note"><b class="t">My final takeaway</b>
+<p>There is one idea that connects almost every major character in Harry Potter:</p>
+<ul>
+<li>Voldemort is controlled by his fear of death.</li>
+<li>Snape is haunted by his attachment to the past.</li>
+<li>Dumbledore is burdened by his ambition and guilt.</li>
+<li>Sirius struggles with the life that was taken from him.</li>
+<li>Neville struggles with the person he believes he cannot become.</li>
+<li>Harry struggles with the future others have chosen for him.</li>
+</ul>
+<p>Each character is, in some way, confronted by something they cannot change.</p>
+<p>What distinguishes them is what they do next.</p>
+<p>We cannot always choose what happens to us. But we must take responsibility for what we choose to become because of it.</p>
+<p>That is, ultimately, the philosophy of Harry Potter.</p></div>
+</div>
+</section>
+<footer>HARRY POTTER · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const CA='#f2b94b',SV='#a9d4ee',PL='#8d6fb5',MU='#8f93ad';
+const S={},B={},V={};
+
+/* 1 two paths */
+V.v1=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Harry</button><button data-m="B">Voldemort</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M30 60C100 60 150 30 262 30" fill="none" stroke="${CA}" stroke-width="2.5"/><circle cx="30" cy="60" r="7" fill="${SV}"/><circle cx="262" cy="30" r="8" fill="${CA}"/><circle cx="262" cy="30" r="20" fill="${CA}" opacity=".2"/></svg><small>Harry does not have an easy life, but he refuses to let his suffering become an excuse for cruelty.</small></div><div class="B"><svg viewBox="0 0 300 120"><path d="M30 60C100 60 150 90 262 90" fill="none" stroke="${PL}" stroke-width="2.5"/><circle cx="30" cy="60" r="7" fill="${SV}"/><circle cx="262" cy="90" r="8" fill="${PL}"/><circle cx="262" cy="90" r="20" fill="${PL}" opacity=".2"/></svg><small>He treats his circumstances as reasons why he should dominate others.</small></div></div></div>`;
+
+/* 1b hat */
+V.v1b=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="85" cy="56" r="34" fill="none" stroke="${PL}" stroke-width="1.5"/><circle cx="215" cy="56" r="34" fill="none" stroke="${CA}" stroke-width="1.5"/><g fill="${PL}" opacity=".6"><circle cx="70" cy="44" r="3"/><circle cx="98" cy="42" r="3"/><circle cx="78" cy="74" r="3"/></g><text class="vt2" x="85" y="108">Slytherin</text><text class="vt2" x="215" y="108">Gryffindor</text><circle class="hd" cx="85" cy="58" r="8" fill="${SV}"/></svg><button class="btn" data-b="v1b" data-t="Let him choose|Back">Let him choose</button><small class="cp"></small></div>`;
+B.v1b=(on,r)=>{const d=$(r,'.hd');d.style.transition='all 1.4s';A(d,{cx:on?215:85});cp(r,on?'Harry\'s decision reveals something about the person he wants to become.':'Harry\'s experience demonstrates that identity cannot be reduced to a collection of traits.')};
+
+/* 2 ring pulls away */
+V.v2=`<div class="viz"><svg viewBox="0 0 300 120"><g class="rg" fill="${SV}">${Array.from({length:12},(_,i)=>`<circle r="5" cx="150" cy="60"/>`).join('')}</g><circle cx="150" cy="60" r="9" fill="${CA}"/><circle cx="150" cy="60" r="20" fill="${CA}" opacity=".15"/></svg><input type="range" class="rng" data-s="v2" value="0"><div class="lab"><span>others near</span><span>more power, more distance</span></div><small class="cp"></small></div>`;
+S.v2=(t,r)=>{r.querySelectorAll('.rg circle').forEach((c,i)=>{const a=i/12*6.283,rx=30+t*108,ry=18+t*38;A(c,{cx:150+Math.cos(a)*rx,cy:60+Math.sin(a)*ry,opacity:1-t*.65})});cp(r,t<.5?'He cannot trust anyone.':'He has achieved extraordinary magical power, but he has lost the ability to experience ordinary human connection.')};
+
+/* 2b soul */
+V.v2b=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="mn" cx="150" cy="60" r="30" fill="${CA}"/><g class="fr" fill="${PL}">${Array.from({length:6},()=>`<circle cx="150" cy="60" r="7" opacity="0"/>`).join('')}</g></svg><button class="btn" data-b="v2b" data-t="Divide the soul|Back">Divide the soul</button><small class="cp"></small></div>`;
+B.v2b=(on,r)=>{const E=[[60,30],[100,95],[210,28],[246,80],[40,84],[270,50]];const m=$(r,'.mn');m.style.transition='all 1.2s';A(m,{r:on?13:30,opacity:on?.55:1});r.querySelectorAll('.fr circle').forEach((c,i)=>{c.style.transition='all 1.2s';A(c,{cx:on?E[i][0]:150,cy:on?E[i][1]:60,opacity:on?1:0})});cp(r,on?'He creates Horcruxes, divides his soul and commits increasingly terrible acts to preserve his existence.':'But his pursuit of immortality destroys the very qualities that make existence meaningful.')};
+
+/* 3 three gifts */
+V.v3=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Wand</button><button data-m="B">Stone</button><button data-m="C">Cloak</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M60 92L240 40" stroke="${CA}" stroke-width="5" stroke-linecap="round"/><circle cx="244" cy="39" r="16" fill="${CA}" opacity=".25"/></svg><small>The wand represents the belief that power can overcome every limitation.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="20" fill="none" stroke="${SV}" stroke-width="2.5"/><circle cx="150" cy="60" r="34" fill="none" stroke="${SV}" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/><circle cx="150" cy="60" r="48" fill="none" stroke="${SV}" stroke-width="1" stroke-dasharray="3 7" opacity=".3"/></svg><small>The stone represents the desire to reverse irreversible loss.</small></div><div class="C"><svg viewBox="0 0 300 120"><path d="M122 24Q150 12 178 24L204 100Q150 110 96 100Z" fill="${PL}" opacity=".45" stroke="${PL}" stroke-width="1.5"/><path d="M96 100Q150 110 204 100" fill="none" stroke="${SV}" stroke-width="1.5" stroke-dasharray="3 5"/></svg><small>He accepts that his life has limits.</small></div></div></div>`;
+
+/* 4 wall */
+V.v4=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="wl" cx="80" cy="60" r="30" fill="none" stroke="${PL}" stroke-width="2.5"/><circle cx="80" cy="60" r="8" fill="${CA}"/><g class="ot" fill="${SV}">${[0,1,2,3].map(()=>`<circle r="6" cx="240" cy="60" opacity=".35"/>`).join('')}</g></svg><button class="btn" data-b="v4" data-t="Lower the wall|Raise it again">Lower the wall</button><small class="cp"></small></div>`;
+B.v4=(on,r)=>{const Of=[[225,26],[248,56],[226,88],[262,104]],On=[[128,28],[142,60],[128,92],[112,60]];A($(r,'.wl'),{opacity:on?.12:1,'stroke-dasharray':on?'4 6':'none'});r.querySelectorAll('.ot circle').forEach((c,i)=>{c.style.transition='all 1.3s';const p=on?On[i]:Of[i];A(c,{cx:p[0],cy:p[1],opacity:on?1:.35})});cp(r,on?'He allows himself to care about people, knowing that caring makes him vulnerable to loss.':'Voldemort considers vulnerability a weakness.')};
+
+/* 5 unseen */
+V.v5=`<div class="viz"><svg viewBox="0 0 300 120"><g class="ey"><circle cx="150" cy="20" r="11" fill="none" stroke="${SV}" stroke-width="1.5"/><circle cx="150" cy="20" r="4" fill="${SV}"/></g><path class="ry" d="M150 34V84" stroke="${SV}" stroke-width="1.5" stroke-dasharray="3 4"/><circle class="dt" cx="150" cy="98" r="9" fill="${CA}"/></svg><input type="range" class="rng" data-s="v5" value="0"><div class="lab"><span>seen</span><span>unseen</span></div><small class="cp"></small></div>`;
+S.v5=(t,r)=>{A($(r,'.ey'),{opacity:1-t});A($(r,'.ry'),{opacity:1-t});A($(r,'.dt'),{opacity:1-t*.7});cp(r,t<.5?'Would someone remain just if they could commit any wrongdoing without consequences?':'He does not simply want to be powerful. He wants to exist beyond accountability.')};
+
+/* 6 two ledgers */
+V.v6=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M30 98H270" stroke="${MU}" opacity=".5"/><rect class="lf" x="80" y="62" width="50" height="36" fill="${CA}"/><rect x="170" y="48" width="50" height="50" fill="${PL}"/><text class="vt2" x="105" y="113">courage, loyalty</text><text class="vt2" x="195" y="113">cruelty</text></svg><button class="btn" data-b="v6" data-t="Add the sacrifices|Back">Add the sacrifices</button><small class="cp"></small></div>`;
+B.v6=(on,r)=>{const l=$(r,'.lf');l.style.transition='all 1.2s';A(l,{y:on?20:62,height:on?78:36});cp(r,on?'His suffering and sacrifices do not erase those actions.':'Snape can be courageous and loyal in one part of his life while being vindictive and abusive in another.')};
+
+/* 7 knows vs told */
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><text class="vt3" x="30" y="26">what he knows</text><rect x="30" y="32" width="240" height="12" fill="${CA}"/><text class="vt3" x="30" y="72">what Harry is told</text><rect class="td" x="30" y="78" width="30" height="12" fill="${SV}"/></svg><input type="range" class="rng" data-s="v7" value="0"><div class="lab"><span>early</span><span>late</span></div><small class="cp"></small></div>`;
+S.v7=(t,r)=>{A($(r,'.td'),{width:20+t*220});cp(r,t<.6?'Yet he delays revealing the complete truth.':'Even when the outcome is desirable, individuals deserve respect as autonomous beings capable of making informed decisions.')};
+
+/* 8 categories / character */
+V.v8=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Categories</button><button data-m="B">Character</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><g fill="none" stroke="${MU}" stroke-width="1.5"><rect x="26" y="26" width="76" height="68"/><rect x="112" y="26" width="76" height="68"/><rect x="198" y="26" width="76" height="68"/></g><g fill="${MU}">${[0,1,2].map(b=>[[0,0],[1,0],[0,1],[1,1],[.5,.5]].map(p=>`<circle cx="${42+b*86+p[0]*44}" cy="${44+p[1]*34}" r="5"/>`).join('')).join('')}</g></svg><small>The Death Eaters violate this principle by reducing individuals to categories.</small></div><div class="B"><svg viewBox="0 0 300 120"><g>${[[40,40,SV,9],[88,78,CA,6],[130,32,PL,7],[170,86,SV,10],[206,48,CA,8],[244,80,PL,6],[262,36,SV,5],[60,96,CA,5],[148,60,PL,4]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[3]}" fill="${p[2]}"/>`).join('')}</g></svg><small>A person's worth should not be determined by their usefulness, social position, ancestry or abilities.</small></div></div></div>`;
+
+/* 9 together */
+V.v9=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="gl" cx="150" cy="64" r="16" fill="${SV}" opacity=".12"/><g class="ln" stroke="${SV}" stroke-width="1.5" opacity="0"><path class="l1" d="M50 90L150 30"/><path class="l2" d="M150 30L250 90"/><path class="l3" d="M50 90L250 90"/></g><circle class="d1" cx="50" cy="90" r="8" fill="${CA}"/><circle class="d2" cx="150" cy="30" r="8" fill="${CA}"/><circle class="d3" cx="250" cy="90" r="8" fill="${CA}"/></svg><input type="range" class="rng" data-s="v9" value="0"><div class="lab"><span>alone</span><span>together</span></div><small class="cp"></small></div>`;
+S.v9=(t,r)=>{const L=(a,b)=>a+(b-a)*t;const p=[[L(50,118),L(90,80)],[150,L(30,46)],[L(250,182),L(90,80)]];['.d1','.d2','.d3'].forEach((s,i)=>A($(r,s),{cx:p[i][0],cy:p[i][1]}));A($(r,'.l1'),{d:`M${p[0][0]} ${p[0][1]}L${p[1][0]} ${p[1][1]}`});A($(r,'.l2'),{d:`M${p[1][0]} ${p[1][1]}L${p[2][0]} ${p[2][1]}`});A($(r,'.l3'),{d:`M${p[0][0]} ${p[0][1]}L${p[2][0]} ${p[2][1]}`});A($(r,'.ln'),{opacity:t});A($(r,'.gl'),{r:16+t*58,opacity:.1+t*.22});cp(r,t<.5?'He cannot succeed alone.':'Harry may be the person who confronts Voldemort, but countless people make that confrontation possible.')};
+
+/* 10 fear and action */
+V.v10=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M50 60H250" stroke="${MU}" stroke-dasharray="3 6" opacity=".6"/><circle class="fr" cx="50" cy="60" r="20" fill="none" stroke="${PL}" stroke-width="2" stroke-dasharray="4 4"/><circle class="dt" cx="50" cy="60" r="8" fill="${CA}"/></svg><input type="range" class="rng" data-s="v10" value="0"><div class="lab"><span>afraid</span><span>acting anyway</span></div><small class="cp"></small></div>`;
+S.v10=(t,r)=>{const x=50+t*200;A($(r,'.dt'),{cx:x});A($(r,'.fr'),{cx:x});cp(r,t<.5?'Courage is not the absence of fear.':'It is the ability to act appropriately despite fear.')};
+
+/* 11 light given */
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="hl2" cx="150" cy="60" r="32" fill="${CA}" opacity=".25"/><circle class="cn" cx="150" cy="60" r="11" fill="${CA}"/><g class="rg" fill="${SV}">${Array.from({length:8},(_,i)=>`<circle cx="${150+Math.cos(i/8*6.283)*72}" cy="${60+Math.sin(i/8*6.283)*40}" r="5" opacity=".3"/>`).join('')}</g></svg><button class="btn" data-b="v11" data-t="Choose to protect|Back">Choose to protect</button><small class="cp"></small></div>`;
+B.v11=(on,r)=>{A($(r,'.hl2'),{opacity:on?.04:.25});A($(r,'.cn'),{opacity:on?.5:1});r.querySelectorAll('.rg circle').forEach(c=>{c.style.transition='all 1.2s';A(c,{opacity:on?1:.3})});cp(r,on?'He chooses to protect people even when doing so offers him no personal advantage.':'Voldemort treats people as expendable resources.')};
+
+/* 12 having / being */
+V.v12=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Having</button><button data-m="B">Being</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="44" fill="none" stroke="${CA}" stroke-width="3"/><g fill="${CA}">${[[130,50],[160,44],[170,70],[140,76],[152,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</g></svg><small>The having mode, which centres on possession, control and ownership.</small></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="12" fill="${SV}"/><g stroke="${SV}" stroke-width="1.2" opacity=".6">${[[50,30],[70,96],[250,28],[236,94],[150,12],[150,110]].map(p=>`<path d="M150 60L${p[0]} ${p[1]}"/>`).join('')}</g><g fill="${SV}">${[[50,30],[70,96],[250,28],[236,94],[150,12],[150,110]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join('')}</g></svg><small>The being mode, which centres on experience, relationships, growth and meaningful activity.</small></div></div></div>`;
+
+/* 13 procedure */
+V.v13=`<div class="viz"><svg viewBox="0 0 300 120"><g class="sh">${Array.from({length:18},(_,i)=>`<rect x="${32+(i%9)*29}" y="${34+Math.floor(i/9)*38}" width="16" height="16" rx="8" fill="${SV}"/>`).join('')}</g></svg><input type="range" class="rng" data-s="v13" value="0"><div class="lab"><span>people</span><span>procedure</span></div><small class="cp"></small></div>`;
+S.v13=(t,r)=>{r.querySelectorAll('.sh rect').forEach(e=>{A(e,{rx:8*(1-t),fill:t<.5?SV:MU})});cp(r,t<.5?'A person might tell themselves: I am simply doing my job.':'These explanations do not automatically remove moral responsibility.')};
+
+/* 14 carry */
+V.v14=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M20 60H280" stroke="${MU}" stroke-dasharray="3 6" opacity=".5"/><g class="ls" fill="${SV}">${[0,1,2].map(()=>`<circle r="6" cx="40" cy="60" opacity=".3"/>`).join('')}</g><circle class="wk" cx="210" cy="60" r="9" fill="${CA}"/></svg><button class="btn" data-b="v14" data-t="Carry them forward|Back">Carry them forward</button><small class="cp"></small></div>`;
+B.v14=(on,r)=>{const Of=[40,70,100],On=[150,170,190];r.querySelectorAll('.ls circle').forEach((c,i)=>{c.style.transition='all 1.4s';A(c,{cx:on?On[i]:Of[i],opacity:on?.95:.3})});cp(r,on?'Harry eventually chooses acceptance without forgetting.':'Remembering someone does not necessarily mean refusing to accept their death.')};
+
+/* 15 diverge */
+V.v15=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M30 60H100" stroke="${SV}" stroke-width="2.5"/><path class="up" d="M100 60C150 60 200 60 270 60" fill="none" stroke="${CA}" stroke-width="2.5"/><path class="dn" d="M100 60C150 60 200 60 270 60" fill="none" stroke="${PL}" stroke-width="2.5"/><circle cx="30" cy="60" r="7" fill="${SV}"/><circle class="e1" cx="270" cy="60" r="7" fill="${CA}"/><circle class="e2" cx="270" cy="60" r="7" fill="${PL}"/></svg><input type="range" class="rng" data-s="v15" value="0"><div class="lab"><span>the same beginning</span><span>the response</span></div><small class="cp"></small></div>`;
+S.v15=(t,r)=>{const d=t*40;A($(r,'.up'),{d:`M100 60C150 60 200 ${60-d} 270 ${60-d}`});A($(r,'.dn'),{d:`M100 60C150 60 200 ${60+d} 270 ${60+d}`});A($(r,'.e1'),{cy:60-d});A($(r,'.e2'),{cy:60+d});cp(r,t<.3?'Harry and Voldemort have more in common than either would like to admit.':'The difference is how he responds.')};
+
+/* ---------- content ---------- */
+const Q=[
+{t:`Choice versus destiny. Are we born with a fixed identity?`,b:[
+`One of the most important moments in the series occurs when Harry discovers his connection to Voldemort.`,
+`He learns that he can speak Parseltongue, possesses a connection to Voldemort's mind and carries a part of Voldemort's soul.`,
+`Naturally, he begins questioning his identity.`,
+`If he shares so much with Voldemort, does that mean he is destined to become like him?`,
+`Dumbledore offers one of the most important philosophical statements in the entire series:`,
+['big',`"It is our choices, Harry, that show what we truly are, far more than our abilities."`],
+`This is not merely an inspirational statement. It is the philosophical foundation of Harry's character.`,
+['h',`Jean-Paul Sartre and existentialism`],
+`Sartre argues that human beings are not born with a completely predetermined essence.`,
+`We exist first, encounter the world and gradually define ourselves through our actions.`,
+`He distinguishes between two important aspects of existence:`,
+['ul',[`Facticity: The circumstances we did not choose. Our past, environment, limitations and experiences.`,`Transcendence: Our ability to move beyond those circumstances through decisions and actions.`]],
+`Harry's childhood, his parents' deaths and his connection to Voldemort are part of his facticity.`,
+`He did not choose any of them.`,
+`But he can decide what kind of person he becomes.`,
+`Voldemort, meanwhile, repeatedly uses his past and perceived superiority to justify his decisions. He treats his circumstances as reasons why he should dominate others.`,
+`Harry does not have an easy life, but he refuses to let his suffering become an excuse for cruelty.`,
+['v1'],
+['h',`The Sorting Hat as a philosophical symbol`],
+`The Sorting Hat is particularly interesting because it appears to classify students according to their characteristics.`,
+`But Harry's experience demonstrates that identity cannot be reduced to a collection of traits.`,
+`He possesses characteristics associated with Slytherin, yet he chooses Gryffindor.`,
+`The important point is not that Gryffindor is morally superior to Slytherin. It is that Harry's decision reveals something about the person he wants to become.`,
+['v1b'],
+['deep',`Your circumstances may explain where you begin, but they do not automatically determine where you end up.`]]},
+
+{t:`Voldemort. The tragedy of a man who was terrified of being human`,b:[
+`Voldemort is often described as someone who simply desires power.`,
+`But power is not his deepest motivation.`,
+`His greatest fear is death.`,
+`Tom Riddle grows up in an orphanage without experiencing the affection and security that most children need. He discovers his magical abilities and gradually develops an intense desire to distinguish himself from ordinary people.`,
+`He begins to associate vulnerability with weakness.`,
+`Death represents the ultimate vulnerability because it is something he cannot command.`,
+`Consequently, he spends his life attempting to defeat it.`,
+`He creates Horcruxes, divides his soul and commits increasingly terrible acts to preserve his existence.`,
+['v2b'],
+`But his pursuit of immortality destroys the very qualities that make existence meaningful.`,
+['h',`Heidegger and Being-toward-death`],
+`The philosopher Martin Heidegger explores mortality through his concept of Being-toward-death.`,
+`He argues that recognising our mortality is essential to understanding our existence.`,
+`Death is not simply an event that happens at the end of life. The awareness that life is finite influences how we live in the present.`,
+`It forces us to confront the fact that our time is limited and that we cannot indefinitely postpone meaningful decisions.`,
+`Voldemort refuses this confrontation.`,
+`He treats death as an unacceptable failure rather than an unavoidable aspect of existence.`,
+`He wants to preserve his life indefinitely, but he sacrifices friendship, compassion, trust and almost every possibility of genuine human connection.`,
+['h',`The irony of immortality`],
+`Voldemort wants to live forever, yet his fear of death makes his life increasingly empty.`,
+`He cannot trust anyone.`,
+`He cannot love anyone.`,
+`He cannot form meaningful relationships because he sees other people primarily as threats, servants or instruments.`,
+`He has achieved extraordinary magical power, but he has lost the ability to experience ordinary human connection.`,
+['v2'],
+`There is also a connection to the Greek myth of Tithonus.`,
+`Tithonus is granted immortality but not eternal youth. He continues existing while gradually losing the qualities that make life desirable.`,
+`Voldemort's condition is different, but the philosophical irony is similar.`,
+`An endless existence is not necessarily a meaningful existence.`,
+['deep',`The desire to avoid death at any cost can become a way of destroying the life we are trying to preserve.`]]},
+
+{t:`The Deathly Hallows. Three different ways of confronting death`,b:[
+`The Tale of the Three Brothers is perhaps the most philosophically complete story within Harry Potter.`,
+`Three brothers encounter Death and receive three gifts.`,
+`Each gift represents a different response to mortality.`,
+['h',`The Elder Wand. The desire to conquer death`],
+`The first brother receives a wand of extraordinary power.`,
+`He believes that superior strength will protect him from death and make him invincible.`,
+`But his arrogance attracts violence, and he is eventually murdered.`,
+`The wand represents the belief that power can overcome every limitation.`,
+`It reflects Voldemort's philosophy.`,
+`He believes that if he becomes powerful enough, he will never have to accept vulnerability.`,
+`But power does not eliminate mortality. It merely changes the ways in which a person attempts to resist it.`,
+['h',`The Resurrection Stone. The inability to accept loss`],
+`The second brother receives a stone capable of summoning the spirits of the dead.`,
+`He uses it to bring back the woman he loved.`,
+`But she cannot truly return to life.`,
+`Eventually, his grief becomes unbearable, and he takes his own life.`,
+`The stone represents the desire to reverse irreversible loss.`,
+`This is particularly relevant to Harry.`,
+`He loses his parents at a young age and spends much of his life wishing he could know them.`,
+`Yet he eventually understands that remembering someone is different from possessing the power to bring them back.`,
+['h',`The Invisibility Cloak. Acceptance`],
+`The third brother receives an invisibility cloak and uses it to avoid Death until he is ready.`,
+`Eventually, he welcomes Death as an old friend.`,
+`This brother represents a different relationship with mortality.`,
+`He does not attempt to dominate death or reverse it.`,
+`He accepts that his life has limits.`,
+['v3'],
+['h',`The philosophical connection`],
+`Heidegger's philosophy is relevant here.`,
+`Accepting mortality does not mean becoming obsessed with death or giving up on life.`,
+`It means recognising that life is finite and therefore requires deliberate choices.`,
+`The three brothers represent three possible responses:`,
+['table',['Gift','Philosophical meaning'],[['Elder Wand','Denial of mortality through power'],['Resurrection Stone','Refusal to accept loss'],['Invisibility Cloak','Acceptance of life\'s limitations']]],
+`Harry ultimately becomes the Master of Death not because he defeats death, but because he stops treating death as something that must be conquered at any cost.`,
+['deep',`The wisdom to live does not come from defeating death. It comes from accepting that life has limits without allowing those limits to destroy its meaning.`]]},
+
+{t:`Love versus possession. Why Voldemort could never understand Harry`,b:[
+`Love is one of the central forces in Harry Potter.`,
+`Lily Potter sacrifices her life to protect Harry, creating a magical protection that Voldemort cannot understand.`,
+`But the significance of this event goes beyond the magic.`,
+`Voldemort cannot understand why someone would willingly die for another person.`,
+`His worldview is built around self-preservation.`,
+`Other people exist to serve his ambitions or protect his existence.`,
+`Harry, however, gradually learns to value other people even when doing so makes him vulnerable.`,
+['h',`Erich Fromm and mature love`],
+`In The Art of Loving, Erich Fromm argues that mature love involves four elements:`,
+['ul',[`Care.`,`Responsibility.`,`Respect.`,`Knowledge.`]],
+`Love is not simply an emotion that happens to us. It is also a way of relating to another person.`,
+`To love someone genuinely is to recognise their individuality rather than treating them as an extension of ourselves.`,
+`Voldemort cannot do this.`,
+`He wants loyalty without genuine relationships. He demands obedience without respect. He wants other people to exist for his benefit.`,
+`His relationship with his followers is based on fear.`,
+`Harry's relationships are fundamentally different.`,
+`He develops genuine friendships with Ron and Hermione, forms meaningful connections with the Weasleys and learns to trust people who are willing to stand beside him.`,
+['h',`Love as vulnerability`],
+`There is a deeper paradox here.`,
+`Voldemort considers vulnerability a weakness.`,
+`He therefore tries to eliminate every source of vulnerability from his existence.`,
+`But by doing so, he also eliminates the possibility of love.`,
+`Harry does the opposite.`,
+`He allows himself to care about people, knowing that caring makes him vulnerable to loss.`,
+`His willingness to experience that vulnerability becomes one of his greatest strengths.`,
+['v4'],
+`This does not mean that love makes someone invincible or that suffering can always be overcome through affection.`,
+`It means that meaningful relationships give people reasons to act beyond their own survival.`,
+['deep',`Voldemort spends his life trying to become untouchable. Harry discovers that being human means allowing yourself to be touched by the lives of others.`]]},
+
+{t:`Power and corruption. Does power reveal who we really are?`,b:[
+`Harry Potter repeatedly presents characters who possess extraordinary power but respond to it very differently.`,
+`Voldemort wants power because he believes it will make him superior to everyone else.`,
+`Dumbledore possesses enormous magical ability, yet his relationship with power is far more complicated.`,
+`And Harry, despite being repeatedly placed in situations where power could benefit him, eventually learns that possessing something does not mean he should use it.`,
+['h',`Plato and the Ring of Gyges`],
+`In The Republic, Plato presents the story of Gyges, a shepherd who discovers a ring that makes him invisible.`,
+`The ring allows him to act without being seen or punished.`,
+`Plato uses this thought experiment to ask a difficult question:`,
+['big',`Would someone remain just if they could commit any wrongdoing without consequences?`],
+`Voldemort represents the person who increasingly believes that power removes moral restrictions.`,
+`He does not simply want to be powerful. He wants to exist beyond accountability.`,
+['v5'],
+`The Elder Wand becomes the perfect symbol of this desire.`,
+['h',`Dumbledore's past`],
+`Dumbledore's history makes this theme considerably more interesting.`,
+`As a young man, he was brilliant, ambitious and attracted to the possibility of changing the world alongside Gellert Grindelwald.`,
+`Their shared vision involved establishing wizard dominance over Muggles, supposedly for the greater good.`,
+`Dumbledore later recognises the danger of that ambition, particularly after the death of his sister Ariana.`,
+`His tragedy is that he once believed his intelligence and good intentions gave him the authority to decide what was best for everyone else.`,
+`This connects to the philosopher John Stuart Mill, who defended individual liberty against paternalistic control.`,
+`Mill argued that people should generally be free to make their own choices, provided they do not harm others.`,
+`Dumbledore's younger self violates this principle by imagining that an enlightened elite should control society.`,
+`His later life is partly an attempt to confront that mistake.`,
+['h',`Harry's relationship with power`],
+`Harry repeatedly encounters objects and opportunities that could make him extraordinarily powerful.`,
+`Yet his most important decisions involve refusing domination.`,
+`He does not seek the Elder Wand to rule others.`,
+`He ultimately wants the conflict to end.`,
+['deep',`Power becomes dangerous when people begin believing that their intelligence, intentions or abilities give them the right to control everyone else.`]]},
+
+{t:`Severus Snape. Can love redeem a deeply flawed person?`,b:[
+`Snape is arguably the most morally complicated character in the entire series.`,
+`His story is not simply about a misunderstood hero secretly doing good things.`,
+`It is about love, resentment, guilt, sacrifice and the possibility of moral change.`,
+`As a child, Snape develops a deep attachment to Lily Evans.`,
+`But their relationship deteriorates, particularly as Snape becomes involved with people who embrace blood purity and dark magic.`,
+`His association with the Death Eaters eventually contributes to the chain of events that leads to Lily's death.`,
+`When Snape discovers that Voldemort intends to kill her family, he approaches Dumbledore and begs him to protect Lily.`,
+`After her death, Snape dedicates himself to protecting Harry.`,
+`His famous Patronus, a doe identical to Lily's, becomes the symbol of his enduring attachment.`,
+['h',`Erich Fromm. Is Snape's love mature love?`],
+`Fromm's philosophy of love provides an important framework.`,
+`Mature love requires respect for another person's individuality.`,
+`But Snape's relationship with Lily is complicated because his affection is mixed with resentment, possessiveness and an inability to accept her independent choices.`,
+`He does not simply love Lily as an individual. He also clings to the emotional meaning she represents in his life.`,
+`This makes his story more tragic.`,
+`His love is genuine, but it is not necessarily healthy or fully mature.`,
+['h',`Aristotle. Can character change?`],
+`Aristotle's virtue ethics argues that character develops through repeated actions.`,
+`A person does not become virtuous simply by having good intentions.`,
+`Virtue requires cultivating good habits and making appropriate choices.`,
+`Snape's decision to oppose Voldemort is meaningful because he repeatedly accepts danger to fulfil his responsibilities.`,
+`But his behaviour toward Harry, Neville and other students remains cruel and often unjust.`,
+`His suffering and sacrifices do not erase those actions.`,
+`This distinction matters.`,
+`Snape can be courageous and loyal in one part of his life while being vindictive and abusive in another.`,
+`Human morality is not always neatly divided into heroes and villains.`,
+['v6'],
+['h',`Hannah Arendt and moral responsibility`],
+`Arendt's work on responsibility reminds us that people must be judged through their actions, not merely through the intentions they claim to possess.`,
+`Snape's redemption cannot depend entirely on his love for Lily.`,
+`It must also be understood through what he chooses to do after recognising the consequences of his earlier decisions.`,
+`And even then, redemption does not mean that everyone he mistreated owes him forgiveness.`,
+['deep',`A person can spend their life trying to repair the consequences of their past, but regret does not erase responsibility.`]]},
+
+{t:`Dumbledore. The danger of believing that the ends justify the means`,b:[
+`Dumbledore is often presented as the wise mentor who guides Harry toward his destiny.`,
+`But the final films reveal a much more complicated person.`,
+`He is intelligent, compassionate and courageous.`,
+`He is also secretive, manipulative and willing to make decisions about other people's lives without telling them the full truth.`,
+`He knows that Harry may have to die to destroy Voldemort's final Horcrux.`,
+`Yet he delays revealing the complete truth.`,
+`This creates a difficult moral question:`,
+['big',`Can a person justify manipulating others if they believe it is necessary to achieve a greater good?`],
+['h',`Utilitarianism versus Kantian ethics`],
+`Utilitarianism evaluates actions through their consequences.`,
+`An action is morally desirable if it produces the greatest overall well-being.`,
+`From this perspective, Dumbledore might argue that concealing certain information is justified if it increases the possibility of defeating Voldemort.`,
+`But Kant's philosophy offers a challenge.`,
+`Kant argues that people should never be treated merely as instruments for achieving someone else's goals.`,
+`Even when the outcome is desirable, individuals deserve respect as autonomous beings capable of making informed decisions.`,
+`Dumbledore's treatment of Harry creates tension between these approaches.`,
+`He wants to protect Harry, but he also guides him toward a sacrifice without initially giving him complete information.`,
+['v7'],
+['h',`Is Dumbledore morally justified?`],
+`The answer is not entirely simple.`,
+`He is fighting an enemy who threatens countless lives. His decisions occur under extreme circumstances.`,
+`But necessity does not automatically make every method morally acceptable.`,
+`Dumbledore's greatest flaw may be his tendency to assume that because he understands the larger picture, he has the right to decide what others should know and do.`,
+`This is particularly interesting when compared with Voldemort.`,
+`They are not morally equivalent. Voldemort seeks domination and commits atrocities.`,
+`But both demonstrate the dangers of believing that superior knowledge gives someone authority over others.`,
+`The difference lies in their goals, methods and willingness to recognise other people's dignity.`,
+['deep',`Good intentions do not give anyone unlimited moral authority over another person's life.`]]},
+
+{t:`Prejudice and discrimination. What makes one life worth more than another?`,b:[
+`The wizarding world is not the ideal society Harry initially imagines.`,
+`It contains deep social divisions, inherited privilege and institutional prejudice.`,
+`The most obvious example is the ideology of blood purity.`,
+`Voldemort and his followers believe that magical ability and family ancestry determine a person's worth.`,
+`Muggle-born witches and wizards are treated as inferior despite possessing magical abilities.`,
+`This is not simply a political disagreement.`,
+`It is an attempt to establish a hierarchy of human worth.`,
+['h',`Kant and human dignity`],
+`Kant's moral philosophy argues that people possess inherent dignity.`,
+`A person's worth should not be determined by their usefulness, social position, ancestry or abilities.`,
+`The Death Eaters violate this principle by reducing individuals to categories.`,
+`They judge people based on their origins rather than their character.`,
+['v8'],
+`Hermione's experience is particularly important because she is an exceptionally capable witch who is nevertheless treated as inferior because of her Muggle-born background.`,
+['h',`Hannah Arendt and the normalisation of injustice`],
+`Arendt's analysis of totalitarianism is useful here.`,
+`She examined how political systems can gradually normalise discrimination, exclusion and dehumanisation.`,
+`The Ministry of Magic's transformation under Voldemort demonstrates how institutions can become instruments of persecution.`,
+`The danger is not limited to the individuals who openly support evil.`,
+`It also includes people who comply, remain silent or prioritise their own security over the dignity of others.`,
+['h',`The uncomfortable question about Hogwarts`],
+`The series also invites criticism of the wizarding world beyond Voldemort.`,
+`House-elves, for example, are often treated as servants whose rights and autonomy are overlooked.`,
+`Hermione recognises the injustice and creates S.P.E.W. to advocate for their freedom.`,
+`Although her methods are sometimes naive and she does not always understand the house-elves' perspectives, her concern raises a legitimate ethical question.`,
+`Can a society genuinely consider itself just while treating an entire group as naturally subordinate?`,
+['deep',`A society's morality is not measured only by how it treats its powerful members, but by how it treats those with the least power to defend themselves.`]]},
+
+{t:`Friendship and loyalty. Why Harry could never have defeated Voldemort alone`,b:[
+`Harry is frequently described as the Chosen One.`,
+`But the series repeatedly demonstrates that he cannot succeed alone.`,
+`Ron and Hermione are not merely supporting characters.`,
+`They are essential to his survival and development.`,
+`Hermione provides knowledge, discipline and intellectual judgment.`,
+`Ron provides emotional support, loyalty and a connection to ordinary life.`,
+`Harry, in turn, gives their friendship a shared purpose.`,
+['h',`Aristotle and virtuous friendship`],
+`Aristotle distinguishes between three broad forms of friendship:`,
+['ul',[`Friendships based on utility.`,`Friendships based on pleasure.`,`Friendships based on mutual virtue and goodwill.`]],
+`The highest form is friendship in which each person wishes the other to flourish.`,
+`This is particularly relevant to the trio.`,
+`Their relationship is not built solely on what they can gain from one another.`,
+`They repeatedly risk their lives for each other.`,
+`They also disagree, make mistakes and sometimes hurt one another.`,
+`Their friendship is meaningful precisely because it survives these difficulties without becoming a relationship of blind obedience.`,
+['h',`Ron's importance`],
+`Ron is particularly interesting because he is often overshadowed by Harry and Hermione.`,
+`He struggles with insecurity, jealousy and the feeling that he is living in someone else's shadow.`,
+`His departure during The Deathly Hallows reveals how deeply these insecurities affect him.`,
+`But his return demonstrates that loyalty is not the absence of weakness.`,
+`It is the willingness to confront one's weakness and still choose to stand beside someone.`,
+['h',`The danger of the lone hero`],
+`The series challenges the romantic idea that greatness is an entirely individual achievement.`,
+`Harry may be the person who confronts Voldemort, but countless people make that confrontation possible.`,
+['v9'],
+['deep',`Strength is not simply the ability to stand alone. Sometimes it is the ability to trust others enough to stand together.`]]},
+
+{t:`Neville Longbottom. Courage is not the absence of fear`,b:[
+`Neville's character arc is one of the most satisfying in the series.`,
+`At the beginning, he appears awkward, insecure and far less talented than Harry, Ron and Hermione.`,
+`He frequently doubts himself.`,
+`Yet he gradually develops into one of the most courageous members of the resistance.`,
+`His transformation is particularly significant because he demonstrates that heroism does not require being chosen by destiny.`,
+['h',`Aristotle and courage`],
+`Aristotle's virtue ethics describes courage as a mean between cowardice and recklessness.`,
+`Courage is not the absence of fear.`,
+`It is the ability to act appropriately despite fear.`,
+['v10'],
+`Neville is terrified on numerous occasions, but he repeatedly chooses to act.`,
+`His early confrontation with Harry, Ron and Hermione in The Philosopher's Stone is especially important.`,
+`He is willing to stand against his friends because he believes they are making the wrong decision.`,
+`That moment foreshadows his later development.`,
+`He eventually becomes a leader in the resistance at Hogwarts and destroys Nagini, helping make Voldemort vulnerable.`,
+['h',`The prophecy and the problem of destiny`],
+`Neville could have been the child identified by the prophecy.`,
+`Voldemort's decision to target Harry ultimately helps make Harry the person described by it.`,
+`This creates an interesting question about the relationship between destiny and choice.`,
+`Neville's importance is not diminished because Harry becomes the central figure.`,
+`He still becomes a hero through his own decisions.`,
+['deep',`You do not need to be destined for greatness to become someone courageous.`]]},
+
+{t:`Harry's sacrifice. Why does he walk willingly toward death?`,b:[
+`One of the most emotionally significant moments occurs when Harry discovers that a fragment of Voldemort's soul exists inside him.`,
+`To destroy Voldemort completely, that fragment must also be destroyed.`,
+`Harry realises that he must allow Voldemort to kill him.`,
+`He walks into the Forbidden Forest without attempting to escape.`,
+`This moment brings together almost every philosophical theme in the series.`,
+`He has spent his life fearing the loss of people he loves.`,
+`Now he willingly accepts his own death to protect them.`,
+['h',`Kant and the moral value of sacrifice`],
+`Kant's philosophy is useful here because it distinguishes between using people as instruments and respecting their inherent dignity.`,
+`Harry's sacrifice is different from the sacrifices Voldemort demands from others.`,
+`Voldemort treats people as expendable resources.`,
+`Harry voluntarily accepts the risk himself.`,
+`He does not sacrifice others to preserve his own existence.`,
+`He chooses to protect people even when doing so offers him no personal advantage.`,
+['v11'],
+`There is an important distinction, however.`,
+`Self-sacrifice is not automatically morally superior in every situation. People are not obligated to destroy themselves to prove their love or worth.`,
+`Harry's decision is meaningful because of the specific circumstances and because it is freely chosen rather than imposed through domination.`,
+['h',`Christian symbolism and the sacrificial hero`],
+`Harry's journey also contains clear Christian imagery.`,
+`His voluntary walk toward death, his apparent death and his return to confront evil invite comparisons with the Passion and Resurrection of Christ.`,
+`This is a literary parallel rather than an exact theological equivalence.`,
+`The philosophical significance is that Harry's willingness to die disrupts Voldemort's understanding of power.`,
+`Voldemort believes that survival is the highest good.`,
+`Harry demonstrates that there are things worth protecting even at the cost of survival.`,
+['deep',`Sometimes the strongest expression of love is not the desire to preserve yourself, but the willingness to protect something beyond yourself.`]]},
+
+{t:`The Elder Wand. The difference between possessing power and deserving it`,b:[
+`The Elder Wand is the most powerful wand in existence.`,
+`Voldemort becomes obsessed with possessing it because he believes it will make him invincible.`,
+`But his understanding of power is fundamentally flawed.`,
+`He believes that possessing the wand is enough to command its loyalty.`,
+`He misunderstands how allegiance works.`,
+`The wand's loyalty changes through a chain of events involving Draco, Dumbledore and Harry.`,
+`Voldemort never truly understands this relationship.`,
+['h',`The illusion of possession`],
+`This connects to a distinction explored by Erich Fromm in To Have or to Be?.`,
+`Fromm contrasts two ways of approaching existence:`,
+['ul',[`The having mode, which centres on possession, control and ownership.`,`The being mode, which centres on experience, relationships, growth and meaningful activity.`]],
+['v12'],
+`Voldemort embodies the having mode.`,
+`He wants to possess everything:`,
+['ul',[`The Elder Wand.`,`Immortality.`,`Absolute authority.`,`The loyalty of his followers.`,`Control over death itself.`]],
+`But his obsession with possession prevents him from understanding what makes these things meaningful.`,
+`Harry eventually chooses to relinquish the Elder Wand rather than use it to establish dominance.`,
+`This is a particularly important contrast.`,
+`Voldemort believes the greatest person is the one who possesses the most power.`,
+`Harry understands that power is not necessarily something worth keeping.`,
+['deep',`Possessing something powerful does not make you worthy of it. Sometimes wisdom is demonstrated by knowing when not to use what you possess.`]]},
+
+{t:`The Ministry of Magic. How does an ordinary institution become an instrument of evil?`,b:[
+`One of the most unsettling developments in the later films is the transformation of the Ministry of Magic.`,
+`Under Voldemort's influence, the Ministry becomes a system of persecution.`,
+`Muggle-born witches and wizards are investigated, imprisoned and stripped of their rights.`,
+`The government uses propaganda, fear and institutional authority to legitimise injustice.`,
+`This is important because it demonstrates that evil does not always operate through visibly monstrous individuals.`,
+`Sometimes it operates through ordinary systems and people who participate in them.`,
+['h',`Hannah Arendt and the banality of evil`],
+`Arendt's concept of the banality of evil is often misunderstood.`,
+`She was not arguing that evil actions are unimportant or that perpetrators are necessarily innocent.`,
+`She examined how terrible wrongdoing can be carried out through routine obedience, bureaucratic procedures and an unwillingness to think critically about one's responsibilities.`,
+`The Ministry's transformation illustrates this danger.`,
+`People can participate in injustice by treating it as normal administration.`,
+`A person might tell themselves:`,
+['ul',[`I am only following instructions.`,`I am simply doing my job.`,`This is how the system works.`,`Someone else is responsible for the consequences.`]],
+`These explanations do not automatically remove moral responsibility.`,
+['v13'],
+['h',`The danger of silence`],
+`The series also demonstrates that political injustice depends on more than the people who directly commit it.`,
+`It can depend on those who remain silent because speaking up is inconvenient or dangerous.`,
+`Of course, resistance under an authoritarian regime can carry extraordinary personal risks. We should not casually judge everyone who fails to resist openly.`,
+`But the broader moral question remains.`,
+`When does self-preservation become complicity?`,
+['deep',`Injustice becomes particularly dangerous when people stop recognising it as injustice and begin treating it as ordinary procedure.`]]},
+
+{t:`Grief, memory and the people we lose`,b:[
+`Harry's life is shaped by loss.`,
+`He loses his parents before he can know them.`,
+`He loses Sirius, Dumbledore, Hedwig, Lupin, Fred and many others.`,
+`These losses are not simply emotional obstacles that he eventually overcomes.`,
+`They influence how he understands love, responsibility and mortality.`,
+['h',`Continuing bonds and memory`],
+`Modern grief theory recognises that people do not necessarily need to sever their emotional connections with those who have died.`,
+`The continuing bonds perspective, associated with scholars including Dennis Klass, Phyllis Silverman and Steven Nickman, explores how relationships with deceased loved ones can remain part of a person's life.`,
+`Harry's relationship with his parents is an example.`,
+`He does not know them through ordinary memories, but their presence remains important to his identity.`,
+`The Resurrection Stone makes this particularly visible.`,
+`When Harry uses it, he does not truly bring his loved ones back.`,
+`Instead, he experiences a brief connection that helps him face what is coming.`,
+['h',`Is remembering the same as refusing to let go?`],
+`No.`,
+`Remembering someone does not necessarily mean refusing to accept their death.`,
+`There is a difference between preserving a meaningful relationship through memory and attempting to deny reality.`,
+`Voldemort chooses denial.`,
+`Harry eventually chooses acceptance without forgetting.`,
+['v14'],
+`This is one of the most important differences between them.`,
+['deep',`Moving forward does not require leaving everyone behind. Sometimes we carry the people we have lost into the life we continue living.`]]},
+
+{t:`Harry versus Voldemort. Two people with similar beginnings and opposite endings`,b:[
+`This is the philosophical heart of the entire series.`,
+`Harry and Voldemort have more in common than either would like to admit.`,
+['table',['Similarity','Harry','Voldemort'],[['Childhood','Orphaned and neglected','Orphaned and emotionally isolated'],['Abilities','Exceptionally gifted wizard','Exceptionally gifted wizard'],['Connection to Hogwarts','Finds belonging there','Uses it to pursue ambition'],['Relationship with death','Gradually accepts mortality','Becomes obsessed with defeating it'],['Relationships','Builds friendships and trusts others','Uses people as instruments'],['Power','Sees it as a responsibility','Sees it as entitlement'],['Identity','Chooses who he wants to become','Defines himself through superiority'],['Sacrifice','Willing to die for others','Makes others die to preserve himself']]],
+`The important difference is not that Harry experiences less suffering.`,
+`He experiences enormous suffering.`,
+`Nor is it that Harry possesses fewer reasons to become bitter.`,
+`He has many.`,
+`The difference is how he responds.`,
+['v15'],
+['h',`Sartre and responsibility`],
+`Sartre's existentialism suggests that we cannot completely escape responsibility by blaming our circumstances.`,
+`Our past matters, but we are still responsible for the choices we make within the possibilities available to us.`,
+`Voldemort repeatedly uses fear, resentment and ambition to justify his actions.`,
+`Harry also experiences fear and anger, but he gradually learns to respond differently.`,
+`He chooses friendship over isolation, responsibility over domination and sacrifice over self-preservation.`,
+['h',`The problem of moral superiority`],
+`However, we should avoid an overly simplistic conclusion.`,
+`Harry is not morally perfect.`,
+`He can be impulsive, angry, prejudiced in his judgments and occasionally reckless.`,
+`His greatness lies not in never making mistakes, but in his willingness to learn, trust others and accept responsibility.`,
+`Voldemort's tragedy is not simply that he was born evil.`,
+`It is that he repeatedly rejects opportunities for meaningful human connection and increasingly makes domination the centre of his identity.`,
+['deep',`Similar circumstances can produce different lives because suffering does not dictate a single moral response.`]]}
+];
+
+/* ---------- render ---------- */
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>The questions</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(b[0]==='table')s+=`<div class="tw"><table><thead><tr>${b[1].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${b[2].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Part ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#sym"><span>16</span>Symbolism</a><a href="#port"><span>17</span>The characters</a><a href="#finale"><span>✦</span>What we choose to become</a><a href="#fq"><span>?</span>Questions worth thinking about</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+/* hero: stars + candles */
+const stars=document.getElementById('stars');
+for(let i=0;i<40;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=(-Math.random()*4)+'s';stars.appendChild(s)}
+const cds=document.getElementById('cds');
+for(let i=0;i<13;i++){const c=document.createElement('div');c.className='cd';c.style.left=(4+i*7.2+(Math.random()*3))+'%';c.style.top=(10+Math.random()*60)+'%';c.style.animationDelay=(-Math.random()*7)+'s';c.style.animationDuration=(6+Math.random()*4)+'s';c.innerHTML='<div class="f"></div><div class="w"></div>';c.onclick=()=>c.classList.toggle('out');cds.appendChild(c)}
+
+/* finale: light gathering */
+const gather=document.getElementById('gather'),G=[];
+for(let i=0;i<36;i++){const d=document.createElement('i');const a=Math.random()*6.283,rr=Math.random()*46;const fx=Math.cos(a)*rr,fy=-Math.abs(Math.sin(a))*rr*1.2;const ix=(Math.random()-.5)*Math.min(innerWidth,420),iy=-60-Math.random()*240;G.push({d,fx,fy,ix,iy});gather.appendChild(d)}
+
+/* progress: flame travels, amber to silver */
+const pf=document.getElementById('pf'),pm=document.getElementById('pm'),fin=document.getElementById('finale');
+const lerp=(a,b,t)=>a+(b-a)*t,c1=[242,185,75],c2=[169,212,238];
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+pf.style.width=(sp*100)+'%';pm.style.left=(sp*100)+'%';
+const t=cl((sp-.6)/.4),col=`rgb(${c1.map((v,i)=>Math.round(lerp(v,c2[i],t))).join(',')})`;
+document.documentElement.style.setProperty('--c',col);
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.8));
+fin.style.setProperty('--lw',w.toFixed(2));
+G.forEach(g=>{g.d.style.transform=`translate(${g.fx+(g.ix-g.fx)*(1-w)}px,${g.fy+(g.iy-g.fy)*(1-w)}px)`;g.d.style.opacity=(.15+.85*w).toFixed(2)})}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

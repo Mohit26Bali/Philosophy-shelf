@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Monster Calls — Philosophical Reading Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1512; --bg2:#13211b; --card:#182a22; --line:#2c4439;
+  --text:#efe6d2; --muted:#b2ad9a; --ember:#e8833a; --ember2:#ffb978;
+  --moon:#a9c4d8; --rose:#d98a8a; --bark:#6b4f3a; --leaf:#8aa66b;
+  --serif:'Lora',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--leaf),var(--ember));z-index:60}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(13,21,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar b{font-family:var(--serif);color:var(--ember2);font-size:15px;letter-spacing:.05em}
+.bar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px var(--sans);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);background:var(--bg2);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .3s;padding:70px 20px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:10px;font-size:15px;line-height:1.4}
+.drawer a:hover{background:var(--card);color:var(--ember2)}
+.drawer a span{color:var(--ember);font-family:var(--serif);margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:90px 22px 60px;background:linear-gradient(#050b09 0%,#0f1e19 60%,#1d2a1f 100%)}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.kick{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--moon)}
+.hero h1{font-family:var(--serif);font-size:clamp(40px,9vw,82px);line-height:1.05;margin:10px 0 14px;color:var(--text);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero h1 em{color:var(--ember2);font-style:italic}
+.hero p{margin:0;font-size:19px;max-width:560px;color:var(--text)}
+.sway{transform-origin:360px 700px;animation:sway 9s ease-in-out infinite}
+.sway2{transform-origin:360px 700px;animation:sway 12s ease-in-out infinite reverse}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.win{animation:flick 4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.95}45%{opacity:.7}60%{opacity:1}}
+.clock{animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.star{animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.2}}
+.scroll{margin-top:28px;color:var(--moon);font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:0 20px}
+.intro{padding:70px 0 30px}
+.intro p{font-size:19px}
+.intro .big{font-family:var(--serif);font-style:italic;font-size:clamp(23px,5vw,31px);line-height:1.4;color:var(--ember2);border-left:3px solid var(--ember);padding-left:18px;margin:26px 0}
+.time{display:inline-block;font-family:var(--serif);color:var(--ember2);border:1px solid var(--ember);border-radius:8px;padding:0 8px;line-height:1.5}
+.q{margin:46px 0;background:var(--card);border:1px solid var(--line);border-radius:26px 26px 26px 6px;padding:34px 28px;position:relative;overflow:hidden;opacity:0;transform:translateY(26px);transition:all .8s ease}
+.q.show{opacity:1;transform:none}
+.q::before{content:attr(data-n);position:absolute;right:14px;top:-16px;font-family:var(--serif);font-size:150px;font-weight:700;color:rgba(232,131,58,.07);line-height:1;pointer-events:none}
+.q h2{font-family:var(--serif);font-size:clamp(24px,5vw,33px);line-height:1.25;margin:0 0 22px;color:var(--text);position:relative}
+.q h2 em{display:block;font-style:normal;font-family:var(--sans);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ember);margin-bottom:8px}
+.q p{margin:0 0 15px}
+.q ul{padding:0;list-style:none;margin:0 0 16px}
+.q li{padding:10px 14px 10px 40px;margin-bottom:8px;background:var(--bg2);border-radius:12px;position:relative}
+.q li::before{content:"";position:absolute;left:15px;top:19px;width:10px;height:12px;border-radius:0 80% 0 80%;background:var(--leaf)}
+.lab{display:inline-block;margin:22px 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 12px;border-radius:999px}
+.lab.ans{background:rgba(169,196,216,.14);color:var(--moon)}
+.lab.ex{background:rgba(217,138,138,.15);color:var(--rose)}
+.lab.oth{background:rgba(138,166,107,.16);color:var(--leaf)}
+.thinker{display:flex;gap:14px;align-items:center;margin:26px 0 12px;padding:16px;background:linear-gradient(135deg,rgba(169,196,216,.15),rgba(169,196,216,.03));border:1px solid rgba(169,196,216,.35);border-radius:16px}
+.thinker .ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--moon);color:#0d1512;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:22px}
+.thinker small{display:block;color:var(--moon);font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.thinker strong{font-family:var(--serif);font-size:20px;line-height:1.3}
+.deep{margin:24px 0 4px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(232,131,58,.22),rgba(232,131,58,.05));border:1px solid rgba(232,131,58,.5);box-shadow:0 0 30px rgba(232,131,58,.08);font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--ember2)}
+.deep b{display:block;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ember);margin-bottom:6px}
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.story{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.story svg{width:70px;height:70px}
+.story small{display:block;color:var(--ember);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.story span{font-size:14px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+.fade{animation:fadeio 5s ease-in-out infinite}
+@keyframes fadeio{50%{opacity:.15}}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:14px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th{background:var(--bg2);color:var(--ember);text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--serif);font-size:clamp(27px,6vw,38px);margin:0 0 10px}
+.sec h2 span{color:var(--ember2);font-style:italic}
+.sec>p{color:var(--muted)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 20px 4px;padding:20px;text-align:center;transition:transform .3s,border-color .3s}
+.sym:hover{transform:translateY(-5px);border-color:var(--ember)}
+.sym svg{width:84px;height:84px;margin-bottom:6px}
+.sym h3{font-family:var(--serif);margin:0 0 6px;color:var(--ember2);font-size:20px}
+.sym p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+.msg p{font-size:18px}
+.msg .strong{font-family:var(--serif);font-size:22px;line-height:1.5}
+/* finale */
+.finale{position:relative;overflow:hidden;margin:80px -20px 0;padding:80px 20px;text-align:center;background:linear-gradient(#13211b,#3a2a1e 70%,#6b4326)}
+.finale>*{position:relative;z-index:2}
+.finale h2{font-family:var(--serif);font-size:clamp(26px,5vw,36px);margin:0 0 14px}
+.finale p{max-width:560px;margin:0 auto 12px;font-size:19px}
+.finale .hl{font-family:var(--serif);font-style:italic;color:var(--ember2);font-size:22px}
+.leaf{position:absolute;top:-30px;width:14px;height:18px;border-radius:0 80% 0 80%;opacity:.8;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translateY(520px) rotate(300deg) translateX(40px)}}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 58px;position:relative;cursor:pointer;transition:all .3s}
+.fc:hover{border-color:var(--moon)}
+.fc.open{border-color:var(--ember);background:linear-gradient(135deg,rgba(232,131,58,.18),var(--card))}
+.fc i{position:absolute;left:16px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--ember);color:#0d1512;font-style:normal;font-weight:700;display:grid;place-items:center;font-family:var(--serif)}
+.last{margin:34px 0 0;padding:26px;border:1px dashed var(--ember);border-radius:18px;font-family:var(--serif);font-size:21px;line-height:1.55;color:var(--ember2);text-align:center}
+.last p{margin:0 0 14px}.last p:last-child{margin:0;color:var(--text);font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:16.5px}.q{padding:28px 18px}.q::before{font-size:110px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bar"><b>A MONSTER CALLS</b><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="moonG"><stop offset="0" stop-color="#d8e6f0" stop-opacity=".5"/><stop offset="1" stop-color="#d8e6f0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="winG"><stop offset="0" stop-color="#ffb978" stop-opacity=".5"/><stop offset="1" stop-color="#ffb978" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g fill="#efe6d2"><circle class="star" cx="200" cy="120" r="2"/><circle class="star" cx="480" cy="80" r="1.5" style="animation-delay:-1s"/><circle class="star" cx="900" cy="150" r="2" style="animation-delay:-2s"/><circle class="star" cx="1100" cy="70" r="1.5"/><circle class="star" cx="1450" cy="180" r="2" style="animation-delay:-1.5s"/><circle class="star" cx="700" cy="60" r="1.5" style="animation-delay:-.5s"/></g>
+  <circle cx="1200" cy="220" r="190" fill="url(#moonG)"/>
+  <circle cx="1200" cy="220" r="55" fill="#d8e6f0"/>
+  <!-- hills -->
+  <path d="M0 720 Q300 640 600 700 T1200 690 T1600 710 V900 H0Z" fill="#101c17"/>
+  <path d="M0 790 Q400 740 800 785 T1600 770 V900 H0Z" fill="#0a1310"/>
+  <!-- church / house on right -->
+  <g transform="translate(1040 620)">
+    <rect x="0" y="40" width="150" height="100" fill="#0a1310"/>
+    <path d="M-12 42L75 -12l87 54z" fill="#080e0c"/>
+    <rect class="win" x="55" y="70" width="34" height="42" fill="#ffb978"/>
+    <circle cx="72" cy="90" r="90" fill="url(#winG)" opacity=".6"/>
+    <path d="M72 70v42M55 91h34" stroke="#0a1310" stroke-width="3"/>
+  </g>
+  <!-- graveyard hint -->
+  <g fill="#0a1310"><rect x="780" y="735" width="14" height="30" rx="6"/><rect x="830" y="745" width="12" height="24" rx="5"/><rect x="880" y="738" width="14" height="28" rx="6"/></g>
+  <!-- yew tree -->
+  <g>
+    <g class="sway"><path d="M345 760 C340 620 330 520 350 400 C300 380 230 360 170 320 C250 340 320 340 355 320 C340 240 300 190 250 150 C330 190 370 240 372 320 C420 270 500 230 560 220 C500 260 430 310 390 380 C420 450 430 560 395 760Z" fill="#050b09"/>
+      <ellipse cx="300" cy="300" rx="150" ry="85" fill="#08110d"/><ellipse cx="470" cy="280" rx="130" ry="80" fill="#08110d"/><ellipse cx="380" cy="200" rx="120" ry="75" fill="#06100c"/></g>
+    <g class="sway2"><ellipse cx="250" cy="380" rx="110" ry="60" fill="#07110d" opacity=".9"/><ellipse cx="500" cy="390" rx="110" ry="58" fill="#07110d" opacity=".9"/></g>
+    <rect x="335" y="520" width="75" height="260" fill="#050b09"/>
+  </g>
+  <!-- glowing clock -->
+  <g class="clock"><rect x="560" y="120" width="170" height="72" rx="10" fill="rgba(5,11,9,.6)" stroke="#e8833a" stroke-width="2"/><text x="645" y="172" text-anchor="middle" font-family="Lora,serif" font-size="46" fill="#ffb978">12:07</text></g>
+</svg>
+<div class="in">
+  <div class="kick">J. A. Bayona · 2016 · A philosophical reading guide</div>
+  <h1>A Monster <em>Calls</em></h1>
+  <p>The questions it asks about grief, truth, guilt, and the human condition.</p>
+  <div class="scroll">↓ scroll to begin</div>
+</div>
+</header>
+
+<main>
+<section class="intro">
+  <p><em>A Monster Calls</em> (2016), directed by J. A. Bayona and based on the novel by Patrick Ness, is not really a story about a monster.</p>
+  <p>It is a story about a boy who is slowly losing his mother, a child who cannot express what he feels, and a truth so painful that he would rather be punished for thinking it than admit it aloud.</p>
+  <p>The monster arrives at <span class="time">12:07</span>, but it does not come to frighten Conor.</p>
+  <p>It comes to make him confront something he cannot face himself.</p>
+  <p>The film explores a particularly uncomfortable aspect of human existence:</p>
+  <div class="big">Sometimes the hardest truth to accept is not what has happened to us, but what we secretly feel about it.</div>
+  <p>Let's explore the philosophical questions the film raises, with connections to philosophy, psychology, literature and real life.</p>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec">
+  <h2>The philosophical connections <span>at a glance</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Question</th><th>Thinker / philosophy</th><th>Central concept</th></tr></thead>
+  <tbody>
+  <tr><td>Can good people have terrible thoughts?</td><td>Nietzsche</td><td>Complexity of human nature</td></tr>
+  <tr><td>Is truth always straightforward?</td><td>Aristotle</td><td>Virtue ethics</td></tr>
+  <tr><td>Why hide our feelings?</td><td>Carl Jung</td><td>The Shadow</td></tr>
+  <tr><td>Is guilt always justified?</td><td>Existentialism</td><td>Responsibility</td></tr>
+  <tr><td>Can love coexist with anger?</td><td>Erich Fromm</td><td>The art of loving</td></tr>
+  <tr><td>Why is death difficult?</td><td>Heidegger</td><td>Being-toward-death</td></tr>
+  <tr><td>How do we experience grief?</td><td>Kübler-Ross</td><td>Responses to loss</td></tr>
+  <tr><td>Why do stories matter?</td><td>Aristotle</td><td>Tragedy and catharsis</td></tr>
+  <tr><td>Why do we need recognition?</td><td>Hegel</td><td>Recognition</td></tr>
+  <tr><td>How do we let go?</td><td>Stoicism</td><td>Control and acceptance</td></tr>
+  <tr><td>What is maturity?</td><td>Hegel</td><td>Dialectical thinking</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="symbols">
+  <h2>The <span>symbolism</span> of A Monster Calls</h2>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M40 70V40M40 52C26 48 18 38 14 24M40 46C54 42 62 32 66 18M40 40C34 28 34 18 40 8M40 40c6-12 6-22 0-32" stroke="#e8833a" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="32" cy="22" r="3" fill="#ffb978"/><circle cx="48" cy="22" r="3" fill="#ffb978"/></svg><h3>The monster</h3><p>Represents truth, confrontation and the emotional strength Conor cannot initially find within himself. It is not simply a protector or a threat. It forces him to confront reality.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><ellipse cx="40" cy="30" rx="28" ry="22" fill="#2f4a32"/><ellipse cx="26" cy="38" rx="16" ry="12" fill="#27402b"/><ellipse cx="56" cy="38" rx="16" ry="12" fill="#27402b"/><rect x="35" y="44" width="10" height="32" fill="#6b4f3a"/></svg><h3>The yew tree</h3><p>Yew trees have long associations with death, longevity and renewal. Its symbolism reflects the relationship between life, mortality and the persistence of memory.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="6" y="14" width="20" height="52" rx="4" fill="#a9c4d8" opacity=".8"/><rect x="30" y="14" width="20" height="52" rx="4" fill="#d98a8a" opacity=".8"/><rect x="54" y="14" width="20" height="52" rx="4" fill="#8aa66b" opacity=".8"/></svg><h3>The three stories</h3><p>Represent moral ambiguity. They prepare Conor to understand that people cannot always be categorised as good or evil.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M10 50Q20 20 40 30T70 20" stroke="#d98a8a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 64Q30 40 44 52T72 44" stroke="#8a8a8a" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 6"/><circle cx="40" cy="40" r="26" fill="none" stroke="#e8833a" stroke-opacity=".3" stroke-width="2"/></svg><h3>The nightmare</h3><p>Represents Conor's repressed fear and guilt. It is the truth he cannot consciously accept.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="14" y="10" width="52" height="60" rx="4" fill="#efe6d2"/><path d="M24 54c8-22 18-4 24-22s10 10 10 14" stroke="#2c4439" stroke-width="3" fill="none"/><circle cx="30" cy="26" r="6" fill="#e8833a" opacity=".8"/></svg><h3>The mother's drawings and stories</h3><p>Represent memory, continuity and the emotional connection that survives beyond physical presence.</p></div>
+  </div>
+</section>
+
+<section class="sec msg">
+  <h2>So, what is the <span>ultimate message?</span></h2>
+  <p>I think the most important thing about this film is that it refuses to romanticise grief.</p>
+  <p>It does not portray Conor as an extraordinarily brave child who handles tragedy with grace.</p>
+  <p>He is angry. He is frightened. He is sometimes cruel. He feels guilty about things he cannot control.</p>
+  <p>He is not always the person he wants to be.</p>
+  <p>And that is what makes his story so powerful.</p>
+  <p class="strong">The film understands that grief is not a beautiful, orderly process. It is contradictory.</p>
+  <p>You can desperately want someone to stay while simultaneously wishing the suffering would end.</p>
+  <p>You can know that something is inevitable and still refuse to accept it.</p>
+  <p>You can love someone more than anything and still feel exhausted by the pain of loving them.</p>
+  <p class="strong">And none of these feelings necessarily makes you a bad person.</p>
+</section>
+
+<section class="finale" id="finale">
+  <h2>The final philosophical thought</h2>
+  <p>Perhaps the most heartbreaking thing about Conor is that he believes his nightmare reveals something terrible about who he is.</p>
+  <p>He thinks that having a thought makes him guilty.</p>
+  <p>But the monster teaches him that the truth is more complicated.</p>
+  <p>He does not want his mother to die.</p>
+  <p>He wants the pain, uncertainty and helplessness to end.</p>
+  <p>And eventually, he must accept that these feelings can exist together.</p>
+  <p class="hl">Sometimes, the hardest part of loving someone is accepting that love cannot save them.</p>
+  <p>But that does not make the love meaningless.</p>
+  <p class="hl">It makes the time we have with them matter even more.</p>
+</section>
+
+<section class="sec">
+  <h2>Questions worth <span>sitting with</span></h2>
+  <p>Tap a card to mark the questions you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="last">
+    <p>And perhaps the most difficult question:</p>
+    <p>If you could choose between holding on to someone you love while watching them suffer, or letting go while carrying the pain of losing them, would either choice ever feel like the right one?</p>
+    <p>That is the tragedy of A Monster Calls. Sometimes life does not give us a good choice. It only asks us to find the courage to face the truth.</p>
+  </div>
+</section>
+</main>
+<footer>A Monster Calls · a philosophical reading guide</footer>
+
+<script>
+const Q=[
+{t:"Can someone be a good person and still have terrible thoughts?",b:[
+["p","This is arguably the most important question in the entire film."],
+["p","Conor loves his mother. He desperately wants her to survive."],
+["p","Yet, somewhere deep inside, he also wants the suffering to end."],
+["p","He has nightmares in which he lets go of his mother's hand."],
+["p","He wants the nightmare to end, even if that means losing her."],
+["p","And this creates an unbearable contradiction."],
+["p","He loves his mother, but he also wants relief from watching her suffer."],
+["p","He feels guilty because these two feelings coexist."],
+["ans","The philosophical answer"],
+["p","Human beings are not morally defined by every thought that crosses their minds."],
+["p","There is an important distinction between:"],
+["ul",["Having a thought.","Wanting something to happen.","Intentionally causing something to happen.","Acting upon that desire."]],
+["p","Conor's unconscious wish for the suffering to end does not mean he wants his mother dead."],
+["p","It means he is exhausted, frightened and overwhelmed."],
+["p","He wants the pain to stop, but he cannot separate that desire from the possibility of losing someone he loves."],
+["p","This is one of the film's most emotionally intelligent observations: Love does not eliminate contradictory feelings."],
+["p","You can love someone and resent the situation they put you in. You can want to help someone and simultaneously wish you could escape your responsibilities."],
+["p","Neither feeling automatically makes you a bad person."],
+["thinker","Friedrich Nietzsche","The complexity of human nature"],
+["p","Nietzsche challenged simplistic divisions between good and evil."],
+["p","He explored the contradictions, instincts, desires and competing motivations that exist within human beings."],
+["p","People are rarely driven by one perfectly consistent moral intention."],
+["p","We can experience compassion alongside resentment, courage alongside fear, and love alongside anger."],
+["p","Conor's experience reflects this complexity."],
+["p","He is not a bad son because he wants his suffering to end."],
+["p","He is a human being experiencing something almost impossible to process."],
+["deep","Having an ugly thought does not necessarily make you an ugly person. What matters is how you understand it and what you choose to do with it."]
+]},
+{t:"Is telling the truth always the right thing to do?",b:[
+["p","The monster tells Conor three stories."],
+["p","Each story challenges his understanding of morality."],
+["stories"],
+["p","The first story involves a prince, a queen and a young woman."],
+["p","The second involves a parson and an apothecary."],
+["p","The third involves an invisible man."],
+["p","These stories deliberately refuse to provide simple moral conclusions."],
+["p","In the first, the person who appears evil is not necessarily guilty."],
+["p","In the second, someone who appears righteous behaves selfishly."],
+["p","In the third, the invisible man becomes destructive because nobody acknowledges his existence."],
+["p","The monster is trying to teach Conor something."],
+["p","Human beings are complicated. Their actions cannot always be understood through simple categories."],
+["ans","The philosophical answer"],
+["p","Truth is not always comfortable, and moral reality is not always as straightforward as we want it to be."],
+["p","We often judge people according to the information available to us."],
+["p","But our information is incomplete."],
+["p","A person can make a terrible decision for understandable reasons. Someone who appears morally good can act selfishly. Someone who appears cruel may be suffering in ways we cannot see."],
+["p","This does not mean morality is meaningless or that every action is justified."],
+["p","It means understanding an action requires examining its circumstances, intentions and consequences."],
+["thinker","Aristotle","Virtue ethics"],
+["p","Aristotle's virtue ethics focuses on character, practical wisdom and the circumstances surrounding moral decisions."],
+["p","Moral judgement is not simply about applying rigid rules to every situation."],
+["p","It requires understanding what a situation demands and responding with appropriate judgement."],
+["p","The monster's stories challenge Conor to develop this kind of moral complexity."],
+["deep","Understanding someone is not the same as excusing everything they do. But judging someone without understanding them is often intellectually lazy."]
+]},
+{t:"Why do we sometimes hide from our own feelings?",b:[
+["p","Conor is surrounded by people, yet he is profoundly alone."],
+["p","His father lives far away. His grandmother struggles to connect with him. His classmates treat him differently."],
+["p","At school, he is bullied, but even that becomes secondary to what is happening at home."],
+["p","The most important thing about Conor's loneliness is that he cannot explain it."],
+["p","He cannot tell people that he is terrified of losing his mother."],
+["p","He cannot admit that he feels angry."],
+["p","And most importantly, he cannot admit what he secretly wants."],
+["ans","The philosophical answer"],
+["p","Sometimes we suppress emotions because acknowledging them threatens the identity we have constructed for ourselves."],
+["p","Conor wants to be a good son."],
+["p","A good son loves his mother, supports her and wants her to survive."],
+["p","But what happens when he experiences feelings that contradict this identity?"],
+["p","He begins to believe that acknowledging those feelings makes him morally guilty."],
+["p","So he suppresses them."],
+["p","The problem is that suppressed emotions do not necessarily disappear. They can emerge through nightmares, anger, anxiety and destructive behaviour."],
+["thinker","Carl Jung","The Shadow","Psychological connection"],
+["p","Jung developed the concept of the Shadow."],
+["p","The Shadow represents aspects of ourselves that we reject, repress or refuse to acknowledge."],
+["p","These can include jealousy, anger, insecurity, selfishness and desires that conflict with our self-image."],
+["p","The Shadow is not necessarily evil."],
+["p","It simply contains parts of ourselves that we find difficult to accept."],
+["p","Conor's deepest fear is not merely losing his mother."],
+["p","It is confronting the part of himself that wants the suffering to end."],
+["p","The monster forces him to acknowledge this hidden part."],
+["ex","Real-life example"],
+["p","Imagine someone caring for a seriously ill family member."],
+["p","They may love that person deeply but also feel exhausted, frustrated or desperate for their old life back."],
+["p","They might feel ashamed for wanting a break."],
+["p","But these emotions are not evidence of a lack of love."],
+["p","They are evidence of emotional exhaustion."],
+["deep","You cannot understand yourself by acknowledging only the feelings you consider acceptable."]
+]},
+{t:"Is guilt always evidence that we have done something wrong?",b:[
+["p","Conor's guilt is central to the film's emotional climax."],
+["p","He believes that his nightmare makes him responsible for something terrible."],
+["p","He interprets his own thoughts as evidence of moral failure."],
+["p","But the monster reveals that the truth is more complicated."],
+["p","Conor has been holding on for so long that part of him wants to let go."],
+["p","And he feels guilty because he interprets that desire as betrayal."],
+["ans","The philosophical answer"],
+["p","Guilt and responsibility are not identical."],
+["p","Guilt can arise from actual wrongdoing, but it can also arise from circumstances beyond our control."],
+["p","We sometimes blame ourselves because accepting our helplessness is more frightening."],
+["p","If we are responsible, perhaps we could have done something differently."],
+["p","If we are powerless, we must confront the reality that some things cannot be controlled."],
+["p","For Conor, accepting that he cannot save his mother is almost unbearable."],
+["p","His guilt provides an illusion of control."],
+["thinker","Jean-Paul Sartre and the existentialists","Existentialism and responsibility"],
+["p","Existentialist thinkers such as Jean-Paul Sartre explored human freedom, responsibility and the anxiety associated with existence."],
+["p","However, an important distinction must be made."],
+["p","Being responsible for your choices does not mean being responsible for every event that happens to you."],
+["p","Conor is responsible for how he treats people."],
+["p","He is not responsible for his mother's illness."],
+["p","His inability to save her is not a moral failure."],
+["ex","Real-life example"],
+["p","People sometimes blame themselves after losing someone."],
+["p","They replay conversations, remember arguments and wonder whether they could have done something differently."],
+["p","They construct alternative versions of the past."],
+["p","But hindsight creates an illusion that the outcome should have been predictable."],
+["p","Sometimes the truth is simply that we were unable to change what happened."],
+["deep","Not everything that hurts us is something we caused, and not everything we regret is something we should feel guilty about."]
+]},
+{t:"Can love exist alongside anger and resentment?",b:[
+["p","Conor loves his mother, but his situation is exhausting."],
+["p","He has to deal with school, loneliness, uncertainty and the possibility of losing her."],
+["p","He sometimes becomes angry."],
+["p","He resents the circumstances."],
+["p","He struggles with the fact that his life is changing while everyone expects him to remain strong."],
+["p","This raises a difficult question."],
+["p","Why do we sometimes become angry with the people we are most afraid of losing?"],
+["ans","The philosophical answer"],
+["p","Love makes us vulnerable."],
+["p","When someone becomes important to us, their suffering affects our own emotional stability."],
+["p","We want to protect them, but we cannot always do so."],
+["p","That helplessness can turn into frustration."],
+["p","Sometimes anger is easier to express than fear."],
+["p","Fear makes us feel vulnerable."],
+["p","Anger gives us something to direct our emotions towards."],
+["p","But anger does not necessarily cancel out love."],
+["thinker","Erich Fromm","The art of loving"],
+["p","Fromm argued that love is not simply a feeling."],
+["p","It is an active practice involving care, responsibility, respect and knowledge."],
+["p","Real love involves recognising another person as an independent human being rather than an extension of ourselves."],
+["p","Conor's relationship with his mother demonstrates the vulnerability inherent in loving someone."],
+["p","He cannot control her illness."],
+["p","He cannot guarantee her survival."],
+["p","But his inability to control the outcome does not make his love less genuine."],
+["deep","Love does not mean never feeling anger, fear or frustration. It means those feelings do not necessarily erase the care beneath them."]
+]},
+{t:"Why is accepting death so difficult?",b:[
+["p","The entire film revolves around an approaching loss."],
+["p","Conor knows his mother is seriously ill, but he cannot emotionally accept what that might mean."],
+["p","He continues hoping."],
+["p","He continues waiting."],
+["p","He continues imagining that something will change."],
+["p","And even when the situation becomes increasingly clear, part of him refuses to acknowledge the possibility of death."],
+["ans","The philosophical answer"],
+["p","Death is difficult because it represents the ultimate limit of human control."],
+["p","We can plan our lives, build relationships, pursue ambitions and make decisions."],
+["p","But we cannot guarantee that the people we love will remain with us."],
+["p","Death forces us to confront the impermanence of everything we consider permanent."],
+["thinker","Martin Heidegger","Being-toward-death"],
+["p","Heidegger argued that awareness of mortality is fundamental to understanding human existence."],
+["p","He called this Being-toward-death."],
+["p","The point is not that we should constantly think about dying."],
+["p","Rather, recognising our mortality can change how we understand our lives."],
+["p","Our time is limited."],
+["p","Our relationships are fragile."],
+["p","Our choices matter partly because opportunities do not remain available forever."],
+["p","Conor's experience forces him to encounter mortality not as an abstract philosophical concept, but as an immediate personal reality."],
+["thinker","Elisabeth Kübler-Ross","Five responses to grief","A further connection"],
+["p","The psychiatrist Elisabeth Kübler-Ross developed a famous framework describing five responses associated with grief:"],
+["ul",["Denial.","Anger.","Bargaining.","Depression.","Acceptance."]],
+["p","These are often discussed as stages, but they should not be treated as a fixed sequence that everyone experiences."],
+["p","Grief is not a predictable staircase."],
+["p","Conor's emotional experience moves between fear, anger, denial, guilt and eventual acceptance."],
+["p","His journey demonstrates how messy grief can be."],
+["deep","Accepting death does not mean loving someone less. Sometimes acceptance is the final expression of love when there is nothing left to control."]
+]},
+{t:"Why do we tell stories? Can stories reveal truths that facts cannot?",b:[
+["p","The monster does not simply explain philosophy to Conor."],
+["p","It tells him stories."],
+["p","This is significant."],
+["p","Why not just tell him directly that human beings are complicated, that morality is ambiguous and that he needs to accept his feelings?"],
+["p","Because sometimes abstract explanations cannot reach us emotionally."],
+["p","Stories allow us to experience an idea rather than simply understand its definition."],
+["p","The three tales gradually prepare Conor to confront his own truth."],
+["ans","The philosophical answer"],
+["p","Stories are one of humanity's oldest methods of understanding the world."],
+["p","They allow us to explore difficult moral situations through characters, consequences and symbolism."],
+["p","A story can make us sympathise with someone whose actions we would otherwise condemn."],
+["p","It can make us question beliefs we previously considered unquestionable."],
+["p","It can reveal contradictions that ordinary explanations might overlook."],
+["thinker","Aristotle","Tragedy and catharsis"],
+["p","Aristotle explored tragedy in <i>Poetics</i>."],
+["p","He argued that tragedy can produce catharsis, often understood as the emotional experience or clarification associated with pity and fear."],
+["p","A tragedy does not merely make us sad."],
+["p","It allows us to confront human vulnerability through another person's experience."],
+["p","A Monster Calls uses this principle."],
+["p","Conor's story is tragic, but the tragedy serves a purpose."],
+["p","It forces us to confront the uncomfortable reality that grief is not always noble, beautiful or emotionally consistent."],
+["p","Sometimes it is selfish, angry, confusing and frightening."],
+["p","And that is precisely why it feels human."],
+["deep","Stories do not always give us answers. Sometimes they give us the courage to ask questions we were previously afraid to confront."]
+]},
+{t:"What does it mean to be invisible?",b:[
+["p","The third story told by the monster involves an invisible man."],
+["p","This story has a particularly strong connection to Conor's life."],
+["p","Conor feels invisible at school."],
+["p","People know he exists, but they do not truly see him."],
+["p","His classmates treat him as someone they can ignore or mistreat."],
+["p","His suffering is largely unnoticed."],
+["p","Yet the monster makes an important distinction."],
+["p","Sometimes people become invisible not because nobody sees them, but because nobody acknowledges them."],
+["ans","The philosophical answer"],
+["p","Human beings need recognition."],
+["p","We want our existence to matter to others."],
+["p","We want our experiences to be acknowledged, even when others cannot solve our problems."],
+["p","Being ignored can become a particularly painful form of isolation."],
+["thinker","Georg Wilhelm Friedrich Hegel","Recognition"],
+["p","Hegel explored the importance of recognition in the development of self-consciousness."],
+["p","Human identity is not developed entirely in isolation."],
+["p","Our relationships with other people help shape how we understand ourselves."],
+["p","Recognition is therefore more than receiving attention."],
+["p","It involves being acknowledged as a person with an independent identity."],
+["p","Conor desperately needs someone to recognise his suffering."],
+["p","But he does not know how to ask for that recognition."],
+["ex","Modern example"],
+["p","Consider someone who is struggling emotionally but continues functioning normally."],
+["p","They attend classes, complete assignments, laugh with friends and participate in everyday activities."],
+["p","Everyone assumes they are fine."],
+["p","Their suffering remains invisible because it does not fit other people's expectations of what suffering should look like."],
+["deep","Sometimes people do not need someone to fix their problems. They need someone to recognise that the problems exist."]
+]},
+{t:"Can we ever truly let go of someone we love?",b:[
+["p","This is where the film becomes particularly devastating."],
+["p","Conor's nightmare is not simply about losing his mother."],
+["p","It is about the moment when he must stop holding on."],
+["p","He has been fighting against the inevitable for so long that letting go feels like betrayal."],
+["p","But the monster understands something Conor does not."],
+["p","Letting go and abandoning someone are not the same thing."],
+["ans","The philosophical answer"],
+["p","We often confuse acceptance with surrender."],
+["p","We believe that accepting an inevitable loss means giving up on the person."],
+["p","But acceptance does not mean that the relationship was unimportant."],
+["p","It means acknowledging that love cannot always prevent loss."],
+["p","A person can remain meaningful to us even when they are no longer physically present."],
+["p","The memories, values, experiences and emotional connections we shared do not simply disappear."],
+["thinker","Epictetus","Stoicism"],
+["p","Stoicism distinguishes between what is within our control and what is not."],
+["p","We cannot control:"],
+["ul",["Whether someone becomes ill.","Whether someone dies.","How long a relationship lasts.","Every circumstance that life presents."]],
+["p","But we can work towards controlling our responses, our judgements and our actions."],
+["p","This is not an instruction to become emotionally detached."],
+["p","Stoicism does not require us to stop loving people."],
+["p","It encourages us to recognise the limits of our control rather than destroy ourselves trying to control the uncontrollable."],
+["deep","Letting go does not mean forgetting. It means accepting that love cannot always change the outcome."]
+]},
+{t:"Is growing up essentially learning to accept contradictions?",b:[
+["p","This is a question that ties together almost everything in the film."],
+["p","Conor begins with a relatively simple understanding of the world."],
+["p","Good people do good things."],
+["p","Bad people do bad things."],
+["p","He loves his mother."],
+["p","He wants her to survive."],
+["p","He is a good son."],
+["p","But his experiences gradually destroy these simple categories."],
+["p","He discovers that:"],
+["ul",["Good people can make terrible decisions.","People can love one another and still hurt each other.","Someone can be innocent and guilty in different ways.","You can desperately want something and fear it simultaneously.","You can love someone and wish your suffering would end."]],
+["ans","The philosophical answer"],
+["p","Maturity involves developing the ability to hold conflicting truths without immediately forcing them into a simple conclusion."],
+["p","Children often understand morality through clear categories."],
+["p","But human experience is rarely so organised."],
+["p","As we grow older, we begin to recognise that two apparently contradictory things can both be true."],
+["p","You can miss someone and be relieved that a difficult situation has ended."],
+["p","You can forgive someone without approving of what they did."],
+["p","You can be afraid of losing something and exhausted from holding on to it."],
+["thinker","Hegel","Dialectical thinking","Philosophical connection"],
+["p","Hegel's philosophy is associated with dialectical thinking, which explores how tensions and contradictions can contribute to deeper understanding."],
+["p","Although the popular thesis-antithesis-synthesis formula is an oversimplification of Hegel's method, it captures a useful intuition."],
+["p","Understanding often develops when we confront opposing perspectives rather than rejecting one immediately."],
+["p","Conor's final realisation is not that one of his feelings was correct and the other was wrong."],
+["p","It is that both feelings were part of his experience."],
+["p","He does not have to deny one to acknowledge the other."],
+["deep","Maturity is not about eliminating contradictions within yourself. It is about learning to understand them without allowing them to destroy you."]
+]}
+];
+
+const storyHTML=`<div class="stories">
+<div class="story"><svg viewBox="0 0 70 70"><path d="M35 8l6 14h14l-11 9 4 15-13-9-13 9 4-15-11-9h14z" fill="#d98a8a"/></svg><small>Story one</small><span>A prince, a queen and a young woman</span></div>
+<div class="story"><svg viewBox="0 0 70 70"><rect x="26" y="10" width="18" height="48" rx="4" fill="#a9c4d8"/><path d="M20 26h30" stroke="#0d1512" stroke-width="4"/><circle cx="35" cy="62" r="5" fill="#8aa66b"/></svg><small>Story two</small><span>A parson and an apothecary</span></div>
+<div class="story"><svg viewBox="0 0 70 70"><g class="fade"><circle cx="35" cy="20" r="10" fill="none" stroke="#efe6d2" stroke-width="3" stroke-dasharray="4 4"/><path d="M20 62c0-20 8-28 15-28s15 8 15 28" fill="none" stroke="#efe6d2" stroke-width="3" stroke-dasharray="4 4"/></g></svg><small>Story three</small><span>An invisible man</span></div>
+</div>`;
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{
+  const n=i+1;let s='';
+  q.b.forEach(b=>{
+    const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='ul')s+='<ul>'+b[1].map(x=>`<li>${x}</li>`).join('')+'</ul>';
+    else if(k==='ans')s+=`<span class="lab ans">${b[1]}</span>`;
+    else if(k==='ex')s+=`<span class="lab ex">${b[1]}</span>`;
+    else if(k==='thinker')s+=`<div class="thinker"><div class="ic">${b[1][0]}</div><div><small>${b[3]||'Philosophical connection'} · ${b[2]}</small><strong>${b[1]}</strong></div></div>`;
+    else if(k==='deep')s+=`<div class="deep"><b>The deeper idea</b>${b[1]}</div>`;
+    else if(k==='stories')s+=storyHTML;
+  });
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${n}</span>${q.t}</a>`;
+});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>◆</span>Symbolism</a>';
+
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+
+// falling leaves
+const fin=document.getElementById('finale'),cols=['#e8833a','#8aa66b','#b5651d','#d98a8a'];
+for(let i=0;i<16;i++){const l=document.createElement('i');l.className='leaf';l.style.left=(Math.random()*100)+'%';l.style.background=cols[i%4];l.style.animationDuration=(7+Math.random()*7)+'s';l.style.animationDelay=(-Math.random()*10)+'s';fin.appendChild(l)}
+
+const L=[
+"If Conor's deepest thought does not make him a bad person, what actually determines whether someone is good or evil?",
+"Why do human beings sometimes feel guilty for things they have no control over?",
+"Is it selfish to want your suffering to end, even when that suffering is connected to someone you love?",
+"Can we ever truly understand another person's grief, or can we only recognise that it exists?",
+"Is accepting death an act of courage, surrender or simply a necessary part of being human?",
+"Why do we find it easier to judge ourselves for our thoughts than for our actual actions?",
+"If the truth is painful, is confronting it still better than living comfortably without acknowledging it?",
+"Can someone remain a part of our lives even after they are no longer physically present?"
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body>
+</html>

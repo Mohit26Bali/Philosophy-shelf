@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Philosophy Shelf — Films & Anime, Read Slowly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0d12;--bg2:#17151d;--line:#2d2a38;--text:#f3eee4;--muted:#a39dae;--beam:#ffd98a;--head:'Fraunces',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.hero{position:relative;overflow:hidden;padding:84px 22px 56px;text-align:center;background:radial-gradient(ellipse at 50% -10%,#2a2438,#0e0d12 70%)}
+.beam{position:absolute;left:50%;top:-20px;width:min(720px,150vw);height:110%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,217,138,.28),rgba(255,217,138,.04) 70%,transparent);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);animation:bp 7s ease-in-out infinite}
+@keyframes bp{50%{opacity:.6}}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .in{position:relative;max-width:680px;margin:0 auto}
+.eyebrow{display:inline-block;font:600 12px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--beam);border:1px solid rgba(255,217,138,.5);padding:4px 14px;border-radius:999px}
+h1{font-family:var(--head);font-weight:600;font-size:clamp(40px,11vw,76px);line-height:1.04;margin:18px 0 12px;letter-spacing:-.01em}
+h1 em{font-style:italic;font-weight:400;color:var(--beam)}
+.lead{font-size:clamp(16.5px,3.8vw,19px);color:#d6d0de;max-width:560px;margin:0 auto 24px}
+.stats{display:flex;justify-content:center;gap:26px;font-size:13px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.stats b{display:block;font:600 28px var(--head);color:var(--text);letter-spacing:0}
+.tools{position:sticky;top:0;z-index:10;background:rgba(14,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 16px}
+.tools .row{max-width:1000px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tools input{flex:1;min-width:160px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--text);font:400 15px var(--sans);outline:none}
+.tools input:focus{border-color:var(--beam)}
+.chips{display:flex;gap:8px}
+.chips button{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font:500 13px var(--sans);cursor:pointer}
+.chips button.on{background:var(--beam);color:#1c1608;border-color:var(--beam)}
+main{max-width:1000px;margin:0 auto;padding:30px 16px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg2);transition:transform .3s,border-color .3s,box-shadow .3s;opacity:0;transform:translateY(20px)}
+.card.show{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 14px 40px -12px var(--ac)}
+.card .top{position:relative;height:120px;background:var(--bg);display:flex;align-items:flex-end;padding:14px 16px;overflow:hidden}
+.card .top::before{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--ac);opacity:.9;filter:blur(1px);transition:transform .5s}
+.card:hover .top::before{transform:scale(1.25)}
+.card .top::after{content:"";position:absolute;right:30px;top:40px;width:60px;height:60px;border-radius:50%;background:var(--bg);opacity:.55}
+.badge{position:relative;z-index:1;font:600 11px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;backdrop-filter:blur(4px)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.card h2{font:600 22px/1.2 var(--head);margin:0 0 6px}
+.card .tags{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.card .go{margin-top:auto;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ac);display:flex;justify-content:space-between;align-items:center}
+.card .go i{font-style:normal;transition:transform .3s}
+.card:hover .go i{transform:translateX(6px)}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.how{max-width:640px;margin:46px auto 0;padding:22px 24px;border:1px dashed var(--line);border-radius:16px;text-align:center;color:var(--muted);font-size:15px}
+.how b{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.1em;padding:36px 20px 60px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="beam"></div><canvas id="dust"></canvas>
+  <div class="in">
+    <span class="eyebrow">A reading library</span>
+    <h1>The Philosophy <em>Shelf</em></h1>
+    <p class="lead">Films and anime, read slowly. Each story gets its own page, its own palette and its own questions to sit with.</p>
+    <div class="stats"><div><b id="n1">33</b>stories</div><div><b id="n2">26</b>films</div><div><b id="n3">7</b>anime</div></div>
+  </div>
+</header>
+<div class="tools"><div class="row">
+  <input id="q" type="search" placeholder="Search a title or theme…" aria-label="Search">
+  <div class="chips" id="chips"><button class="on" data-f="">All</button><button data-f="Film">Films</button><button data-f="Anime">Anime</button></div>
+  <div class="chips" id="modes"><button data-m="offline">Offline copy</button><button data-m="online">Online</button></div>
+</div></div>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="how" id="modenote" style="margin:0 0 18px;padding:10px 14px"></div>
+  <div class="empty" id="empty">Nothing on the shelf matches that.</div>
+  <div class="how"><b>How to read:</b> open any page, scroll through its questions, tap the visuals and use the Index button in the top corner to jump around. If a page will not open from a folder on your phone, switch to Online above.</div>
+</main>
+<footer>The Philosophy Shelf</footer>
+<script>
+const S=[
+['truman','The Truman Show','Film','1998','Reality · Freedom · Authenticity','#f2b84b','#0c1224'],
+['monster','A Monster Calls','Film','2016','Grief · Truth · Letting go','#e8833a','#0d1512'],
+['gwh','Good Will Hunting','Film','1997','Potential · Fear · Healing','#f1d26a','#1c2227'],
+['terabithia','Bridge to Terabithia','Film','2007','Imagination · Friendship · Loss','#5d8a4e','#fbf4e4'],
+['toe','The Theory of Everything','Film','2014','Time · Free will · Love','#8b6cff','#0b0a1a'],
+['eternal','Eternal Sunshine of the Spotless Mind','Film','2004','Love · Memory · Identity · Letting go','#7fb0dc','#eef4f9'],
+['liar','Liar Liar','Film','1997','Truth · Honesty · Integrity · Relationships','#2447e0','#fff8e6'],
+['bruce','Bruce Almighty','Film','2003','God · Free will · Responsibility · Happiness','#ff6b7d','#07262c'],
+['imitation','The Imitation Game','Film','2014','Intelligence · Identity · Humanity · Being different','#5dff9a','#0a0e0c'],
+['wild','Where the Wild Things Are','Film','2009','Childhood · Loneliness · Imagination · Being loved','#ff9a4d','#2a1830'],
+['fma','Fullmetal Alchemist: Brotherhood','Anime','2009','Equivalent exchange · Sacrifice · Humanity','#c1272d','#15090d'],
+['nagato','Nagato / Pain','Anime','Naruto','Suffering · Justice · The cycle of hatred','#e8742a','#0d1013'],
+['itachi','Itachi Uchiha','Anime','Naruto','Sacrifice · Love · Truth · The burden of choice','#c4301c','#f0e9dc'],
+['slumberland','Slumberland','Film','2022','Dreams · Loss · Letting go','#9a8cff','#14102a'],
+['fireflies','Grave of the Fireflies','Anime','1988','War · Indifference · The fragility of innocence','#b9e04a','#0b120a'],
+['greenmile','The Green Mile','Film','1999','Goodness · Suffering · Justice · The burden of being human','#f2c94c','#e3f0e6'],
+['happyness','The Pursuit of Happyness','Film','2006','Hope · Success · The dignity of struggle','#f0a020','#f2ecd8'],
+['interstellar','Interstellar','Film','2014','Love · Time · Mortality · The search for meaning','#c8794a','#0a0806'],
+['dps','Dead Poets Society','Film','1989','Individuality · Conformity · Freedom · Courage','#b4232f','#f1e8d0'],
+['lotr','The Lord of the Rings','Film','Trilogy','Power · Mortality · Friendship · Sacrifice · Hope','#c9a24a','#f0e6c8'],
+['starwars','Star Wars','Film','Saga','Fear · Power · Love · Redemption','#4a7dff','#120d2a'],
+['anakin','Anakin Skywalker','Film','Star Wars','The tragedy of a man who wanted to save everyone','#ff7a2a','#14171b'],
+['jiraiya','Jiraiya the Gallant','Anime','Naruto','Teaching · Legacy · The hero he never became','#e2a02a','#d8c6a0'],
+['matrix','The Matrix Trilogy','Film','Trilogy','Reality · Freedom · Control · Being human','#8fd9b0','#0d1311'],
+['harry','Harry Potter','Film','Series','Choice · Death · Power · Love','#f2b94b','#0b0d1c'],
+['optimus','Optimus Prime','Film','Transformers','Leadership · Freedom · Mercy · Tragedy','#ff6a1a','#123c74'],
+['perks','The Perks of Being a Wallflower','Film','2012','Loneliness · Trauma · Friendship · Learning to live','#ffb23e','#0b1a1e'],
+['aot','Attack on Titan','Anime','Series','Freedom · Hatred · War · The human condition','#e0605f','#25272b'],
+['shawshank','The Shawshank Redemption','Film','1994','Hope · Freedom · Dignity · The will to survive','#f2c84b','#2e312d'],
+['narnia','The Chronicles of Narnia: The Lion, the Witch and the Wardrobe','Film','2005','Sacrifice · Faith · Temptation · Courage · Redemption','#f0b84a','#0e1a2b'],
+['mitty','The Secret Life of Walter Mitty','Film','2013','Imagination · Courage · Identity · Truly living','#ff8a3d','#0c1214'],
+['erist','Er ist wieder da (Look Who\'s Back)','Film','2015','Fascism · Manipulation · Power · Repeating history','#d93a2f','#0f1113'],
+['deathnote','Death Note','Anime','Series','Justice · Power · Morality · Corruption of human nature','#e0a93a','#0d0b14']
+];
+const U={
+truman:'https://claude.ai/artifact/KVou35Gq5mFwpVEnNUp6J6',
+monster:'https://claude.ai/artifact/CdQbogfvdTDd5c8dhr4FEK',
+gwh:'https://claude.ai/artifact/8gmJBcnU1wNuJUeWuY1PGA',
+terabithia:'https://claude.ai/artifact/Hc9dFqDZA6LyfvXefj9QG7',
+toe:'https://claude.ai/artifact/R3Asic4sFQJzzvHkfQCcPa',
+eternal:'https://claude.ai/artifact/MTZaZ8wq3ALwEnqAH5Gaqm',
+liar:'https://claude.ai/artifact/AvWKLX3JYGgkJk8fu93zni',
+bruce:'https://claude.ai/artifact/SvWJcoFXm1dYjP9ikZoLRz',
+imitation:'https://claude.ai/artifact/9NpH7egA3Hf2e92tnCamux',
+wild:'https://claude.ai/artifact/ARzFBtMs3jdXV4ZxSCoyh4',
+fma:'https://claude.ai/artifact/Sv7yBiVTCPBRYRHKDBozFc',
+nagato:'https://claude.ai/artifact/YGitRuewu4S3g9BctBE1Ek',
+itachi:'https://claude.ai/artifact/QgLshx7ysmTMstTBTNjkMd',
+slumberland:'https://claude.ai/artifact/SpokZbrMbCedZd4u1BAqHF',
+fireflies:'https://claude.ai/artifact/3fy1NfsEPF93cn4hncW9dv',
+greenmile:'https://claude.ai/artifact/HQLJeCSCFtb4eKWhuq7Bar',
+happyness:'https://claude.ai/artifact/UoM41g82CF8dZDchweixnw',
+interstellar:'https://claude.ai/artifact/A2DRABc69HQ6jhiK57M3jg',
+dps:'https://claude.ai/artifact/3mh3bPe2GJQLUzsEpJsTGP',
+lotr:'https://claude.ai/artifact/2zchzUoih3sBPo5tVYGyac',
+starwars:'https://claude.ai/artifact/9p8FCo9b8J6WG8kuNLNmni',
+anakin:'https://claude.ai/artifact/TbVEkyQE8T3KrAeeMH2BmP',
+jiraiya:'https://claude.ai/artifact/3in84Tw4Hsq4JzWECbQSiv',
+matrix:'https://claude.ai/artifact/N35CM91QPgCqUMkCghQdf2',
+harry:'https://claude.ai/artifact/7NbA4SfyXk2XMXcK78U4NG',
+optimus:'https://claude.ai/artifact/Sn75tMVw7GHXgtNB9zJKaE',
+perks:'https://claude.ai/artifact/9amvdQ8KrpkjMWdQ7H2qTj',
+aot:'https://claude.ai/artifact/RLosk9YN4YcQ6j14omucn3',
+shawshank:'https://claude.ai/artifact/9VVQDZ7E8btND9Somvvyka',
+narnia:'https://claude.ai/artifact/TgdP18Mg5TPhp6B7aX14Z8',
+mitty:'https://claude.ai/artifact/5yvxVHmikYCQ44mVXXhjMy',
+erist:'https://claude.ai/artifact/ATwENae1JZzEq8n6919i7V',
+deathnote:'https://claude.ai/artifact/GvjDHdGQKTH4fJpdzR6V7Y'};
+let mode=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)?'online':'offline';
+const href=k=>mode==='online'?U[k]:'pages/'+k+'.html';
+const grid=document.getElementById('grid');
+grid.innerHTML=S.map(s=>`<a class="card" href="${href(s[0])}" data-key="${s[0]}" data-t="${(s[1]+' '+s[4]+' '+s[2]).toLowerCase()}" data-k="${s[2]}" style="--ac:${s[5]}"><div class="top" style="background:${s[6]}"><span class="badge">${s[2]} · ${s[3]}</span></div><div class="body"><h2>${s[1]}</h2><p class="tags">${s[4]}</p><div class="go"><span>Read</span><i>→</i></div></div></a>`).join('');
+const cards=[...grid.children];
+function setMode(m){mode=m;cards.forEach(c=>{c.href=href(c.dataset.key);if(m==='online'){c.target='_blank';c.rel='noopener'}else{c.removeAttribute('target');c.removeAttribute('rel')}});document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));document.getElementById('modenote').textContent=m==='online'?'Opens each page online (needs internet and your Claude sign-in).':'Opens the copy saved in the pages folder (extract the whole zip first).'}
+document.getElementById('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+setMode(mode);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
+cards.forEach((c,i)=>{c.style.transitionDelay=(i%3)*.08+'s';io.observe(c)});
+let kind='';const q=document.getElementById('q');
+function filt(){const v=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{const ok=(!kind||c.dataset.k===kind)&&(!v||c.dataset.t.includes(v));c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block'}
+q.oninput=filt;
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.f;document.querySelectorAll('#chips button').forEach(x=>x.classList.toggle('on',x===b));filt()};
+// dust
+const cv=document.getElementById('dust'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=Array.from({length:50},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.4,v:Math.random()*.25+.05,d:Math.random()*6}))}
+rs();addEventListener('resize',rs);
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){if(!document.hidden){cx.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;p.x+=Math.sin(t/1800+p.d)*.25;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}cx.globalAlpha=.25+.35*Math.abs(Math.sin(t/1500+p.d));cx.fillStyle='#ffd98a';cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()})}if(!red)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fullmetal Alchemist: Brotherhood — Philosophical Reading Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#15090d; --bg2:#1f0f15; --card:#2a141b; --line:#4a2530;
+  --text:#f1e7d2; --muted:#b9a99a; --crimson:#c1272d; --crimson2:#ef6a62;
+  --gold:#d9a93b; --gold2:#f4cf79; --steel:#8fa3b5;
+  --serif:'Cinzel',Georgia,serif; --body:'Crimson Pro',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--crimson),var(--gold));z-index:60}
+.bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:rgba(21,9,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar b{font-family:var(--serif);color:var(--gold);font-size:13px;letter-spacing:.12em}
+.bar button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 14px;font:500 14px var(--sans);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(350px,90vw);background:var(--bg2);border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .3s;padding:70px 20px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:6px;font-size:15px;line-height:1.4}
+.drawer a:hover{background:var(--card);color:var(--gold2)}
+.drawer a span{color:var(--crimson2);font-family:var(--serif);margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:90px 22px 60px;background:radial-gradient(ellipse at 50% 35%,#3a121a,#15090d 70%)}
+.hero svg.scene{position:absolute;left:50%;top:6%;width:min(760px,120vw);transform:translateX(-50%);opacity:.9}
+.spin{transform-origin:300px 300px;animation:spin 90s linear infinite}
+.spin2{transform-origin:300px 300px;animation:spin 60s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dr{stroke-dasharray:2400;stroke-dashoffset:2400;animation:dr 4.5s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.glow{animation:gl 4s ease-in-out infinite}
+@keyframes gl{50%{opacity:.5}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%}
+.kick{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--steel)}
+.hero h1{font-family:var(--serif);font-size:clamp(32px,7.5vw,68px);line-height:1.1;margin:10px 0 14px;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p{margin:0;font-size:19px;max-width:600px}
+.scroll{margin-top:28px;color:var(--steel);font-size:13px;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.ember{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--gold2);box-shadow:0 0 8px var(--gold);opacity:0;animation:rise linear infinite;z-index:1}
+@keyframes rise{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-560px) translateX(30px)}}
+/* layout */
+main{max-width:760px;margin:0 auto;padding:0 20px}
+.warn{margin:40px 0 0;padding:14px 18px;border:1px solid var(--crimson);background:rgba(193,39,45,.12);border-radius:8px;color:var(--crimson2);font-size:15px}
+.warn b{color:var(--crimson2);letter-spacing:.12em;text-transform:uppercase;font-size:12px;display:block}
+.intro{padding:50px 0 30px}
+.intro p{font-size:19px}
+.intro .big{font-family:var(--body);font-style:italic;font-size:clamp(23px,5vw,31px);line-height:1.45;color:var(--gold2);border-left:3px solid var(--crimson);padding-left:18px;margin:26px 0}
+.bq{display:grid;gap:10px;margin:16px 0 26px}
+.bq div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px 12px 46px;position:relative;font-size:16px;line-height:1.6;cursor:pointer;transition:all .3s}
+.bq div::before{content:"◈";position:absolute;left:16px;top:11px;color:var(--gold)}
+.bq div:hover,.bq div.on{border-color:var(--gold);background:linear-gradient(135deg,rgba(217,169,59,.16),var(--card))}
+.q{margin:46px 0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:34px 28px;position:relative;overflow:hidden;opacity:0;transform:translateY(24px);transition:all .75s ease}
+.q.show{opacity:1;transform:none}
+.q::before{content:attr(data-n);position:absolute;right:12px;top:-12px;font-family:var(--serif);font-size:130px;font-weight:700;color:rgba(217,169,59,.07);line-height:1;pointer-events:none}
+.q::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--crimson),var(--gold),var(--crimson))}
+.q h2{font-family:var(--serif);font-size:clamp(20px,4.6vw,27px);line-height:1.35;margin:0 0 22px;position:relative;font-weight:500}
+.q h2 em{display:block;font-style:normal;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--crimson2);margin-bottom:8px}
+.q p{margin:0 0 15px}
+.q ul{padding:0;list-style:none;margin:0 0 16px}
+.q li{padding:10px 14px 10px 40px;margin-bottom:8px;background:var(--bg2);border-radius:6px;position:relative}
+.q li::before{content:"";position:absolute;left:15px;top:19px;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+.lab{display:inline-block;margin:22px 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:4px 12px;border-radius:3px}
+.lab.ans{background:rgba(143,163,181,.16);color:var(--steel)}
+.lab.ex{background:rgba(193,39,45,.2);color:var(--crimson2)}
+.lab.oth{background:rgba(217,169,59,.14);color:var(--gold)}
+.thinker{display:flex;gap:14px;align-items:center;margin:26px 0 12px;padding:16px;background:linear-gradient(135deg,rgba(143,163,181,.18),rgba(143,163,181,.03));border:1px solid rgba(143,163,181,.4);border-radius:6px}
+.thinker .ic{flex:none;width:46px;height:46px;background:var(--steel);color:#16202a;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:21px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.thinker small{display:block;color:var(--steel);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.thinker strong{font-family:var(--serif);font-size:18px;line-height:1.35;font-weight:500}
+.deep{margin:24px 0 4px;padding:18px 20px;border-radius:6px;background:linear-gradient(135deg,rgba(217,169,59,.22),rgba(217,169,59,.05));border:1px solid rgba(217,169,59,.55);box-shadow:inset 0 0 30px rgba(217,169,59,.06);font-family:var(--body);font-size:21px;line-height:1.55;color:var(--gold2)}
+.deep b{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;font-weight:500}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:8px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:500px}
+th{background:var(--bg2);color:var(--gold);text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(255,255,255,.03)}
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--serif);font-size:clamp(24px,5.4vw,34px);margin:0 0 10px;line-height:1.3;font-weight:500}
+.sec h2 span{color:var(--gold)}
+.sec>p{color:var(--muted)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;text-align:center;transition:transform .3s,border-color .3s}
+.sym:hover{transform:translateY(-5px);border-color:var(--gold)}
+.sym svg{width:84px;height:84px;margin-bottom:6px}
+.sym h3{font-family:var(--serif);margin:0 0 6px;color:var(--gold2);font-size:17px;font-weight:500}
+.sym p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+.chars{display:grid;gap:12px;margin-top:20px}
+.ch{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.ch i{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),#7c1218);color:var(--gold2);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-weight:700}
+.ch h3{font-family:var(--serif);font-size:16px;margin:0;color:var(--gold2);font-weight:500;line-height:1.4}
+.ch h3 span{display:block;font-family:var(--sans);font-size:13px;color:var(--crimson2);letter-spacing:.05em;margin-top:2px}
+.ch p{margin:6px 0 0;font-size:15px;color:var(--muted);line-height:1.65}
+.msg p{font-size:18px}
+.msg .strong{font-family:var(--body);font-size:23px;line-height:1.5}
+.finale{position:relative;overflow:hidden;margin:80px -20px 0;padding:80px 20px 90px;text-align:center;background:radial-gradient(ellipse at 50% 100%,rgba(217,169,59,.28),transparent 65%),var(--bg2)}
+.finale>*{position:relative;z-index:2}
+.finale h2{font-family:var(--serif);font-size:clamp(23px,5vw,32px);margin:0 0 14px;font-weight:500}
+.finale p{max-width:600px;margin:0 auto 12px;font-size:18px}
+.finale .hl{font-family:var(--body);font-style:italic;color:var(--gold2);font-size:23px}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px 18px 60px;position:relative;cursor:pointer;transition:all .3s}
+.fc:hover{border-color:var(--steel)}
+.fc.open{border-color:var(--gold);background:linear-gradient(135deg,rgba(217,169,59,.18),var(--card))}
+.fc i{position:absolute;left:16px;top:14px;width:32px;height:32px;background:var(--crimson);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;font-family:var(--serif);font-size:15px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.last{margin:34px 0 0;padding:26px;border:1px dashed var(--gold);border-radius:8px;font-family:var(--body);font-size:22px;line-height:1.55;color:var(--gold2);text-align:center}
+.last p{margin:0 0 14px}.last p:last-child{margin:0}
+.last p.t{color:var(--text)}
+.read{margin-top:30px;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.read h3{font-family:var(--serif);margin:0 0 6px;color:var(--gold);font-size:16px;font-weight:500;letter-spacing:.08em}
+.read p{margin:0 0 12px;font-size:15px;color:var(--muted)}
+.read ul{padding:0;list-style:none;margin:0 0 12px}
+.read li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.read li:last-child{border:none}
+.read li b{color:var(--gold2);font-family:var(--body);font-size:17px;font-style:italic;font-weight:600}
+.read li span{display:block;color:var(--muted);font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:16.5px}.q{padding:28px 18px}.q::before{font-size:100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.dr{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bar"><b>FULLMETAL ALCHEMIST · BROTHERHOOD</b><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero" id="hero">
+<svg class="scene" viewBox="0 0 600 600" aria-hidden="true">
+  <g fill="none" stroke="#d9a93b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <g class="glow">
+      <circle class="dr" cx="300" cy="300" r="280"/>
+      <circle class="dr" style="animation-delay:.5s" cx="300" cy="300" r="262" stroke-width="1.2"/>
+    </g>
+    <g class="spin">
+      <polygon class="dr" style="animation-delay:1s" points="300,40 525,430 75,430"/>
+      <polygon class="dr" style="animation-delay:1.6s" points="300,560 75,170 525,170"/>
+    </g>
+    <g class="spin2">
+      <circle class="dr" style="animation-delay:2.2s" cx="300" cy="300" r="150" stroke-dasharray="6 8"/>
+      <rect class="dr" style="animation-delay:2.6s" x="210" y="210" width="180" height="180" transform="rotate(45 300 300)"/>
+    </g>
+    <circle class="dr" style="animation-delay:3s" cx="300" cy="300" r="62"/>
+    <path class="dr" style="animation-delay:3.4s" d="M300 240v120M240 300h120" stroke-width="1.5"/>
+  </g>
+  <g fill="#d9a93b" font-family="Cinzel,serif" font-size="22" text-anchor="middle" opacity=".7">
+    <text x="300" y="30">☉</text><text x="300" y="590">☽</text><text x="14" y="308">♄</text><text x="586" y="308">♃</text>
+  </g>
+</svg>
+<div class="in">
+  <div class="kick">Hiromu Arakawa · A philosophical reading guide</div>
+  <h1>Fullmetal Alchemist: <em>Brotherhood</em></h1>
+  <p>The questions it asks about humanity, sacrifice, morality, ambition, and the meaning of being human.</p>
+  <div class="scroll">↓ scroll to begin</div>
+</div>
+</header>
+
+<main>
+<div class="warn"><b>Spoiler warning</b>This discussion covers the entire story of Fullmetal Alchemist: Brotherhood, including its ending.</div>
+<section class="intro">
+  <p>Fullmetal Alchemist: Brotherhood is, in my opinion, one of the most philosophically rich anime stories ever written.</p>
+  <p>On the surface, it is about two brothers trying to recover their bodies after a failed attempt to resurrect their mother through alchemy.</p>
+  <p>But beneath the alchemy, military conspiracies, homunculi and battles, lies a much bigger examination of human existence.</p>
+  <p>It asks questions that humanity has struggled with for centuries:</p>
+  <div class="bq" id="bq"></div>
+  <p>And perhaps its most important question:</p>
+  <div class="big">If you could obtain everything you ever wanted, but had to sacrifice your humanity to achieve it, would the price still be worth paying?</div>
+  <p>I'll explore these questions through the characters, their decisions and philosophical connections.</p>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec">
+  <h2>The philosophical connections <span>at a glance</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Question</th><th>Thinker / Philosophy</th><th>Central concept</th></tr></thead>
+  <tbody>
+  <tr><td>Is Equivalent Exchange universal?</td><td>Aristotle</td><td>Reciprocity and human relationships</td></tr>
+  <tr><td>What makes us human?</td><td>Descartes / Locke</td><td>Mind, consciousness and identity</td></tr>
+  <tr><td>Is knowledge worth any price?</td><td>Greek mythology</td><td>Hubris</td></tr>
+  <tr><td>Can good intentions justify evil?</td><td>Kant</td><td>Human dignity</td></tr>
+  <tr><td>Justice or revenge?</td><td>Nietzsche</td><td>Ressentiment</td></tr>
+  <tr><td>Can evil people change?</td><td>Aristotle</td><td>Moral character</td></tr>
+  <tr><td>Is greed inherently evil?</td><td>Plato</td><td>The appetitive soul</td></tr>
+  <tr><td>Is perfection desirable?</td><td>Nietzsche</td><td>Self-overcoming</td></tr>
+  <tr><td>Is sacrifice always noble?</td><td>Kant / Mill</td><td>Duty and consequences</td></tr>
+  <tr><td>Are emotions inherently immoral?</td><td>Aristotle</td><td>Virtue and moderation</td></tr>
+  <tr><td>Why does suffering matter?</td><td>David Hume</td><td>Sympathy</td></tr>
+  <tr><td>What is the price of power?</td><td>Karl Marx</td><td>Exploitation</td></tr>
+  <tr><td>Can love exist without possession?</td><td>Martin Buber</td><td>I-Thou</td></tr>
+  <tr><td>Can surrender be victory?</td><td>Kierkegaard / Stoicism</td><td>Commitment and acceptance</td></tr>
+  </tbody></table></div>
+</section>
+
+<section class="sec" id="symbols">
+  <h2>The deeper <span>symbolism</span> of Brotherhood</h2>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="12" y="8" width="56" height="64" rx="3" fill="#0d0508" stroke="#d9a93b" stroke-width="3"/><path d="M40 8v64" stroke="#d9a93b" stroke-width="2"/><circle cx="40" cy="40" r="10" fill="none" stroke="#ef6a62" stroke-width="2"/><circle cx="40" cy="40" r="3" fill="#ef6a62"/></svg><h3>The Gate of Truth</h3><p>Represents the limits of human knowledge and the temptation to transcend natural limitations. It confronts individuals with the consequences of their ambition.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M40 8l24 20-8 36H24l-8-36z" fill="#c1272d" opacity=".85"/><path d="M40 8l-8 22 8 34 8-34z" fill="#ef6a62" opacity=".7"/><path d="M16 28h48" stroke="#f4cf79" stroke-width="1.5"/></svg><h3>The Philosopher's Stone</h3><p>Represents power obtained through hidden suffering. It challenges the assumption that extraordinary achievements can be separated from their human costs.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="14" y="30" width="34" height="14" rx="7" fill="#8fa3b5"/><rect x="44" y="26" width="22" height="22" rx="4" fill="#6f8397"/><circle cx="26" cy="37" r="3" fill="#15090d"/><path d="M56 26V14M62 28l6-12" stroke="#8fa3b5" stroke-width="4" stroke-linecap="round"/><path d="M14 56h52" stroke="#d9a93b" stroke-width="2" stroke-dasharray="4 4"/></svg><h3>Automail</h3><p>Represents resilience, adaptation and the ability to continue living despite irreversible loss.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="26" fill="none" stroke="#d9a93b" stroke-width="6" stroke-dasharray="130 40" stroke-linecap="round"/><path d="M62 28l10-8-4 12z" fill="#d9a93b"/><circle cx="26" cy="46" r="2.5" fill="#15090d"/></svg><h3>The Ouroboros</h3><p>The serpent consuming its own tail represents cycles, eternity and the desire to overcome mortality. It also reflects the destructive cycles created by the homunculi.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M8 68V44l12-10 12 10v24M36 68V30l14-14 14 14v38" fill="#4a2530" stroke="#d9a93b" stroke-width="2"/><path d="M4 70h72" stroke="#d9a93b" stroke-width="2"/><circle cx="50" cy="40" r="5" fill="none" stroke="#ef6a62" stroke-width="2"/></svg><h3>Xerxes</h3><p>Represents the consequences of collective ambition. An entire civilisation becomes expendable in the pursuit of one individual's desire for power.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="30" fill="#f1e7d2" opacity=".12"/><path d="M40 16c-8 0-14 6-14 14 0 6 4 10 8 12 2 8-2 14-2 22h16c0-8-4-14-2-22 4-2 8-6 8-12 0-8-6-14-14-14z" fill="#f1e7d2" opacity=".85"/><circle cx="34" cy="30" r="2" fill="#15090d"/><circle cx="46" cy="30" r="2" fill="#15090d"/></svg><h3>Truth</h3><p>Represents the confrontation between human ambition and the limitations of existence. It forces characters to confront the consequences of attempting to exceed those limitations.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>What makes the characters <span>philosophically interesting?</span></h2>
+  <p>The brilliance of Brotherhood is that its philosophical arguments are not confined to Edward. Different characters represent different answers to the same fundamental questions.</p>
+  <div class="chars">
+    <div class="ch"><i>E</i><div><h3>Edward Elric<span>The acceptance of human limitations</span></h3><p>He begins believing that knowledge and Equivalent Exchange can solve everything. He eventually learns that accepting limitations can be more meaningful than attempting to overcome them.</p></div></div>
+    <div class="ch"><i>A</i><div><h3>Alphonse Elric<span>The essence of humanity</span></h3><p>Despite losing his physical body, he retains compassion, innocence and an extraordinary respect for life. He challenges the idea that humanity is defined by physical existence.</p></div></div>
+    <div class="ch"><i>H</i><div><h3>Van Hohenheim<span>The burden of immortality</span></h3><p>He has lived for centuries, carrying the lives and memories of countless people. His story explores loneliness, mortality, responsibility and the meaning of family.</p></div></div>
+    <div class="ch"><i>R</i><div><h3>Roy Mustang<span>The burden of ambition</span></h3><p>He wants to change a corrupt system but must confront his own participation in its atrocities. His story explores whether power can be used to repair the damage caused by power.</p></div></div>
+    <div class="ch"><i>S</i><div><h3>Scar<span>The transformation of hatred</span></h3><p>He begins by allowing revenge to define his existence. His journey explores the possibility of choosing something beyond vengeance without forgetting injustice.</p></div></div>
+    <div class="ch"><i>G</i><div><h3>Greed<span>The paradox of desire</span></h3><p>He wants everything, only to discover that the things he truly values cannot be possessed. His story challenges the meaning of greed itself.</p></div></div>
+    <div class="ch"><i>F</i><div><h3>Father<span>The arrogance of perfection</span></h3><p>He rejects human limitations and seeks absolute power. His downfall demonstrates the emptiness of an existence built entirely around domination and control.</p></div></div>
+  </div>
+</section>
+
+<section class="sec msg">
+  <h2>So, what is the <span>ultimate message?</span></h2>
+  <p>I think the most beautiful thing about Brotherhood is that it begins with a philosophy of transactions and ends with an understanding of human connection.</p>
+  <p>At the beginning, Edward and Alphonse believe that everything can be obtained through an equivalent exchange.</p>
+  <p>They think that if they understand the rules well enough, they can recover what they have lost.</p>
+  <p>But their journey repeatedly demonstrates that human existence is more complicated than a mathematical equation.</p>
+  <p class="strong">You cannot calculate the value of a human life.</p>
+  <p>You cannot purchase genuine affection.</p>
+  <p>You cannot undo every mistake.</p>
+  <p>You cannot eliminate every consequence.</p>
+  <p>And you cannot obtain everything you desire without sometimes destroying the very things that make life worth living.</p>
+  <p>The different characters demonstrate different responses to these limitations.</p>
+  <div class="chars">
+    <div class="ch"><i>F</i><div><h3>Father rejects them.</h3></div></div>
+    <div class="ch"><i>T</i><div><h3>Tucker exploits them.</h3></div></div>
+    <div class="ch"><i>S</i><div><h3>Scar initially responds to them through revenge.</h3></div></div>
+    <div class="ch"><i>H</i><div><h3>Hohenheim learns to live with them.</h3></div></div>
+    <div class="ch"><i>G</i><div><h3>Greed discovers that possession cannot replace companionship.</h3></div></div>
+    <div class="ch"><i>E</i><div><h3>And Edward eventually accepts them.</h3></div></div>
+  </div>
+  <p style="margin-top:20px">The final resolution is therefore not about Edward becoming the greatest alchemist.</p>
+  <p class="strong">It is about him realising that he does not need alchemy to have a meaningful existence.</p>
+</section>
+
+<section class="finale" id="finale">
+  <h2>The final philosophical thought</h2>
+  <p>There is something particularly beautiful about Edward's final decision.</p>
+  <p>For most of his life, he believes that Equivalent Exchange is the fundamental truth of existence.</p>
+  <p>To obtain something, something of equal value must be lost.</p>
+  <p>But eventually, he discovers that human relationships do not always function through perfect calculations.</p>
+  <p>When people care for one another, they give more than they expect to receive.</p>
+  <p>They help without demanding repayment.</p>
+  <p>They sacrifice without calculating every consequence.</p>
+  <p>They remain beside one another even when there is nothing material to gain.</p>
+  <p>Perhaps this is what Edward finally understands.</p>
+  <p class="hl">The greatest things in life are not always obtained through an exchange. Sometimes they exist because people choose to give something of themselves.</p>
+  <p>And perhaps that is why the story's final philosophy is so powerful.</p>
+  <p>We begin with the belief that everything must have an equivalent price.</p>
+  <p class="hl">We end by recognising that some things are simply beyond calculation.</p>
+</section>
+
+<section class="sec">
+  <h2>Questions worth <span>sitting with</span></h2>
+  <p>These are the questions I find most interesting because they extend beyond the fictional world of alchemy. Tap a card to mark the ones you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="last">
+    <p>And perhaps the most important question:</p>
+    <p>If life does not promise to return what we give, if effort does not guarantee success, if love does not guarantee permanence and if suffering does not always lead to growth, what makes it worth continuing to give, love and try?</p>
+    <p class="t">I think Brotherhood offers a remarkably human answer.</p>
+    <p class="t">Because the value of an action does not always lie in what we receive in return.</p>
+    <p class="t">Sometimes it lies in the person we become through choosing to do it.</p>
+  </div>
+  <div class="read">
+    <h3>FURTHER PHILOSOPHICAL READING</h3>
+    <p>If you want to explore the ideas behind the series beyond the anime, these are particularly relevant:</p>
+    <ul>
+      <li><b>Groundwork of the Metaphysics of Morals</b> · Immanuel Kant<span>Human dignity and the prohibition against treating people merely as means.</span></li>
+      <li><b>Nicomachean Ethics</b> · Aristotle<span>Virtue, character and human flourishing.</span></li>
+      <li><b>Beyond Good and Evil</b> · Nietzsche<span>Morality, ambition and human nature.</span></li>
+      <li><b>Man's Search for Meaning</b> · Viktor Frankl<span>Meaning, suffering and responsibility.</span></li>
+    </ul>
+    <p style="margin:0">These connections are interpretations of the series, rather than claims that its creator intended every philosophical parallel.</p>
+  </div>
+</section>
+</main>
+<footer>Fullmetal Alchemist: Brotherhood · a philosophical reading guide</footer>
+
+<script>
+const Q=[
+{t:"Is equivalent exchange a universal law of life?",b:[
+["p","The principle of Equivalent Exchange is the foundation of alchemy."],
+["p","To obtain something, something of equal value must be given."],
+["p","In alchemy, matter cannot simply appear from nothing. A transmutation requires materials, knowledge and an understanding of the process."],
+["p","Edward and Alphonse initially believe this principle can be applied to almost everything."],
+["p","Their attempt to resurrect their mother is driven by this belief."],
+["p","They believe that if they gather the necessary ingredients and understand the correct formula, they can reverse death."],
+["p","But their experiment fails catastrophically."],
+["p","Edward loses a leg. Alphonse loses his entire body. Edward sacrifices an arm to bind Alphonse's soul to a suit of armour."],
+["p","The brothers discover that some things cannot be restored simply by paying a price."],
+["ans","The philosophical answer"],
+["p","Equivalent Exchange is a useful principle, but it is not a universal description of human existence."],
+["p","Life does not always distribute outcomes according to effort, sacrifice or merit."],
+["p","Some people work incredibly hard and still fail."],
+["p","Some people experience suffering they never deserved."],
+["p","Some people receive opportunities they never earned."],
+["p","The world is not a perfectly balanced economic transaction."],
+["p","And this is where the series begins to challenge its own foundational philosophy."],
+["p","Edward eventually realises that Equivalent Exchange cannot explain everything."],
+["p","Human relationships, compassion and cooperation create possibilities that cannot be reduced to simple transactions."],
+["thinker","Aristotle","Reciprocity"],
+["p","Aristotle explored reciprocity in relationships and the role of mutual exchange in society."],
+["p","But human relationships are not always based on equal contributions."],
+["p","A parent does not calculate whether their child has provided an equivalent amount of love."],
+["p","A friend might help someone without expecting anything in return."],
+["p","A person may sacrifice their time to care for someone who cannot repay them."],
+["p","These relationships are meaningful precisely because they exceed strict calculation."],
+["ex","Real-life example"],
+["p","Imagine helping a friend through a difficult period."],
+["p","You spend hours listening to them, supporting them and helping them recover."],
+["p","You do not necessarily expect an equivalent service in return."],
+["p","You help because their well-being matters to you."],
+["p","This is something Equivalent Exchange cannot fully capture."],
+["deep","Not everything valuable can be measured, and not everything meaningful requires an equal return."]
+]},
+{t:"What makes someone human?",b:[
+["p","Alphonse is one of the most interesting characters in the series because he constantly questions his own humanity."],
+["p","He has no physical body."],
+["p","His soul is attached to a suit of armour."],
+["p","He cannot eat, sleep normally or experience physical sensations in the way other people do."],
+["p","At one point, he even questions whether his memories and personality are genuine."],
+["p","He wonders whether he is truly Alphonse or merely an artificial construction created by Edward."],
+["p","This raises a fundamental philosophical question."],
+["p","Is being human dependent on having a human body?"],
+["ans","The philosophical answer"],
+["p","Humanity cannot be reduced to physical appearance."],
+["p","Our bodies are important to our existence, but our humanity is also connected to consciousness, identity, memory, relationships, emotions and moral responsibility."],
+["p","Alphonse demonstrates compassion even when he cannot experience the world physically in the same way as others."],
+["p","He worries about people."],
+["p","He protects strangers."],
+["p","He questions the morality of his actions."],
+["p","He values life."],
+["p","In many ways, he demonstrates humanity more consistently than characters who possess perfectly normal bodies."],
+["thinker","René Descartes","Mind-body dualism"],
+["p","Descartes explored the relationship between the mind and the body."],
+["p","His philosophical position is commonly associated with mind-body dualism, which distinguishes between the thinking mind and the physical body."],
+["p","Alphonse's existence creates an interesting fictional exploration of this problem."],
+["p","His body is absent, but his consciousness and identity appear to persist."],
+["p","Does that make him less human?"],
+["p","The series encourages us to question whether physical completeness is necessary for personhood."],
+["thinker","John Locke","Personal identity","A deeper connection"],
+["p","Locke associated personal identity with continuity of consciousness and memory."],
+["p","This becomes especially relevant when Alphonse begins doubting his own memories."],
+["p","If his memories could have been artificially constructed, what guarantees that he is the person he believes himself to be?"],
+["p","The question is not merely whether he has a body."],
+["p","It is whether the continuity of his consciousness makes him the same individual."],
+["deep","Humanity is not defined by the completeness of our bodies, but by the depth of our existence, our relationships and our capacity to recognise the value of others."]
+]},
+{t:"Is the pursuit of knowledge worth any price?",b:[
+["p","One of the most fascinating characters in the series is Father."],
+["p","Unlike Edward, who seeks knowledge to restore what he has lost, Father seeks knowledge to transcend the limitations of existence itself."],
+["p","He wants to become a perfect being."],
+["p","He wants to understand everything, control everything and ultimately free himself from the limitations that define ordinary life."],
+["p","His ambition is not simply to become powerful."],
+["p","It is to become something beyond humanity."],
+["p","And that is precisely where his downfall begins."],
+["ans","The philosophical answer"],
+["p","Knowledge is valuable, but the desire to possess unlimited knowledge can become dangerous when it is disconnected from humility and moral responsibility."],
+["p","There is a difference between wanting to understand the universe and believing that understanding the universe gives you the right to control it."],
+["p","Father treats knowledge as something that should eliminate his limitations."],
+["p","But human limitations are not necessarily defects."],
+["p","Our mortality, uncertainty, dependence on others and imperfect understanding are part of what makes human existence meaningful."],
+["thinker","Icarus","The Greek myth of hubris","Mythological connection"],
+["p","In Greek mythology, Icarus flies too close to the sun despite being warned against it."],
+["p","His ambition takes him beyond the limits of his circumstances, and he falls."],
+["p","The story is traditionally interpreted as a warning against hubris: excessive pride and the belief that one is above ordinary limitations."],
+["p","Father represents an extreme version of this idea."],
+["p","He refuses to accept that he has limitations."],
+["p","He considers humanity inferior because human beings experience fear, desire, dependency and death."],
+["p","But in attempting to eliminate these imperfections, he eliminates the very qualities that make existence meaningful."],
+["ex","Real-life example"],
+["p","Consider scientific progress."],
+["p","Scientific knowledge allows humanity to cure diseases, develop technology and improve living conditions."],
+["p","But scientific capability does not automatically provide moral justification."],
+["p","Just because something can be done does not mean it should be done."],
+["p","The development of nuclear weapons is a particularly powerful historical example."],
+["p","The scientific achievement was extraordinary."],
+["p","The consequences demonstrated that knowledge without sufficient ethical responsibility can become catastrophic."],
+["deep","The pursuit of knowledge should expand our understanding of humanity, not convince us that we have outgrown the need for morality."]
+]},
+{t:"Can a good intention justify an unforgivable action?",b:[
+["p","Few characters in the series represent moral corruption as effectively as Shou Tucker."],
+["p","He is a State Alchemist who conducts research into biological transmutation."],
+["p","When his professional position is threatened, he commits an unspeakable act involving his own daughter, Nina, and their dog, Alexander."],
+["p","He combines them into a chimera."],
+["p","His justification is that he wanted to preserve his position and continue his research."],
+["p","But the real horror is that he sacrifices someone who trusts him completely."],
+["ans","The philosophical answer"],
+["p","Intentions matter when evaluating morality, but they cannot erase the consequences of our actions."],
+["p","Tucker demonstrates what happens when an individual begins valuing an objective more than the human beings affected by it."],
+["p","His scientific ambition becomes more important than his daughter's existence."],
+["p","He no longer sees Nina as a person."],
+["p","He sees her as material for an experiment."],
+["p","This is the point at which ambition becomes dehumanisation."],
+["thinker","Immanuel Kant","Human dignity"],
+["p","Kant argued that human beings must always be treated as ends in themselves, never merely as means to someone else's goals."],
+["p","This principle is particularly relevant to Tucker."],
+["p","Nina has her own existence, feelings and dignity."],
+["p","She is not an instrument for her father's career."],
+["p","The same principle applies to Father, the military leadership and the creation of the Philosopher's Stone."],
+["p","They repeatedly treat human lives as resources that can be consumed to achieve a greater objective."],
+["p","A 2025 academic analysis of the series similarly interprets the Philosopher's Stone as a metaphor for power and connects the story's treatment of human lives to Kantian ethics."],
+["ex","Real-life example"],
+["p","Imagine a company that exploits its employees because doing so increases profitability."],
+["p","Its management might argue that the sacrifices are necessary for innovation or economic growth."],
+["p","But economic success does not automatically justify treating people as disposable resources."],
+["deep","The moment you begin treating human beings as tools rather than individuals, even a noble-sounding ambition can become monstrous."]
+]},
+{t:"What is the difference between justice and revenge?",b:[
+["p","Scar is one of the most morally complicated characters in the series."],
+["p","He is a survivor of the Ishvalan genocide."],
+["p","His people were persecuted and slaughtered by the Amestrian military."],
+["p","His family was killed."],
+["p","His community was destroyed."],
+["p","He responds by hunting and killing State Alchemists."],
+["p","At first, he appears to be nothing more than a murderer."],
+["p","But as we understand his history, his actions become more complicated."],
+["p","He is not simply motivated by cruelty."],
+["p","He is responding to extraordinary injustice."],
+["ans","The philosophical answer"],
+["p","Revenge and justice can emerge from the same experience of wrongdoing, but they are not the same thing."],
+["ul",["<b>Revenge</b> seeks to inflict suffering upon those perceived as responsible.","<b>Justice</b> seeks accountability, recognition of wrongdoing and the restoration of moral order."]],
+["p","Scar's initial actions are driven by grief and vengeance."],
+["p","But his character development gradually challenges him to confront the limitations of revenge."],
+["p","Killing more State Alchemists cannot restore Ishval."],
+["p","It cannot bring his family back."],
+["p","And it cannot undo the genocide."],
+["p","His transformation involves recognising that the future cannot be built entirely around the desire to punish the past."],
+["thinker","Friedrich Nietzsche","Ressentiment"],
+["p","Nietzsche explored ressentiment, a form of deep-seated resentment that develops when people experience powerlessness and redirect their suffering into moral hostility."],
+["p","This concept can help us examine Scar's psychological condition."],
+["p","His anger has understandable origins."],
+["p","He has experienced injustice that cannot be ignored."],
+["p","But if his entire identity becomes organised around hatred, then the people who destroyed his world continue determining the direction of his existence."],
+["p","His journey towards a different path is not about forgetting the genocide or absolving the perpetrators."],
+["p","It is about refusing to let revenge become the only possible future."],
+["ex","Real-life example"],
+["p","Consider societies emerging from civil wars or genocides."],
+["p","They face a difficult question:"],
+["p","Should they focus entirely on punishing those responsible, or should they also create conditions in which future generations can coexist?"],
+["p","Accountability matters."],
+["p","But so does preventing the continuation of violence."],
+["deep","Justice must remember the suffering of the past without allowing that suffering to dictate every possibility of the future."]
+]},
+{t:"Can someone who has committed terrible actions ever become a good person?",b:[
+["p","Roy Mustang is a particularly interesting character because he is neither completely innocent nor simply evil."],
+["p","During the Ishvalan Civil War, he participated in the genocide as a State Alchemist."],
+["p","He followed military orders and used his abilities to kill people."],
+["p","Later, he becomes determined to reform Amestris and prevent such atrocities from happening again."],
+["p","But can someone who participated in genocide genuinely become a better person?"],
+["ans","The philosophical answer"],
+["p","People can change, but change does not erase responsibility."],
+["p","A person's past actions remain part of their moral history."],
+["p","However, refusing to acknowledge the possibility of moral development would create another problem."],
+["p","If nobody can ever become better after committing wrongdoing, then moral improvement becomes meaningless."],
+["p","Mustang's struggle is therefore not about declaring himself innocent."],
+["p","It is about accepting responsibility and attempting to create a future in which the same injustice cannot happen again."],
+["p","His relationship with Riza Hawkeye is particularly important because she serves as a reminder of the atrocities they witnessed and participated in."],
+["p","She does not allow him to forget the weight of his ambition."],
+["thinker","Aristotle","Moral character"],
+["p","Aristotle argued that character develops through repeated actions and habits."],
+["p","We become courageous by practising courage."],
+["p","We become just by practising justice."],
+["p","Character is not simply something we claim to possess."],
+["p","It is something demonstrated through our conduct."],
+["p","Mustang's ambition to become Führer only has moral value if his actions support the principles he claims to believe in."],
+["oth","An important counterargument"],
+["p","There is a danger in romanticising redemption."],
+["p","A person who commits terrible actions does not automatically deserve forgiveness simply because they later regret them."],
+["p","The victims have their own experiences, and they are not obligated to participate in the perpetrator's redemption."],
+["deep","Becoming a better person does not mean escaping responsibility for who you once were. It means refusing to continue being that person."]
+]},
+{t:"Is greed inherently evil?",b:[
+["p","Greed is one of the most fascinating homunculi because he openly embraces the desire to possess everything."],
+["p","He wants money, power, women, influence, immortality and companionship."],
+["p","He refuses to pretend that he is above selfish desires."],
+["p","Yet, as the story progresses, we discover something interesting."],
+["p","What Greed truly wants is not simply material wealth."],
+["p","He wants friends."],
+["p","He wants people who choose to remain beside him."],
+["p","He wants relationships that cannot be bought or manufactured."],
+["p","His character gradually exposes a contradiction in the idea of greed."],
+["ans","The philosophical answer"],
+["p","Desire itself is not necessarily evil."],
+["p","Human beings naturally want things."],
+["p","We want security, affection, recognition, achievement and belonging."],
+["p","The problem emerges when desire becomes limitless and begins treating other people as possessions."],
+["p","Greed initially wants to possess everything."],
+["p","But eventually, he discovers that meaningful relationships cannot be obtained through ownership."],
+["p","His development is especially interesting because he does not stop wanting things."],
+["p","Instead, he begins understanding what is genuinely worth wanting."],
+["thinker","Plato","The appetitive soul"],
+["p","In Plato's account of the soul, he distinguishes between rational, spirited and appetitive elements."],
+["p","The appetitive element is associated with bodily desires and material pleasures."],
+["p","A balanced human life requires these desires to be governed by reason."],
+["p","Greed initially allows his desires to define his existence."],
+["p","But his relationship with Ling and his eventual sacrifice suggest that he discovers something beyond immediate gratification."],
+["ex","Real-life example"],
+["p","Someone might spend their life accumulating money, possessions and professional status."],
+["p","But eventually they realise that none of these things guarantees companionship or emotional fulfilment."],
+["p","The desire for more can become endless."],
+["deep","The problem is not wanting something. It is allowing the desire to possess everything to prevent you from appreciating what actually matters."]
+]},
+{t:"What is the danger of trying to eliminate human imperfection?",b:[
+["p","Father's entire existence revolves around rejecting his limitations."],
+["p","He considers human emotions weaknesses."],
+["p","He separates himself from the seven deadly sins because he believes that removing these traits will bring him closer to perfection."],
+["p","But his attempt to eliminate imperfection creates something deeply contradictory."],
+["p","He becomes increasingly dependent on power, control and the suffering of others."],
+["p","He wants to transcend humanity, yet his entire ambition is driven by dissatisfaction with his own existence."],
+["ans","The philosophical answer"],
+["p","Perfection is a dangerous ideal when it requires the destruction of everything that makes life human."],
+["p","Human beings are imperfect."],
+["p","We make mistakes."],
+["p","We experience contradictory emotions."],
+["p","We depend on other people."],
+["p","We are mortal."],
+["p","But these limitations also create opportunities for growth, cooperation, compassion and meaning."],
+["p","Father mistakes the absence of weakness for the presence of greatness."],
+["p","They are not the same thing."],
+["thinker","Friedrich Nietzsche","Self-overcoming"],
+["p","Nietzsche's concept of Übermensch is often misunderstood as the pursuit of physical or intellectual superiority."],
+["p","More accurately, it concerns overcoming inherited values and creating meaning rather than simply conforming to established limitations."],
+["p","Father represents a distorted interpretation of overcoming."],
+["p","He attempts to eliminate weakness through domination."],
+["p","But genuine self-overcoming requires confronting oneself, not simply removing everything one dislikes."],
+["p","Edward's journey is almost the opposite."],
+["p","He eventually accepts that he is limited."],
+["p","He cannot restore everything through alchemy."],
+["p","He cannot control every outcome."],
+["p","And he does not need to become a god to live a meaningful life."],
+["deep","Greatness is not the absence of imperfection. It is the ability to live meaningfully despite it."]
+]},
+{t:"Is sacrifice always noble?",b:[
+["p","Sacrifice is one of the recurring themes of the series."],
+["p","Edward sacrifices his limbs."],
+["p","Alphonse sacrifices his body."],
+["p","Izumi sacrifices something deeply personal through her attempt at human transmutation."],
+["p","Hohenheim spends centuries carrying the burden of the lives trapped within him."],
+["p","But the series presents different kinds of sacrifice."],
+["p","Some are acts of love."],
+["p","Some are consequences of arrogance."],
+["p","Some are imposed upon people who never consented."],
+["p","And some are made in the pursuit of power."],
+["ans","The philosophical answer"],
+["p","Sacrifice is not automatically virtuous."],
+["p","Its moral value depends on why it is made, who bears its consequences and whether the people affected have a choice."],
+["p","Consider three different situations:"],
+["ul",["A person willingly risks their life to protect someone they love.","A government sacrifices thousands of citizens to increase its power.","A parent gives up personal opportunities to care for their child."]],
+["p","All three involve sacrifice, but their moral meanings are radically different."],
+["p","The series challenges the assumption that the amount of suffering someone endures determines the moral value of their actions."],
+["thinker","Utilitarianism versus deontology","Two ethical approaches","Philosophical connection"],
+["p","Two major ethical approaches help explain this distinction."],
+["p","Utilitarianism, associated with thinkers such as Jeremy Bentham and John Stuart Mill, evaluates actions partly through their consequences and their impact on overall well-being."],
+["p","Deontology, particularly Kantian ethics, emphasises moral duties and principles that should not be violated simply because doing so produces a desirable outcome."],
+["p","The military leadership in Amestris frequently uses consequentialist-sounding arguments to justify horrific actions."],
+["p","The supposed greater good becomes an excuse for sacrificing innocent people."],
+["p","Kant's framework challenges this directly: people cannot simply be converted into expendable resources."],
+["ex","Real-life example"],
+["p","Imagine a government justifying the suffering of a minority group by claiming that it benefits national stability."],
+["p","Even if the government believes the outcome is beneficial, it does not automatically make the action morally legitimate."],
+["deep","A sacrifice is not noble simply because someone pays a price. Sometimes the most important moral question is whether they had the right to demand that price from someone else."]
+]},
+{t:"Can a person be defined by their sins?",b:[
+["p","The seven homunculi are manifestations of Father's discarded characteristics."],
+["p","Each represents one of the seven deadly sins:"],
+["ul",["Pride.","Greed.","Lust.","Envy.","Gluttony.","Wrath.","Sloth."]],
+["p","They are fascinating because each represents a particular human weakness taken to an extreme."],
+["p","But there is a deeper question."],
+["p","Are these characteristics inherently evil, or do they become destructive when they dominate a person's existence?"],
+["ans","The philosophical answer"],
+["p","Human desires and emotions are not necessarily immoral in themselves."],
+["p","Ambition can motivate achievement."],
+["p","Anger can motivate resistance against injustice."],
+["p","Envy can reveal something we deeply desire."],
+["p","Pride can give us confidence and self-respect."],
+["p","The problem emerges when these characteristics become uncontrolled and begin determining every decision."],
+["p","Wrath becomes destructive when anger replaces judgement."],
+["p","Pride becomes destructive when self-worth depends on believing everyone else is inferior."],
+["p","Greed becomes destructive when possessing things becomes more important than respecting people."],
+["thinker","Aristotle","The doctrine of the mean"],
+["p","Aristotle proposed that virtue often lies between two extremes."],
+["p","For example:"],
+["ul",["Courage lies between cowardice and recklessness.","Generosity lies between stinginess and wastefulness.","Proper pride lies between excessive vanity and undue self-deprecation."]],
+["p","This is not a mathematical formula."],
+["p","It is an argument that moral excellence requires balance and practical judgement."],
+["p","The homunculi illustrate what happens when human tendencies become absolute."],
+["p","They are no longer balanced aspects of a personality."],
+["p","They become entire identities."],
+["oth","A particularly interesting example: Wrath"],
+["p","King Bradley is perhaps the most disturbing example."],
+["p","He represents Wrath, but he is also disciplined, intelligent and remarkably controlled."],
+["p","He does not constantly behave like an angry person."],
+["p","This challenges the simplistic idea that evil must always look emotionally unstable."],
+["p","His character demonstrates that cruelty can exist alongside extraordinary composure."],
+["deep","A human characteristic does not define someone's morality by itself. What matters is how that characteristic governs their actions and relationships."]
+]},
+{t:"Is humanity defined by our ability to feel pain?",b:[
+["p","This question brings us back to Alphonse, but it also connects to Greed, the homunculi and Father."],
+["p","Alphonse cannot experience physical sensations normally."],
+["p","The homunculi possess extraordinary abilities and bodies that are difficult to destroy."],
+["p","Father wants to eliminate the limitations that make human beings vulnerable."],
+["p","Yet the series repeatedly suggests that vulnerability is not simply a weakness."],
+["p","It is part of what makes relationships meaningful."],
+["ans","The philosophical answer"],
+["p","Pain is not what makes someone human."],
+["p","People who experience little or no physical pain are no less human."],
+["p","But the capacity to recognise suffering, empathise with others and respond compassionately is central to the series' understanding of humanity."],
+["p","Alphonse is willing to endure tremendous hardship to protect others."],
+["p","He recognises that other people's suffering matters, even when he cannot physically experience it himself."],
+["p","The homunculi, meanwhile, frequently struggle to understand why humans value things that appear temporary or irrational."],
+["thinker","David Hume","Sympathy"],
+["p","Hume explored the importance of sympathy in human moral judgement."],
+["p","He argued that our moral lives are deeply connected to our ability to respond to the experiences and feelings of others."],
+["p","This is a useful lens for understanding Alphonse."],
+["p","His compassion is not dependent on physical sensation."],
+["p","It emerges through his recognition of other people's experiences."],
+["p","And that recognition shapes his moral decisions."],
+["deep","Humanity is not measured by how much suffering we can endure, but by whether we recognise that the suffering of others matters."]
+]},
+{t:"What is the true price of becoming powerful?",b:[
+["p","The Philosopher's Stone is initially presented as the ultimate solution to the Elric brothers' problems."],
+["p","It supposedly allows alchemists to bypass the restrictions of Equivalent Exchange."],
+["p","But eventually, Edward and Alphonse discover its actual cost."],
+["p","The Stone is created through human lives."],
+["p","It contains the souls of people who have been sacrificed to produce extraordinary power."],
+["p","The object that promises freedom from sacrifice is itself constructed through the greatest possible sacrifice."],
+["p","This is one of the most effective philosophical contradictions in the series."],
+["ans","The philosophical answer"],
+["p","Power often creates the illusion that consequences can be avoided."],
+["p","A person with enough wealth, influence or authority may begin believing that ordinary moral restrictions no longer apply to them."],
+["p","But power does not eliminate the consequences of an action."],
+["p","It can simply transfer those consequences to people who have less power."],
+["p","The Philosopher's Stone is a physical representation of this injustice."],
+["p","Its apparent value is enormous because its real cost is hidden."],
+["thinker","Karl Marx","Exploitation"],
+["p","Marx examined how systems of economic power can conceal the exploitation underlying the production of wealth."],
+["p","The Philosopher's Stone can be interpreted through a similar framework."],
+["p","Its power appears to belong to the person holding it."],
+["p","But the lives and suffering of countless individuals are embedded within it."],
+["p","The person benefiting from the object does not necessarily experience the cost themselves."],
+["p","This is also reflected in Amestris as a political system."],
+["p","The military leadership uses ordinary citizens and entire populations as instruments in a larger plan."],
+["p","A 2010 philosophical essay on the series examines precisely these connections between Equivalent Exchange, economic value, exploitation and humanism."],
+["ex","Real-life example"],
+["p","Consider products created through exploitative labour."],
+["p","The consumer sees an inexpensive product."],
+["p","The company sees profitability."],
+["p","But somewhere in the production process, workers may be experiencing unsafe conditions, inadequate wages or exploitation."],
+["p","The low price does not mean the product has no cost."],
+["p","It means someone else may be paying it."],
+["deep","Whenever something appears to offer extraordinary benefits at little personal cost, it is worth asking who is actually paying the price."]
+]},
+{t:"Can love exist without possession?",b:[
+["p","The relationship between Edward and Winry provides a quieter philosophical contrast to Father's obsession with control."],
+["p","Edward initially approaches life through Equivalent Exchange."],
+["p","He believes that everything requires a corresponding sacrifice."],
+["p","But his relationship with Winry gradually exposes the limitations of this transactional understanding."],
+["p","Love is not something that can be calculated with mathematical precision."],
+["p","You cannot guarantee that someone will love you because you have sacrificed enough for them."],
+["p","You cannot purchase affection through suffering."],
+["ans","The philosophical answer"],
+["p","Love becomes meaningful when it recognises the independence of another person."],
+["p","It does not require ownership."],
+["p","It does not require perfect reciprocity."],
+["p","It requires allowing another person to exist beyond your expectations."],
+["p","This is also visible in Edward's relationship with Alphonse."],
+["p","Edward's devotion to his brother is not about possessing him or controlling his future."],
+["p","It is about wanting him to live a complete life, even when doing so demands enormous personal sacrifice."],
+["thinker","Martin Buber","I-Thou"],
+["p","Buber's I-Thou philosophy is relevant here."],
+["p","A genuine relationship involves encountering another person as an independent subject, rather than treating them as an object that fulfils our needs."],
+["p","Father wants to possess the power of God."],
+["p","Greed initially wants to possess everything."],
+["p","Edward gradually discovers that the things most worth protecting cannot be possessed in that sense."],
+["deep","Love is not about acquiring another person. It is about recognising their freedom while choosing to stand beside them."]
+]},
+{t:"Is giving up your greatest strength sometimes the greatest victory?",b:[
+["p","This is perhaps the most important question of the entire series."],
+["p","In the final confrontation, Edward faces a decision that fundamentally changes his existence."],
+["p","He eventually offers his Gate of Truth, giving up his ability to perform alchemy, to bring Alphonse back."],
+["p","Think about what this means."],
+["p","Alchemy has been Edward's greatest talent."],
+["p","It has been his profession, his identity and the foundation of his journey."],
+["p","He has spent years pursuing the Philosopher's Stone to restore his brother."],
+["p","But in the end, he does not use some ultimate alchemical technique."],
+["p","He gives up alchemy itself."],
+["ans","The philosophical answer"],
+["p","Edward finally understands that his brother's life is more valuable than the power he possesses."],
+["p","His sacrifice is not a transaction designed to obtain greater power."],
+["p","It is a decision to relinquish something that has defined him because he recognises something more important."],
+["p","Throughout the series, he has been trying to overcome limitations through alchemy."],
+["p","In the end, he accepts that he does not need alchemy to have a meaningful existence."],
+["thinker","Søren Kierkegaard","The limits of rational calculation"],
+["p","Kierkegaard explored the limits of purely rational approaches to human existence."],
+["p","Certain commitments cannot be reduced to calculations of personal advantage."],
+["p","Edward's decision reflects this."],
+["p","He does not approach the final exchange as an ambitious alchemist trying to maximise his gains."],
+["p","He acts out of love for his brother."],
+["p","The decision is meaningful precisely because he is willing to surrender something he deeply values without expecting to become more powerful."],
+["thinker","Stoicism","Identity beyond talent","A connection to"],
+["p","Stoicism teaches that external abilities, possessions and status should not become the ultimate foundation of our identity."],
+["p","Edward loses the ability to perform alchemy."],
+["p","But he does not lose his intelligence, relationships, courage or capacity to live."],
+["p","His identity was never supposed to be limited to his greatest talent."],
+["deep","Sometimes the greatest demonstration of strength is recognising that you no longer need the thing you once believed made you powerful."]
+]}
+];
+
+const BQ=[
+"What is the actual price of human ambition?",
+"Can something morally wrong ever be justified by a good intention?",
+"What makes someone human?",
+"Is sacrifice necessary for personal growth?",
+"Can we create something meaningful without suffering?",
+"What happens when human beings begin treating other human beings as expendable?",
+"Is the pursuit of perfection itself a form of arrogance?"
+];
+document.getElementById('bq').innerHTML=BQ.map(x=>`<div>${x}</div>`).join('');
+document.querySelectorAll('.bq div').forEach(d=>d.onclick=()=>d.classList.toggle('on'));
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{
+  const n=i+1;let s='';
+  q.b.forEach(b=>{
+    const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='ul')s+='<ul>'+b[1].map(x=>`<li>${x}</li>`).join('')+'</ul>';
+    else if(k==='ans')s+=`<span class="lab ans">${b[1]}</span>`;
+    else if(k==='ex')s+=`<span class="lab ex">${b[1]}</span>`;
+    else if(k==='oth')s+=`<span class="lab oth">${b[1]}</span>`;
+    else if(k==='thinker')s+=`<div class="thinker"><div class="ic">${b[1][0]}</div><div><small>${b[3]||'Philosophical connection'} · ${b[2]}</small><strong>${b[1]}</strong></div></div>`;
+    else if(k==='deep')s+=`<div class="deep"><b>The deeper idea</b>${b[1]}</div>`;
+  });
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${n}</span>${q.t}</a>`;
+});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>◆</span>Symbolism</a>';
+
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+
+// embers
+['hero','finale'].forEach(id=>{const c=document.getElementById(id);for(let i=0;i<18;i++){const e=document.createElement('i');e.className='ember';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(6+Math.random()*8)+'s';e.style.animationDelay=(-Math.random()*10)+'s';c.appendChild(e)}});
+
+const L=[
+"If Equivalent Exchange does not apply to human relationships, what actually determines the value of something?",
+"Is the pursuit of perfection ultimately a rejection of what makes us human?",
+"Can someone who has committed unforgivable actions genuinely become a better person, or will their past always define them?",
+"Is revenge a form of justice, or does it simply allow the original injustice to continue through another person?",
+"If knowledge gives us the ability to do something, does that create a moral responsibility to consider whether we should do it?",
+"Is suffering necessary for personal growth, or have we romanticised suffering because we struggle to accept its randomness?",
+"Can someone be considered human without a physical body, or is humanity fundamentally connected to consciousness and relationships?",
+"Is ambition a virtue until it becomes more important than the people affected by it?",
+"If you had the ability to obtain everything you wanted, what would prevent you from becoming like Father?",
+"If you had to sacrifice the one thing that defines you to save someone you love, would you still consider yourself the same person afterwards?"
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body>
+</html>

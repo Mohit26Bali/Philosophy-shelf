@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slumberland (2022) — The Philosophy of Dreams, Loss, and Letting Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1330; --night2:#1b2a5c; --bg:#f6f1fb; --card:rgba(255,255,255,.78); --line:#e0d4f0;
+  --ink:#2b2547; --muted:#6f6890; --rose:#d9779b; --lilac:#9a86e0; --mint:#4fbf9f; --gold:#f2b866; --dawn:#ffd9b0;
+  --head:'Cormorant Garamond',Georgia,serif; --sans:'Nunito',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;background:var(--bg)}
+.dm{position:fixed;top:0;left:0;right:0;height:8px;z-index:60;background:rgba(43,37,71,.35)}
+.dm i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lilac),var(--rose),var(--gold))}
+.dm b{position:absolute;top:-3px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e8dcff 60%,#b9a6f0);box-shadow:0 0 10px 3px rgba(255,255,255,.7)}
+.bar{position:fixed;top:8px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:rgba(246,241,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{font:600 20px var(--head);font-style:italic;color:var(--ink)}
+.brand small{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rose);margin-left:8px;font-style:normal}
+.bar button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 16px;font:600 14px var(--sans);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(340px,88vw);background:#fbf8ff;border-left:1px solid var(--line);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:9px 10px;border-radius:12px;font-size:15px;line-height:1.4}
+.drawer a:hover{background:rgba(154,134,224,.12);color:var(--ink)}
+.drawer a span{color:var(--rose);font-weight:700;margin-right:8px}
+.scrim{position:fixed;inset:0;background:rgba(20,16,40,.5);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:120px 22px 56px;background:linear-gradient(180deg,#070d24 0%,#14224f 55%,#2a3a7a 100%);color:#f3eefc}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.mist{position:absolute;border-radius:50%;background:rgba(190,175,255,.18);filter:blur(30px);animation:md var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes md{from{transform:translateX(-50vw)}to{transform:translateX(150vw)}}
+.pearl{position:absolute;bottom:-30px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#ece2ff 45%,#b9a6f0 100%);box-shadow:0 0 14px 4px rgba(220,205,255,.55);animation:pr var(--d) ease-in infinite;animation-delay:var(--dl);opacity:0}
+@keyframes pr{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}100%{transform:translate(var(--x),-105vh);opacity:0}}
+.lh{position:absolute;left:50%;top:17%;width:110px;height:200px;margin-left:-55px}
+.lh svg{width:110px;height:200px;display:block;position:relative;z-index:2}
+.bm{position:absolute;left:55px;top:42px;width:min(78vw,420px);height:90px;margin-top:-45px;background:linear-gradient(90deg,rgba(255,240,190,.8),rgba(255,240,190,0));clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);transform-origin:0 50%;animation:sw 7s ease-in-out infinite alternate;z-index:1}
+.bm.r{transform:scaleX(-1);transform-origin:0 50%;animation-name:sw2}
+@keyframes sw{from{transform:rotate(-16deg)}to{transform:rotate(12deg)}}
+@keyframes sw2{from{transform:scaleX(-1) rotate(-12deg)}to{transform:scaleX(-1) rotate(16deg)}}
+.sea{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,rgba(60,80,160,.55),#0b1330)}
+.wv{position:absolute;left:0;width:200%;top:-18px;animation:wvm 16s linear infinite}
+@keyframes wvm{to{transform:translateX(-50%)}}
+.hero .in{position:relative;max-width:760px;margin:0 auto;width:100%;z-index:5}
+.lt{display:inline-block;font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#d9ccff;border:1px solid rgba(217,204,255,.5);padding:3px 14px;border-radius:999px}
+.hero h1{font-family:var(--head);font-weight:600;font-style:italic;font-size:clamp(54px,15vw,112px);line-height:.98;margin:14px 0 10px;color:#fff;text-shadow:0 0 34px rgba(190,175,255,.7);animation:mi 2.4s ease-out both}
+@keyframes mi{from{opacity:0;filter:blur(14px);transform:translateY(30px)}}
+.hero .sub{display:block;font:600 clamp(16px,4vw,20px)/1.45 var(--sans);color:#e6dcff;max-width:560px;animation:mi 2.4s .5s ease-out both}
+.cq{margin-top:22px;padding:16px 18px;border:1px solid rgba(255,240,190,.55);border-radius:18px;background:rgba(255,240,190,.08);box-shadow:0 0 40px rgba(255,240,190,.15);font:500 clamp(19px,4.6vw,24px)/1.4 var(--head);font-style:italic;color:#fff3c8;max-width:620px;animation:mi 2.4s 1s ease-out both}
+.cq b{display:block;font:700 11px var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.scroll{margin-top:16px;color:#cfc2f5;font:700 12px var(--sans);letter-spacing:.22em;text-transform:uppercase;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.warn{margin:30px 0 0;padding:12px 18px;border:1px dashed var(--rose);background:rgba(217,119,155,.08);border-radius:14px;font-size:15px}
+.warn b{font:700 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rose);margin-right:6px}
+.intro{padding:34px 0 10px}
+.intro p{font-size:19px;margin:0 0 16px}
+.intro .big{font-family:var(--head);font-style:italic;font-weight:600;font-size:clamp(24px,5.2vw,32px);line-height:1.35;color:#5a3f9a;border-left:4px solid var(--rose);padding-left:18px;margin:26px 0}
+.q{margin:44px 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px 26px;position:relative;overflow:hidden;box-shadow:0 10px 40px -18px rgba(120,90,200,.35);opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+.q.show{opacity:1;transform:none;filter:none}
+.q::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,200,230,.25),rgba(190,180,255,.18) 45%,rgba(170,240,220,.25));pointer-events:none}
+.q>*{position:relative}
+.q::after{content:attr(data-n);position:absolute;right:14px;top:-14px;font-family:var(--head);font-size:130px;font-weight:600;color:rgba(154,134,224,.14);line-height:1;pointer-events:none}
+.q h2{font-family:var(--head);font-weight:600;font-size:clamp(27px,5.8vw,35px);line-height:1.15;margin:0 0 20px}
+.q h2 em{display:inline-block;font:700 11px var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;background:linear-gradient(90deg,var(--lilac),var(--rose));color:#fff;padding:2px 12px;border-radius:999px;margin-bottom:10px}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:18px 20px;border-radius:20px;background:radial-gradient(ellipse at 15% 0,rgba(242,184,102,.3),rgba(242,184,102,.06));border:1px solid rgba(242,184,102,.7);font-family:var(--head);font-weight:600;font-style:italic;font-size:22.5px;line-height:1.45;color:#6a3d8a}
+.deep b{display:block;font:700 11px var(--sans);font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin-bottom:4px}
+/* visuals */
+.viz{margin:16px 0 20px;background:linear-gradient(160deg,#241a52,#33276f);color:#f1ebff;border-radius:20px;padding:14px;overflow:hidden}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#cfc2f5;font-size:14.5px;margin-top:8px;line-height:1.5}
+.vt{font:600 12px var(--sans);fill:#f1ebff;text-anchor:middle}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:rgba(255,255,255,.08);color:#cfc2f5;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 6px;font:700 12px var(--sans);letter-spacing:.04em;cursor:pointer}
+.tabs button.on{background:#fff;color:#33276f;border-color:#fff}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .6s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:linear-gradient(90deg,var(--lilac),var(--rose));color:#fff;border:0;border-radius:999px;padding:11px;font:700 14px var(--sans);letter-spacing:.08em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--rose);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#b9a6f0}
+.cave .sh{transition:opacity 1s}
+.cave.turn .sh{opacity:0}
+.cave .real{opacity:0;transition:opacity 1.2s .3s}
+.cave.turn .real{opacity:1}
+.cave .fire{transition:opacity 1s}
+.cave:not(.turn) .fire{opacity:.35}
+.thr line{stroke:#ffd98a;stroke-width:2.5;stroke-linecap:round}
+.thr .nd{fill:#ffd98a}
+#ghost{transition:opacity .4s}
+.run{animation:rn 3s linear infinite}
+@keyframes rn{from{transform:translateX(-20px)}to{transform:translateX(20px)}}
+/* sections */
+.sec{margin:70px 0 20px}
+.sec h2{font-family:var(--head);font-weight:600;font-size:clamp(28px,6vw,40px);margin:0 0 10px;line-height:1.15}
+.sec h2 span{color:var(--rose);font-style:italic}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:480px}
+th{background:#efe7fb;color:#5a3f9a;text-align:left;font:700 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:rgba(154,134,224,.08)}
+.syms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:20px}
+.sym{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;text-align:center;transition:transform .3s,box-shadow .3s}
+.sym:hover{transform:translateY(-6px);box-shadow:0 14px 34px -14px rgba(154,134,224,.6)}
+.sym svg{width:88px;height:88px;margin-bottom:6px}
+.sym h3{font:600 26px var(--head);margin:0 0 6px;color:#5a3f9a}
+.sym p{margin:0;font-size:15px;color:var(--muted);line-height:1.6}
+/* finale */
+.finale{position:relative;margin-top:80px;padding:90px 22px 150px;overflow:hidden;background:linear-gradient(180deg,var(--bg),#ffe9d2 55%,#ffd2a8)}
+.finale .sun{position:absolute;left:50%;bottom:-300px;width:min(600px,140vw);height:min(600px,140vw);margin-left:calc(min(600px,140vw)/-2);border-radius:50%;background:radial-gradient(circle,#fff6dc 0,#ffd98a 28%,rgba(255,190,120,.5) 52%,rgba(255,190,120,0) 70%);transform:translateY(var(--sy,0));pointer-events:none}
+.finale .fin-in{max-width:760px;margin:0 auto;position:relative;z-index:2}
+.finale h2{font-family:var(--head);font-weight:600;font-size:clamp(28px,6vw,40px);margin:0 0 20px;line-height:1.15}
+.finale h2 span{color:var(--rose);font-style:italic}
+.finale p{margin:0 0 15px;font-size:18.5px}
+.finale .hl{font-family:var(--head);font-style:italic;font-weight:600;font-size:25px;line-height:1.4;color:#6a3d8a;border-left:4px solid rgba(217,119,155,.35);padding-left:16px;margin:24px 0;opacity:.45;transition:all 1s}
+.finale .hl.lit{opacity:1;border-color:var(--rose)}
+.qs{display:grid;gap:12px;margin-top:20px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px 18px 62px;position:relative;cursor:pointer;transition:all .3s}
+.fc:hover{border-color:var(--lilac)}
+.fc.open{border-color:var(--rose);background:linear-gradient(135deg,rgba(217,119,155,.16),var(--card))}
+.fc i{position:absolute;left:14px;top:12px;width:36px;height:36px;border-radius:50%;background:#efe7fb;color:#5a3f9a;font:700 15px var(--sans);font-style:normal;display:grid;place-items:center}
+.fc.open i{background:var(--rose);color:#fff}
+.fin{margin:34px 0 0;padding:28px 24px;border:1px dashed var(--rose);border-radius:24px;font-family:var(--head);font-style:italic;font-weight:600;font-size:25px;line-height:1.45;color:#6a3d8a;text-align:center;background:rgba(255,255,255,.6)}
+.fin p{margin:0 0 12px}.fin p:last-child{margin:0;color:var(--ink)}
+footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.1em;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:16.5px}.q{padding:28px 18px 28px 20px}.q::after{font-size:92px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none;filter:none}.finale .hl{opacity:1}.pearl{opacity:.7}}
+</style>
+</head>
+<body>
+<div class="dm"><i id="dfl"></i><b id="dpr"></b></div>
+<div class="bar"><div class="brand">Slumberland<small id="dlab">asleep</small></div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+  <div id="stars"></div><div id="mists"></div><div id="pearls"></div>
+  <div class="lh">
+    <div class="bm"></div><div class="bm r"></div>
+    <svg viewBox="0 0 110 200" aria-hidden="true"><path d="M30 196L40 62h30l10 134z" fill="#ece4ff"/><path d="M36 96h38l-2 22H38zM33 140h44l-3 22H36z" fill="#9a86e0" opacity=".8"/><rect x="36" y="42" width="38" height="22" rx="3" fill="#ffe9a8"/><path d="M32 42l23-24 23 24z" fill="#b9a6f0"/><circle cx="55" cy="14" r="4" fill="#ffe9a8"/><circle cx="55" cy="53" r="9" fill="#fff6d0"/><path d="M20 198h70" stroke="#6a5aa8" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div class="sea"><svg class="wv" viewBox="0 0 800 40" preserveAspectRatio="none" height="40"><path d="M0 18Q50 2 100 18T200 18T300 18T400 18T500 18T600 18T700 18T800 18V40H0z" fill="rgba(90,110,190,.55)"/></svg></div>
+  <div class="in">
+    <span class="lt">2022 · A philosophical reading guide</span>
+    <h1>Slumberland</h1>
+    <span class="sub">The Philosophy of Dreams, Loss, and Letting Go</span>
+    <div class="cq"><b>Central question</b>If you could enter a world where anything was possible and reunite with someone you had lost, would you ever want to wake up?</div>
+    <div class="scroll">↓ scroll to begin</div>
+  </div>
+</header>
+
+<main>
+<div class="warn"><b>Spoilers</b>Spoilers ahead.</div>
+<section class="intro">
+  <p>Slumberland, directed by Francis Lawrence, appears to be a fantasy adventure about a young girl travelling through dreams to find her deceased father. But beneath its imaginative landscapes and strange creatures lies something more emotionally complicated.</p>
+  <p>It explores grief, escapism, the fear of growing up, the unreliability of memory, and the difficult distinction between holding on to someone and refusing to accept their absence.</p>
+  <div class="big">Nemo's journey is not simply about finding her father. It is about discovering that loving someone does not mean remaining trapped in the world where they still exist.</div>
+</section>
+
+<div id="questions"></div>
+
+<section class="sec" id="symbols">
+  <h2>Symbolism in <span>Slumberland</span></h2>
+  <div class="syms">
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M28 76L33 28h14l5 48z" fill="#ece4ff"/><path d="M31 46h18l-1 10H32z" fill="#9a86e0"/><rect x="31" y="18" width="18" height="12" rx="2" fill="#ffd98a"/><path d="M28 18l12-12 12 12z" fill="#d9779b"/><path d="M10 76h60" stroke="#6a5aa8" stroke-width="3" stroke-linecap="round"/></svg><h3>The lighthouse</h3><p>Represents Nemo's connection to her father, childhood, safety, and the world she wishes she could return to. It is both a physical home and an emotional anchor.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M40 40m-4 0a4 4 0 1 1 8 0a8 8 0 1 1-16 0a14 14 0 1 1 28 0a20 20 0 1 1-40 0a26 26 0 1 1 52 0" fill="none" stroke="#9a86e0" stroke-width="3" stroke-linecap="round"/><circle cx="62" cy="16" r="4" fill="#ffd98a"/><circle cx="14" cy="62" r="3" fill="#d9779b"/></svg><h3>Slumberland</h3><p>Represents imagination, possibility, and emotional escape. It is a world where Nemo can explore what reality denies her, but it also tests her willingness to confront reality.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><defs><radialGradient id="pg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#ece2ff"/><stop offset="1" stop-color="#b9a6f0"/></radialGradient></defs><circle cx="28" cy="44" r="16" fill="url(#pg)"/><circle cx="54" cy="34" r="12" fill="url(#pg)"/><circle cx="46" cy="58" r="9" fill="url(#pg)"/></svg><h3>The magical pearls</h3><p>Represent the temptation to believe that loss can be undone. They embody the hope of recovering something that reality has taken away.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M10 60C24 20 36 64 48 34S66 40 72 16" fill="none" stroke="#d9779b" stroke-width="4" stroke-linecap="round"/><path d="M62 12l12 2-6 10z" fill="#d9779b"/><circle cx="14" cy="64" r="3" fill="#9a86e0"/></svg><h3>Flip</h3><p>Represents freedom, adventure, and the temptation to avoid painful truths. His development reveals that even those who appear fearless may be running from something.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><rect x="18" y="26" width="44" height="42" rx="3" fill="#ece4ff" stroke="#9a86e0" stroke-width="3"/><path d="M14 28L40 8l26 20" fill="none" stroke="#9a86e0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="34" y="42" width="14" height="26" rx="2" fill="#ffd98a"/></svg><h3>Philip</h3><p>Represents the unfamiliar future. He cannot replace Nemo's father, but he offers the possibility of a different kind of family and belonging.</p></div>
+    <div class="sym"><svg viewBox="0 0 80 80"><path d="M6 56h68" stroke="#9a86e0" stroke-width="3" stroke-linecap="round"/><path d="M20 56a20 20 0 0 1 40 0z" fill="#ffd98a"/><g stroke="#f2b866" stroke-width="3" stroke-linecap="round"><path d="M40 22v-8M18 34l-6-5M62 34l6-5M8 48H2M72 48h6"/></g></svg><h3>Waking up</h3><p>Represents acceptance, maturity, and the decision to participate in life even when it cannot give us everything we want.</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Philosophical connections <span>at a glance</span></h2>
+  <div class="tw"><table>
+  <thead><tr><th>Philosopher / Theory</th><th>Connection to the film</th></tr></thead>
+  <tbody>
+  <tr><td>Plato</td><td>Dreams, illusion, and the search for reality</td></tr>
+  <tr><td>Søren Kierkegaard</td><td>Despair and difficulty accepting reality</td></tr>
+  <tr><td>John Locke</td><td>Memory and personal identity</td></tr>
+  <tr><td>Martin Buber</td><td>Recognising others as independent individuals</td></tr>
+  <tr><td>Friedrich Nietzsche</td><td>Self-overcoming and genuine freedom</td></tr>
+  <tr><td>Jean-Paul Sartre</td><td>Choices beyond circumstances</td></tr>
+  <tr><td>Aristotle</td><td>Happiness as meaningful human flourishing</td></tr>
+  <tr><td>Albert Camus</td><td>Living meaningfully despite irreversible loss</td></tr>
+  <tr><td>Winnicott</td><td>Imagination and emotional development</td></tr>
+  <tr><td>Continuing Bonds Theory</td><td>Maintaining a relationship through memory after death</td></tr>
+  </tbody></table></div>
+</section>
+</main>
+
+<section class="finale" id="finale">
+  <div class="sun" id="sun"></div>
+  <div class="fin-in">
+  <h2>The deeper tragedy of <span>Slumberland</span></h2>
+  <p>There is something particularly painful about Nemo's situation.</p>
+  <p>She is not simply trying to escape an unpleasant reality. She is trying to return to a world in which someone she loved was still alive.</p>
+  <p>That makes her desire understandable, perhaps even inevitable.</p>
+  <p>But the film's most important insight is that grief can sometimes make the past appear more valuable than the possibilities of the future.</p>
+  <p>We begin to believe that moving forward means leaving someone behind.</p>
+  <p>That is not necessarily true.</p>
+  <div class="hl">There is a difference between letting go of someone and letting go of the belief that life must remain exactly as it was when they were here.</div>
+  <p>Nemo's father does not need to be physically present for his love, influence, and memories to remain meaningful.</p>
+  <p>And Philip does not need to become her father for him to become someone she loves.</p>
+  <p>Perhaps that is what growing up really involves: discovering that love is not limited to one person, one place, or one period of our lives.</p>
+  <div class="hl">We can lose something irreplaceable and still find something worth living for.</div>
+  <p>The film ultimately suggests that the purpose of dreams is not always to help us escape reality. Sometimes they help us find the courage to return to it.</p>
+  </div>
+</section>
+
+<main>
+<section class="sec">
+  <h2>Questions worth <span>sitting with</span></h2>
+  <p style="color:var(--muted)">Tap a card to mark the questions you want to think about.</p>
+  <div class="qs" id="qs"></div>
+  <div class="fin">
+    <p>One final thought:</p>
+    <p>Perhaps the saddest part of growing up is realising that we cannot return to certain moments, no matter how desperately we wish to.</p>
+    <p>But perhaps the beautiful part is realising that we do not have to.</p>
+    <p>Some memories are meant to be carried, not revisited forever.</p>
+  </div>
+</section>
+</main>
+<footer>Slumberland · a philosophical reading guide</footer>
+
+<script>
+const DEPTH=`<div class="viz"><svg viewBox="0 0 300 130"><rect x="20" y="28" width="90" height="80" rx="8" fill="#f1ebff" id="rw" opacity="1"/><path d="M65 28v80M20 68h90" stroke="#9a86e0" stroke-width="3"/><text class="vt" x="65" y="22">real world</text><circle id="dc" cx="225" cy="68" r="14" fill="#ffd98a"/><circle cx="225" cy="68" r="34" fill="none" stroke="#9a86e0" stroke-dasharray="3 6" stroke-width="2"/><text class="vt" x="225" y="22">the dream</text></svg><input type="range" class="rng" id="dr" min="0" max="100" value="10"><div class="lab"><span>visiting</span><span>refusing to leave</span></div><small id="dt">It gives her somewhere to express emotions she cannot yet articulate in ordinary life.</small></div>`;
+const HOLD=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Remembering</button><button data-m="B">Refusing to let go</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 130"><circle cx="70" cy="80" r="11" fill="#ffd98a"/><path d="M84 80C130 80 170 40 270 40" fill="none" stroke="#b9a6f0" stroke-width="3" stroke-dasharray="4 6"/><g fill="#f1ebff"><rect x="40" y="22" width="26" height="20" rx="3"/><rect x="74" y="16" width="26" height="20" rx="3"/></g><text class="vt" x="70" y="112">photos, recordings</text><text class="vt" x="240" y="62">the present</text></svg></div><div class="B"><svg viewBox="0 0 300 130"><circle cx="70" cy="80" r="11" fill="#ffd98a"/><ellipse cx="70" cy="80" rx="40" ry="26" fill="none" stroke="#d9779b" stroke-width="3" stroke-dasharray="5 5"/><path d="M130 80h130" stroke="#6a5aa8" stroke-width="3" stroke-dasharray="3 7"/><path d="M168 66l24 28M192 66l-24 28" stroke="#d9779b" stroke-width="4" stroke-linecap="round"/><text class="vt" x="70" y="122">circling the past</text><text class="vt" x="240" y="72">the present</text></svg></div></div><small>These can be part of a meaningful connection. The problem is when recovering the past blocks the present.</small></div>`;
+const CAVE=`<div class="viz"><svg viewBox="0 0 300 150" class="cave" id="cave"><rect width="300" height="150" rx="10" fill="#1a1240"/><g class="sh" fill="#0a0620"><ellipse cx="90" cy="60" rx="22" ry="12"/><path d="M150 50l14 24h-28z"/><rect x="200" y="46" width="26" height="26" rx="3"/></g><g class="fire"><circle cx="150" cy="128" r="12" fill="#ffd98a"/><circle cx="150" cy="128" r="26" fill="rgba(255,217,138,.25)"/></g><g class="real"><circle cx="90" cy="74" r="14" fill="#d9779b"/><path d="M150 58l16 30h-32z" fill="#9a86e0"/><rect x="198" y="62" width="30" height="28" rx="4" fill="#4fbf9f"/></g><text class="vt" x="150" y="20" id="cvt">shadows on the wall</text></svg><button class="btn" id="cb">Turn around</button><small id="cc">The comfort they provide is not the same as truth.</small></div>`;
+const MEMF=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Part of who I am</button><button data-m="B">The only standard</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 130"><circle cx="150" cy="65" r="52" fill="none" stroke="#b9a6f0" stroke-width="3"/><rect x="128" y="50" width="44" height="32" rx="4" fill="#ffd98a"/><g fill="#9ce6cf"><circle cx="40" cy="30" r="8"/><circle cx="262" cy="96" r="8"/></g><text class="vt" x="150" y="122">memories help build who I am</text></svg></div><div class="B"><svg viewBox="0 0 300 130"><rect x="20" y="20" width="100" height="90" rx="6" fill="#ffd98a"/><text x="70" y="70" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="18" fill="#33276f">who I was</text><g fill="#9ce6cf"><circle cx="190" cy="36" r="10"/><circle cx="238" cy="70" r="10"/><circle cx="196" cy="100" r="10"/></g><g stroke="#d9779b" stroke-width="3" stroke-linecap="round"><path d="M180 30l20 12M180 42l20-12M228 64l20 12M228 76l20-12M186 94l20 12M186 106l20-12"/></g><text class="vt" x="220" y="124">never quite enough</text></svg></div></div><small>The memories are meaningful. They can also become a standard no new relationship is allowed to meet.</small></div>`;
+const BUBER=`<div class="viz"><div class="tabs"><button class="on" data-m="A">I-It</button><button data-m="B">I-Thou</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><circle cx="60" cy="60" r="12" fill="#ffd98a"/><rect x="170" y="36" width="90" height="48" rx="6" fill="rgba(255,255,255,.1)" stroke="#d9779b" stroke-width="2" stroke-dasharray="4 4"/><text class="vt" x="215" y="64">"not my father"</text><path d="M76 60h86" stroke="#b9a6f0" stroke-width="2.5"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="60" cy="60" r="12" fill="#ffd98a"/><circle cx="200" cy="64" r="12" fill="#9ce6cf"/><g fill="rgba(255,255,255,.14)" stroke="#9ce6cf" stroke-width="1.5"><ellipse cx="232" cy="26" rx="48" ry="16"/></g><text class="vt" x="232" y="30" style="font-size:10.5px">his own fears and insecurities</text><path d="M76 60h110" stroke="#ffd98a" stroke-width="3"/></svg></div></div><small>A new person can matter without becoming a substitute for someone who is gone.</small></div>`;
+const FLIP=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Avoidance</button><button data-m="B">Self-overcoming</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M30 94h240" stroke="#6a5aa8" stroke-width="2" stroke-dasharray="3 6"/><g class="run"><circle cx="160" cy="70" r="11" fill="#ffd98a"/><path d="M149 66l-24 4M149 74l-24 2" stroke="#ffd98a" stroke-width="3" stroke-linecap="round" opacity=".6"/></g><ellipse cx="236" cy="82" rx="26" ry="18" fill="#0a0620" opacity=".7"/><text class="vt" x="150" y="28">looks like freedom</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="110" cy="70" r="11" fill="#ffd98a"/><ellipse cx="190" cy="76" rx="26" ry="18" fill="#0a0620" opacity=".7"/><path d="M126 72h36" stroke="#9ce6cf" stroke-width="3" stroke-linecap="round"/><path d="M158 64l10 8-10 8" fill="none" stroke="#9ce6cf" stroke-width="3" stroke-linecap="round"/><text class="vt" x="150" y="28">facing what I avoid</text></svg></div></div><small>Real freedom includes the courage to face what we avoid.</small></div>`;
+const CHOICE=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Cannot change</button><button data-m="B">Can choose</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><rect x="118" y="52" width="64" height="48" rx="8" fill="#6a5aa8"/><path d="M130 52V40a20 20 0 0 1 40 0v12" fill="none" stroke="#b9a6f0" stroke-width="6" stroke-linecap="round"/><text class="vt" x="150" y="116">her father's death</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M30 90C90 90 110 30 270 34" fill="none" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><g fill="#9ce6cf"><circle cx="90" cy="78" r="7"/><circle cx="160" cy="52" r="7"/><circle cx="230" cy="36" r="7"/></g><text class="vt" x="150" y="112">what she does with the life that remains</text></svg></div></div><small>Accepting reality does not mean approving of everything. It means deciding how to respond.</small></div>`;
+const BOND=`<div class="viz"><svg viewBox="0 0 300 150"><g class="thr"><line x1="150" y1="56" x2="50" y2="112"/><line x1="150" y1="56" x2="110" y2="124"/><line x1="150" y1="56" x2="190" y2="124"/><line x1="150" y1="56" x2="250" y2="112"/><circle class="nd" cx="50" cy="112" r="7"/><circle class="nd" cx="110" cy="124" r="7"/><circle class="nd" cx="190" cy="124" r="7"/><circle class="nd" cx="250" cy="112" r="7"/></g><g class="vt"><text x="50" y="140">curiosity</text><text x="110" y="148">adventure</text><text x="190" y="148">memories</text><text x="250" y="140">choices</text></g><circle id="ghost" cx="150" cy="44" r="16" fill="#f1ebff" opacity="1"/></svg><input type="range" class="rng" id="br" min="0" max="100" value="0"><div class="lab"><span>present</span><span>time passes</span><span>gone</span></div><small id="bc">Some people leave our lives, but the things they helped build within us can remain.</small></div>`;
+const HAPPY=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Find it</button><button data-m="B">Create it</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M20 90C80 90 120 40 250 40" fill="none" stroke="#6a5aa8" stroke-width="2" stroke-dasharray="3 6"/><path d="M244 28l12 12m0-12l-12 12" stroke="#ffd98a" stroke-width="4" stroke-linecap="round"/><text class="vt" x="250" y="64">the past, recovered</text><text class="vt" x="80" y="112">happiness waits there</text></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M30 86L100 60L170 74L250 38" fill="none" stroke="#ffd98a" stroke-width="3" stroke-linecap="round"/><g fill="#9ce6cf"><circle cx="30" cy="86" r="8"/><circle cx="100" cy="60" r="8"/><circle cx="170" cy="74" r="8"/><circle cx="250" cy="38" r="8"/></g><text class="vt" x="150" y="110">relationships · new experiences · meaning</text></svg></div></div><small>Happiness is not always the return of what we lost. Sometimes it is something meaningful found after.</small></div>`;
+const WAKE=`<div class="viz" id="wk" style="background:linear-gradient(180deg,#0b1330,#33276f);transition:none"><svg viewBox="0 0 300 140"><g id="wst"></g><circle id="wsun" cx="150" cy="150" r="30" fill="#ffd98a"/><path d="M0 120h300v20H0z" fill="#1a1240"/><text class="vt" id="wt" x="150" y="24">a place without the demands of reality</text></svg><input type="range" class="rng" id="wr" min="0" max="100" value="0"><div class="lab"><span>asleep</span><span>awake</span></div><small id="wc">The dream is still there. It just no longer has to be real.</small></div>`;
+const VZ={depth:DEPTH,hold:HOLD,cave:CAVE,memf:MEMF,buber:BUBER,flip:FLIP,choice:CHOICE,bond:BOND,happy:HAPPY,wake:WAKE};
+
+const Q=[
+{t:`Why do we escape into imaginary worlds?`,b:[
+["p",`One of the most interesting aspects of Slumberland is that Nemo's dreams are not merely entertaining adventures. They are places where she can temporarily escape the reality she cannot bear.`],
+["p",`After losing her father, her ordinary world becomes unfamiliar and painful. She is sent to live with her uncle Philip, struggles to adjust to a different environment, and finds herself separated from the only person who made her feel at home.`],
+["p",`In her dreams, however, she can return to something resembling the life she had before.`],
+["p",`She can visit fantastical places, overcome impossible obstacles, and pursue the possibility of seeing her father again.`],
+["p",`This raises an important question:`],
+["p",`Is escaping reality necessarily unhealthy?`],
+["p",`Not always.`],
+["p",`The philosopher and psychologist Donald Winnicott explored the importance of imagination and play in human development. He argued that imaginative spaces allow people to explore emotions, experiment with identity, and make sense of experiences that might otherwise be difficult to process.`],
+["p",`Nemo's dream world serves a similar purpose.`],
+["p",`It gives her somewhere to express emotions she cannot yet articulate in ordinary life.`],
+["depth"],
+["p",`However, imagination becomes problematic when it stops helping someone understand reality and starts replacing reality altogether.`],
+["p",`There is a difference between visiting an imaginary world and refusing to leave it.`],
+["deep",`Imagination can help us survive reality, but it cannot permanently substitute for living in it.`]
+]},
+{t:`Is holding on to someone the same as refusing to let go?`,b:[
+["p",`This is perhaps the film's most important question.`],
+["p",`Nemo's primary motivation is finding her father. She believes that if she can reach the deepest part of Slumberland and obtain the magical pearls, she might be able to reunite with him.`],
+["p",`Her desire is understandable. She has lost someone central to her life, and the possibility of seeing him again is more appealing than accepting his absence.`],
+["p",`But there is a distinction between remembering someone and refusing to accept that they are gone.`],
+["p",`The philosopher Søren Kierkegaard explored despair as a condition in which a person struggles with their relationship to themselves and the reality of their existence.`],
+["p",`Nemo's attachment to the dream world can be understood through this lens. She is trying to preserve an earlier version of her life rather than confront the uncertainty of the one she now has.`],
+["p",`But letting go does not mean forgetting.`],
+["p",`It means accepting that the relationship cannot continue in the same physical form, while recognising that its influence remains.`],
+["p",`Consider someone who has lost a parent. They might continue to revisit old photographs, listen to familiar recordings, or remember conversations. These experiences are not necessarily an inability to move forward. They can be part of maintaining a meaningful connection.`],
+["hold"],
+["p",`The problem begins when the desire to recover the past prevents someone from participating in the present.`],
+["deep",`Moving forward does not require abandoning the past. It requires accepting that the past cannot become the present again.`]
+]},
+{t:`Why do we sometimes prefer an illusion to the truth?`,b:[
+["p",`Nemo's dream world offers something reality cannot: the possibility of reversing loss.`],
+["p",`In the dream world, the impossible becomes possible. The rules are flexible, danger can become adventure, and the people we miss might still be reachable.`],
+["p",`This resembles Plato's Allegory of the Cave.`],
+["p",`In the allegory, prisoners mistake shadows on a wall for the entirety of reality because they have never experienced anything beyond them.`],
+["cave"],
+["p",`The central problem is not simply that the shadows are false. It is that the prisoners have built their understanding of existence around something incomplete.`],
+["p",`Nemo faces a similar temptation.`],
+["p",`Her dreams offer an emotionally satisfying version of reality. But the comfort they provide is not the same as truth.`],
+["p",`There is an important distinction here: dreams are not necessarily meaningless or worthless because they are imaginary. They can reveal genuine emotions and desires.`],
+["p",`However, they cannot always provide reliable answers about the world outside them.`],
+["p",`This is particularly relevant when we use nostalgia to escape difficult circumstances.`],
+["p",`We sometimes remember the past as more beautiful than it actually was, because memory selectively preserves certain experiences while softening others.`],
+["p",`We do not necessarily miss the past exactly as it happened. Sometimes we miss how we felt when we were living it.`],
+["deep",`An illusion can comfort us without being capable of giving us what we actually need.`]
+]},
+{t:`Can someone become trapped by their own memories?`,b:[
+["p",`Nemo's relationship with her father is central to her identity.`],
+["p",`Before his death, he represented adventure, safety, companionship, and a sense of belonging. After losing him, she struggles to imagine a life that does not revolve around their shared experiences.`],
+["p",`Her memories become both a source of comfort and a source of pain.`],
+["p",`This connects to the philosophical work of John Locke, who explored the relationship between memory and personal identity.`],
+["p",`Locke argued that consciousness and memory are important to our sense of being the same person over time.`],
+["p",`Although modern theories of identity are more complicated than Locke's account, his central insight remains relevant: our memories help construct the stories through which we understand ourselves.`],
+["p",`But what happens when those memories become the only place where we feel comfortable?`],
+["p",`Nemo risks defining her entire future through something that has already happened.`],
+["p",`There is a subtle danger here. We can become so attached to who we were with someone that we struggle to discover who we might become without them.`],
+["p",`Think about someone who loses a childhood friend. They may spend years comparing every new friendship to that original connection.`],
+["memf"],
+["p",`The memories are meaningful, but they can also become a standard that no new relationship is allowed to meet.`],
+["deep",`Our memories should contribute to our identity, not imprison it.`]
+]},
+{t:`Why is it difficult to accept help from someone different from us?`,b:[
+["p",`Nemo's relationship with her uncle Philip initially feels uncomfortable.`],
+["p",`Philip is not her father. He does not share the same personality, interests, or approach to life.`],
+["p",`He is cautious, anxious, organised, and uncomfortable with the unpredictability that Nemo associates with adventure.`],
+["p",`From Nemo's perspective, he seems like an inadequate replacement for the life she has lost.`],
+["p",`But the film gradually reveals that Philip has his own insecurities and emotional struggles.`],
+["p",`He is not simply an obstacle to Nemo's happiness. He is another person trying to understand how to build a relationship with someone who has suddenly entered his life.`],
+["p",`This connects to the philosophy of Martin Buber, particularly his distinction between two ways of relating to other people:`],
+["ul",[`I-It: Treating another person as an object, defined by their usefulness or by the role they play in our lives.`,`I-Thou: Recognising another person as an independent individual with their own feelings, fears, and inner world.`]],
+["buber"],
+["p",`Initially, Nemo sees Philip largely through the role he cannot fulfil: he is not her father.`],
+["p",`But as their relationship develops, she begins to recognise him as Philip rather than merely as the person who has taken her away from her old life.`],
+["p",`This is important because new relationships do not have to replace old ones.`],
+["p",`A new person can matter without becoming a substitute for someone who is gone.`],
+["deep",`Accepting someone new does not mean loving someone from your past any less.`]
+]},
+{t:`What does Flip represent?`,b:[
+["p",`Flip is one of the film's most interesting characters.`],
+["p",`He is chaotic, mischievous, unpredictable, and apparently fearless. He represents the kind of freedom Nemo associates with her father.`],
+["p",`Through Flip, she experiences adventure without the restrictions of ordinary life.`],
+["p",`But Flip is not simply a symbol of freedom.`],
+["p",`He also represents avoidance.`],
+["p",`His reckless attitude and refusal to confront certain truths suggest that his adventurous personality is partly a way of escaping his own emotional reality.`],
+["p",`This creates an interesting parallel between Flip and Nemo.`],
+["p",`Both are drawn to the dream world for reasons that extend beyond adventure. Both have something they would rather not confront.`],
+["p",`Their relationship becomes meaningful because they gradually challenge each other's understanding of what freedom actually means.`],
+["p",`This connects to Friedrich Nietzsche's philosophy of self-overcoming.`],
+["p",`Nietzsche did not believe that freedom simply meant doing whatever one wanted. He was interested in the ability to confront oneself, overcome limitations, and create meaning rather than remain controlled by fear or resentment.`],
+["flip"],
+["p",`Flip initially appears free because he does not follow rules.`],
+["p",`But genuine freedom requires something more difficult: the courage to confront the truth about oneself.`],
+["deep",`Escaping responsibility can look like freedom, but real freedom includes the courage to face what we avoid.`]
+]},
+{t:`Why is growing up often associated with losing something?`,b:[
+["p",`Nemo's journey is also a coming-of-age story.`],
+["p",`At the beginning, she wants to preserve the world she knew with her father. She does not want to accept that her circumstances have changed.`],
+["p",`But growing up often involves discovering that the world cannot always remain the way we want it to.`],
+["p",`Childhood can create an expectation that someone will always be there to protect us, that familiar places will remain familiar, and that life will continue according to the patterns we understand.`],
+["p",`Eventually, we encounter experiences that challenge those assumptions.`],
+["p",`This connects to Jean-Paul Sartre's existentialism.`],
+["p",`Sartre argued that human beings are not simply defined by their past. We are also shaped by the choices we make and the possibilities we pursue.`],
+["p",`Nemo cannot choose whether her father died. That is part of her reality, something beyond her control.`],
+["p",`But she can gradually choose what she does with the life that remains.`],
+["choice"],
+["p",`This distinction matters.`],
+["p",`Accepting reality does not mean approving of everything that happens. It means recognising what cannot be changed and deciding how to respond to it.`],
+["p",`Growing up is not necessarily becoming less imaginative or less emotional.`],
+["p",`It is learning that the world contains uncertainty, disappointment, and responsibility, while still finding reasons to participate in it.`],
+["deep",`Maturity is not the absence of longing for childhood. It is the ability to live when childhood cannot protect us anymore.`]
+]},
+{t:`Can someone we lose continue to influence who we become?`,b:[
+["p",`The most important part of Nemo's relationship with her father is not simply that she misses him.`],
+["p",`It is that he shaped the person she is.`],
+["p",`He introduced her to adventure, encouraged her curiosity, and gave her memories that continue to influence her decisions.`],
+["p",`Even after his death, those experiences remain part of her.`],
+["p",`This connects to the idea of continuing bonds in grief psychology, developed by researchers including Dennis Klass, Phyllis Silverman, and Steven Nickman.`],
+["p",`Their work challenges the assumption that healthy grieving necessarily requires severing emotional ties with someone who has died.`],
+["p",`Instead, a person may develop a different relationship with the deceased through memories, values, rituals, and the ways that person's influence continues in everyday life.`],
+["p",`This is an especially important distinction in Slumberland.`],
+["p",`Nemo does not need to erase her father from her life to move forward.`],
+["p",`She needs to understand that his absence does not mean his influence has disappeared.`],
+["bond"],
+["p",`Think about someone whose grandparent taught them to cook, whose parent encouraged their curiosity, or whose friend helped them become more confident.`],
+["p",`The person may no longer be physically present, but their influence can continue through the choices and habits they helped create.`],
+["deep",`Some people leave our lives, but the things they helped build within us can remain.`]
+]},
+{t:`Is happiness something we find, or something we create?`,b:[
+["p",`Nemo begins her journey believing that happiness lies somewhere in the dream world.`],
+["p",`She believes that finding her father will restore what she has lost.`],
+["p",`But the film gradually challenges this understanding.`],
+["p",`The problem with making happiness dependent on recovering the past is that it gives the past complete control over the future.`],
+["p",`This connects to Aristotle's concept of eudaimonia.`],
+["p",`Eudaimonia is often translated as happiness, but it is closer to human flourishing or living a meaningful and fulfilled life.`],
+["p",`For Aristotle, happiness is not simply a pleasant feeling. It emerges through a life shaped by meaningful activity, relationships, virtue, and the development of human potential.`],
+["happy"],
+["p",`This is a more demanding understanding of happiness.`],
+["p",`It suggests that happiness cannot always be obtained by finding the right place, recovering the right memory, or removing every source of pain.`],
+["p",`Sometimes it emerges through participation in life itself.`],
+["p",`Nemo cannot restore the exact life she had before. But she can form new relationships, discover new experiences, and develop a different understanding of what home means.`],
+["p",`This does not make her loss insignificant.`],
+["p",`It means loss does not have to be the only thing that defines her future.`],
+["deep",`Happiness is not always the return of what we lost. Sometimes it is the discovery of something meaningful after losing it.`]
+]},
+{t:`What does it really mean to wake up?`,b:[
+["p",`The title Slumberland suggests a place where people can escape the demands of reality.`],
+["p",`But waking up is the film's most significant metaphor.`],
+["p",`To wake up is to recognise that some things cannot be reversed.`],
+["p",`It is to accept that the people we love may not always remain with us, that childhood cannot last forever, and that life does not necessarily provide the explanations or endings we want.`],
+["p",`There is a connection here to Albert Camus and absurdism.`],
+["p",`Camus explored the tension between humanity's desire for meaning and a universe that does not necessarily provide clear answers.`],
+["p",`His response was not to surrender to despair, but to continue living despite uncertainty.`],
+["p",`In The Myth of Sisyphus, Camus presents the image of a man condemned to push a boulder up a mountain, only for it to roll back down.`],
+["p",`The story becomes a reflection on the human condition: even when life does not provide a perfect resolution, we can still choose how to live.`],
+["p",`Nemo's situation is different, but the underlying question is similar.`],
+["p",`She cannot undo her father's death. She cannot return permanently to the world that existed before it.`],
+["p",`But she can choose to live.`],
+["wake"],
+["p",`And that choice does not betray the person she lost.`],
+["deep",`Waking up is not forgetting the dream. It is learning to live without needing the dream to become reality.`]
+]}
+];
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+  q.b.forEach(b=>{const k=b[0];
+    if(k==='p')s+=`<p>${b[1]}</p>`;
+    else if(k==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    else if(k==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;
+    else if(VZ[k])s+=VZ[k];});
+  html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Question ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+  nav+=`<a href="#q${n}"><span>${n}</span>${q.t}</a>`;});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<a href="#symbols"><span>✦</span>Symbolism</a><a href="#finale"><span>✦</span>The deeper tragedy</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+// hero decor
+const R=(a,b)=>a+Math.random()*(b-a);
+document.getElementById('stars').innerHTML=Array.from({length:46},()=>`<i class="star" style="left:${R(0,100)}%;top:${R(0,60)}%;animation-delay:${R(0,3)}s"></i>`).join('');
+document.getElementById('mists').innerHTML=Array.from({length:4},()=>`<i class="mist" style="top:${R(20,60)}%;width:${R(200,340)}px;height:${R(60,110)}px;--d:${R(40,70)}s;--dl:${-R(0,40)}s"></i>`).join('');
+document.getElementById('pearls').innerHTML=Array.from({length:16},()=>{const s=R(8,22);return `<i class="pearl" style="left:${R(2,96)}%;width:${s}px;height:${s}px;--d:${R(9,18)}s;--dl:${-R(0,14)}s;--x:${(R(-40,40))|0}px"></i>`}).join('');
+
+// tabs
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+
+// Q1 depth
+const dr=document.getElementById('dr'),rw=document.getElementById('rw'),dc=document.getElementById('dc'),dt=document.getElementById('dt');
+dr.oninput=()=>{const t=+dr.value/100;rw.setAttribute('opacity',(1-t*.85).toFixed(2));dc.setAttribute('r',14+t*34);
+  dt.textContent=t<.35?'It gives her somewhere to express emotions she cannot yet articulate in ordinary life.':t<.7?'Imagination is lingering: it helps less and less with understanding reality.':'There is a difference between visiting an imaginary world and refusing to leave it.'};
+// Q3 cave
+const cave=document.getElementById('cave'),cb=document.getElementById('cb'),cc=document.getElementById('cc'),cvt=document.getElementById('cvt');
+cb.onclick=()=>{const t=cave.classList.toggle('turn');cb.textContent=t?'Face the wall again':'Turn around';
+  cvt.textContent=t?'the things behind the shadows':'shadows on the wall';
+  cc.textContent=t?'Dreams can reveal genuine emotions, but not always reliable answers about the world outside them.':'The comfort they provide is not the same as truth.'};
+// Q8 bond
+const br=document.getElementById('br'),gh=document.getElementById('ghost'),bc=document.getElementById('bc');
+br.oninput=()=>{const t=+br.value/100;gh.setAttribute('opacity',(1-t).toFixed(2));
+  bc.textContent=t<.5?'Some people leave our lives, but the things they helped build within us can remain.':'Their absence does not mean their influence has disappeared.'};
+// Q10 wake
+const wk=document.getElementById('wk'),wr=document.getElementById('wr'),wsun=document.getElementById('wsun'),wst=document.getElementById('wst'),wt=document.getElementById('wt'),wcc=document.getElementById('wc');
+wst.innerHTML=Array.from({length:22},()=>`<circle cx="${R(10,290)|0}" cy="${R(10,100)|0}" r="${R(.8,2).toFixed(1)}" fill="#fff"/>`).join('');
+wr.oninput=()=>{const t=+wr.value/100;
+  const a=[11,19,48],b=[135,190,235],c=[51,39,111],d=[255,214,170];
+  const mix=(p,q)=>p.map((v,i)=>Math.round(v+(q[i]-v)*t)).join(',');
+  wk.style.background=`linear-gradient(180deg,rgb(${mix(a,b)}),rgb(${mix(c,d)}))`;
+  wst.style.opacity=(1-t*1.3).toFixed(2);wsun.setAttribute('cy',150-t*84);
+  wt.textContent=t<.5?'a place without the demands of reality':'living without needing the dream to be real';
+  wt.style.fill=t>.6?'#2b2547':'#f1ebff';
+  wcc.style.color=t>.6?'#2b2547':'#cfc2f5';
+  wcc.textContent=t<.5?'The dream is still there. It just no longer has to be real.':'Waking up is not forgetting the dream.'};
+
+// closing questions
+const L=[
+`If you could spend one more day with someone you had lost, knowing you would have to return to reality afterwards, would you?`,
+`When does remembering someone become an inability to move forward?`,
+`Do we sometimes romanticise the past because the future frightens us?`,
+`Can someone new ever make us feel at home without replacing the people we have lost?`,
+`Is accepting reality an act of strength, or simply something we eventually have no choice but to do?`,
+`If the people we love continue to shape us after they are gone, in what sense have we really lost them?`,
+`Would you rather live in a beautiful illusion where everything you desire exists, or in an imperfect reality where nothing is guaranteed?`
+];
+document.getElementById('qs').innerHTML=L.map((l,i)=>`<div class="fc"><i>${i+1}</i>${l}</div>`).join('');
+document.querySelectorAll('.fc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+// scroll: dream depth meter + sunrise
+const dfl=document.getElementById('dfl'),dpr=document.getElementById('dpr'),dlab=document.getElementById('dlab'),fin=document.getElementById('finale'),sun=document.getElementById('sun');
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+  dfl.style.width=(sp*100)+'%';dpr.style.left=(sp*100)+'%';
+  dlab.textContent=sp<.25?'asleep':sp<.6?'dreaming':sp<.92?'stirring':'awake';
+  const r=fin.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+innerHeight*.2)));
+  sun.style.setProperty('--sy',(-360*t)+'px')}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

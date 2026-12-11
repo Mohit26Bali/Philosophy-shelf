@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jiraiya the Gallant — The Tragedy of a Man Who Taught Others to Become Great, Yet Never Became the Hero He Imagined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--dust:#d8c6a0;--card:#f6eed8;--ink:#1f3050;--gam:#e2a02a;--toad:#4f7a45;--rust:#b04a2f;--deep:#121a2c;--muted:#5c5a60;--line:#cdbd96;
+--head:'Zilla Slab',Georgia,serif;--serif:'Crimson Pro',Georgia,serif;--hand:'Caveat',cursive;--mono:'DM Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.7;-webkit-font-smoothing:antialiased;background-color:var(--dust);
+background-image:repeating-radial-gradient(circle at 15% 8%,rgba(31,48,80,.06) 0 2px,transparent 2px 42px),repeating-radial-gradient(circle at 88% 62%,rgba(176,74,47,.05) 0 2px,transparent 2px 50px)}
+.pg{position:fixed;top:0;left:0;right:0;height:34px;z-index:60;background:var(--deep)}
+.pg svg{position:absolute;left:0;top:0;width:100%;height:34px}
+.pg b{position:absolute;top:0;left:0;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--gam);box-shadow:0 0 10px 3px rgba(226,160,42,.7)}
+.pg span{position:absolute;bottom:1px;font:500 8px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#8a93a8}
+.pg .l{left:8px}.pg .r{right:8px}
+.bar{position:fixed;top:34px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:7px 14px;background:rgba(216,198,160,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--ink)}
+.brand{font:700 15px var(--head)}
+.bar button{background:var(--ink);color:var(--card);border:0;border-radius:3px;padding:5px 16px;font:500 13px var(--mono);cursor:pointer}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#f3ead0;border-left:2px solid var(--ink);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:4px;font-size:16.5px;line-height:1.35}
+.drawer a:hover{background:rgba(226,160,42,.25);color:var(--ink)}
+.drawer a span{font:500 12px var(--mono);color:var(--rust);margin-right:8px}
+.drawer h4{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--toad);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(18,26,44,.6);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:100px 20px 44px;background:linear-gradient(180deg,#e9d4a6 0,#d8c6a0 55%,#c9b078 100%)}
+.rd{max-width:520px;margin:0 auto;width:100%}
+.rd svg{width:100%;display:block}
+.walk{transform-origin:150px 150px;animation:wk 14s linear infinite}
+@keyframes wk{0%{transform:translateY(0) scale(1);opacity:1}85%{opacity:1}100%{transform:translateY(-52px) scale(.3);opacity:0}}
+.lan{animation:fl 2.6s ease-in-out infinite}
+@keyframes fl{50%{opacity:.6}}
+.hero .in{max-width:760px;margin:20px auto 0;width:100%}
+.lt{display:inline-block;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--card);background:var(--toad);padding:3px 12px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(36px,10.5vw,70px);line-height:1.06;margin:14px 0 8px;animation:rs 1.8s ease-out both}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(17px,4.4vw,23px)/1.4 var(--serif);color:#3c4660;animation:rs 1.8s .4s ease-out both}
+.hand{display:block;margin-top:12px;font:600 26px var(--hand);color:var(--rust);animation:rs 1.8s .6s ease-out both}
+.cq{margin-top:16px;padding:16px 18px;border:1px solid var(--ink);border-left:6px solid var(--gam);background:rgba(246,238,216,.88);font:600 clamp(17px,4.2vw,21px)/1.5 var(--serif);max-width:660px;animation:rs 1.8s .8s ease-out both}
+.cq b{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.scroll{margin-top:14px;font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border:1px solid var(--ink);border-left:6px solid var(--gam);padding:28px 24px;box-shadow:6px 6px 0 rgba(31,48,80,.14)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.card .warn{margin-top:18px;padding:10px 16px;border:1px dashed var(--rust);background:rgba(176,74,47,.07);font-size:16px}
+.warn b{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--rust);margin-right:6px}
+.card .big{font-family:var(--head);font-weight:500;font-size:clamp(19px,4.4vw,24px);line-height:1.4;color:var(--rust);border-left:4px solid var(--gam);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border:1px solid var(--ink);border-left:6px solid var(--toad);padding:30px 24px;position:relative;overflow:hidden;box-shadow:6px 6px 0 rgba(79,122,69,.2);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-size:120px;font-weight:700;color:var(--gam);opacity:.16;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(20px,5vw,27px);line-height:1.25;margin:0 0 20px}
+.q h2 em{display:inline-block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--gam);background:var(--deep);padding:2px 10px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:20px;margin:26px 0 10px;color:var(--rust)}
+.q p{margin:0 0 15px}
+.q ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(226,160,42,.2);border:1px solid var(--gam);font-style:italic;font-size:20px;line-height:1.55}
+.deep b{display:block;font:500 10.5px var(--mono);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:var(--deep);color:#e9dfc6;padding:14px;border:1px solid #000}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#cbc3ac;font-size:15.5px;margin-top:8px;line-height:1.5}
+.vt2{font:400 9.5px var(--mono);fill:#98a0b4;text-anchor:middle}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#cbc3ac;border:1px solid rgba(255,255,255,.28);padding:6px;font:500 11.5px var(--mono);cursor:pointer}
+.tabs button.on{background:var(--gam);color:#1a1405;border-color:var(--gam)}
+.tb .A,.tb .B{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gam);border:1px solid var(--gam);padding:10px;font:500 13px var(--mono);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--gam);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8a93a8}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(22px,5.4vw,30px);margin:0 0 12px;line-height:1.2}
+.sec h2 em{font:500 11px var(--mono);font-style:normal;letter-spacing:.14em;color:var(--rust);margin-right:8px}
+.tw{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--ink);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:16.5px;min-width:520px}
+th{background:var(--deep);color:var(--gam);text-align:left;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(226,160,42,.2)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 190px;overflow:hidden;--lw:0;color:#efe6d0;
+background:radial-gradient(ellipse at 50% 100%,rgba(226,160,42,calc(var(--lw)*.5)),transparent 62%),linear-gradient(180deg,rgba(216,198,160,0) 0,#121a2c 140px,#1a2340 calc(100% - 160px),#6b4a3a 100%)}
+.finale .fin-in{max-width:760px;margin:0 auto}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,32px);margin:0 0 20px;line-height:1.25;color:#ffe3a0}
+.finale p{margin:0 0 15px;font-size:20px}
+.finale .hl{font-family:var(--head);font-weight:500;font-size:22px;line-height:1.45;color:#fff3d0;border-left:4px solid rgba(226,160,42,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gam);text-shadow:0 0 20px rgba(226,160,42,.55)}
+footer{text-align:center;color:var(--muted);font:500 11px var(--mono);letter-spacing:.14em;padding:50px 20px 70px}
+@media(max-width:560px){body{font-size:18px}.q{padding:26px 16px 26px 18px}.q::after{font-size:90px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+</style>
+</head>
+<body>
+<div class="pg"><svg viewBox="0 0 1000 34" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#e2a02a"/><stop offset=".8" stop-color="#e2a02a"/><stop offset="1" stop-color="#e2a02a" stop-opacity=".12"/></linearGradient></defs><path d="M0 18C60 6 90 28 150 17S240 6 300 19S400 28 460 16S560 7 620 19S720 27 780 16S860 8 900 18" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><path id="p1" d="M0 18C60 6 90 28 150 17S240 6 300 19S400 28 460 16S560 7 620 19S720 27 780 16S860 8 900 18" stroke="url(#g1)" stroke-width="2.6" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M930 18C950 8 965 26 1000 14" stroke="rgba(255,255,255,.14)" stroke-width="2" fill="none" stroke-dasharray="2 5" vector-effect="non-scaling-stroke"/><path id="p2" d="M930 18C950 8 965 26 1000 14" stroke="#7fc06a" stroke-width="2.6" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><b id="pm"></b><span class="l">The teacher</span><span class="r">The student</span></div>
+<div class="bar"><div class="brand">Jiraiya the Gallant</div><button id="menuBtn">Index ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero">
+<div class="rd" aria-hidden="true"><svg viewBox="0 0 300 180"><path d="M0 100L60 78L100 92L150 66L200 90L250 74L300 96V110H0z" fill="#8a7a62" opacity=".5"/><circle cx="214" cy="84" r="16" fill="#e2a02a" opacity=".5"/><circle cx="214" cy="84" r="10" fill="#f2c068"/><path d="M0 110H300V180H0z" fill="#b9a276"/><path d="M130 110H170L260 180H40z" fill="#9c8660"/><g stroke="#e9dfc6" stroke-width="2" stroke-dasharray="6 8"><path d="M150 112L150 180"/></g><g class="walk"><circle cx="150" cy="150" r="6" fill="#1f3050"/><path d="M147 143V141M153 143V141" stroke="#b04a2f" stroke-width="1.5"/><circle class="lan" cx="160" cy="154" r="3" fill="#ffd36a"/><circle class="lan" cx="160" cy="154" r="9" fill="#ffd36a" opacity=".25"/></g></svg></div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>Jiraiya the Gallant</h1>
+<span class="sub">The Tragedy of a Man Who Taught Others to Become Great, Yet Never Became the Hero He Imagined</span>
+<span class="hand">…the story is still being written</span>
+<div class="cq"><b>Central philosophical question</b>What makes a life meaningful? Is it the greatness we achieve ourselves, or the lives we change along the way?</div>
+<div class="scroll">↓ walk the road</div>
+</div>
+</header>
+
+<main>
+<section class="card">
+<p class="warn" style="margin:0 0 18px"><b>Spoiler warning:</b>This analysis discusses Jiraiya's entire character arc, including his final battle and death.</p>
+<p>There is something particularly tragic about Jiraiya.</p>
+<p>He was one of the most powerful shinobi of his generation, a student of the Third Hokage, a member of the Legendary Sannin, and a man who travelled the world in search of knowledge, adventure and purpose. Yet, despite his strength, he never became the hero he once imagined himself to be.</p>
+<p>He failed to save Orochimaru from darkness. He failed to win Tsunade's heart. He failed to prevent the destruction caused by the wars he witnessed. And, perhaps most painfully, he failed to recognise the future he had been searching for until it was already standing before him.</p>
+<p>But Jiraiya's story is not simply about failure.</p>
+<p>It is about a man who spent much of his life searching for the answer to peace, only to discover that his greatest contribution was not finding that answer himself. It was passing the responsibility to someone else.</p>
+<p>His tragedy is that he never got to see the world he hoped to create.</p>
+<div class="big">His greatness is that he never stopped believing it was possible.</div>
+</section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="sym">
+<h2><em>13</em>Symbolism in Jiraiya's life</h2>
+<div class="tw"><table>
+<thead><tr><th>Symbol</th><th>Deeper meaning</th></tr></thead>
+<tbody>
+<tr><td>The toad</td><td>Transformation, patience and the wisdom gained through experience.</td></tr>
+<tr><td>The prophecy</td><td>The human desire to believe that suffering will eventually lead somewhere meaningful.</td></tr>
+<tr><td>His novels</td><td>The power of stories to preserve ideals beyond the life of their creator.</td></tr>
+<tr><td>The name Naruto</td><td>A legacy passed from teacher to student.</td></tr>
+<tr><td>His red facial markings</td><td>A recognisable symbol of the man who carried his identity openly, even through his failures.</td></tr>
+<tr><td>The final battle</td><td>A confrontation between the ideals he taught and the consequences he could not prevent.</td></tr>
+<tr><td>His final message</td><td>The belief that his story could still have a meaningful ending through someone else.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="sec" id="port">
+<h2><em>14</em>The philosophical portrait of Jiraiya</h2>
+<div class="tw"><table>
+<thead><tr><th>Stage of his life</th><th>Philosophical meaning</th></tr></thead>
+<tbody>
+<tr><td>The young shinobi</td><td>The search for recognition and identity.</td></tr>
+<tr><td>His friendship with Orochimaru</td><td>The limits of love and influence.</td></tr>
+<tr><td>Training Nagato, Yahiko and Konan</td><td>The responsibility of teaching and nurturing hope.</td></tr>
+<tr><td>Searching for the child of prophecy</td><td>The struggle to find meaning and purpose.</td></tr>
+<tr><td>Training Naruto</td><td>Virtue, mentorship and the passing of ideals.</td></tr>
+<tr><td>His relationship with Tsunade</td><td>Love without guaranteed reciprocation.</td></tr>
+<tr><td>Fighting Pain</td><td>Facing the consequences of one's past.</td></tr>
+<tr><td>His final moments</td><td>Finding meaning in an unfinished life.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="fin-in">
+<h2>Conclusion. The man who never saw the ending</h2>
+<p>Jiraiya's story is tragic because he spent his life searching for a way to change the world, yet died before seeing whether his efforts would succeed.</p>
+<p>He was not the strongest shinobi in history. He was not the Hokage. He did not save every person he cared about. He made mistakes, misjudged people and sometimes failed to understand the consequences of the world around him.</p>
+<p>But his life was never truly defined by these shortcomings.</p>
+<p>He taught Minato, who became the Fourth Hokage.</p>
+<p>He trained Nagato, who would become one of the greatest threats the shinobi world had ever faced.</p>
+<p>He trained Naruto, who would eventually challenge the very hatred that had consumed Nagato.</p>
+<p>There is a profound irony in this.</p>
+<p>Jiraiya spent his life searching for the person who would bring peace to the world. Along the way, he encountered that person more than once, but he could never know exactly what they would become.</p>
+<p>His student became his legacy.</p>
+<p>And his final battle, despite ending in defeat, provided Naruto with the information and motivation necessary to continue the struggle.</p>
+<p>Perhaps Jiraiya's greatest achievement was not discovering the answer to peace.</p>
+<div class="hl">It was refusing to abandon the question.</div>
+<p>He believed that the next generation could do better, even when the previous generation had failed them.</p>
+<p>And that belief is what survived him.</p>
+<div class="hl">Jiraiya never became the hero who ended the world's suffering. He became the teacher who helped raise one.</div>
+<p>There is a final thought worth considering:</p>
+<p>We often imagine a meaningful life as a story in which the protagonist overcomes every obstacle, achieves their dreams and witnesses the fruits of their labour.</p>
+<p>But real life rarely offers such convenient endings.</p>
+<p>Sometimes we teach people lessons we never manage to apply ourselves. Sometimes we plant seeds whose growth we will never witness. Sometimes the people who change the world are not the ones who started the journey, but the ones who inherited it.</p>
+<p>Jiraiya's tragedy is that he never got to see the ending.</p>
+<div class="hl">His greatness is that he made sure the story could continue.</div>
+</div>
+</section>
+<footer>JIRAIYA THE GALLANT · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const GM='#e2a02a',TD='#7fc06a',DN='#8fa3d4',CR='#f6eed8',RS='#d0704f';
+const S={},B={},V={};
+
+V.v1=`<div class="viz"><svg viewBox="0 0 300 120"><path class="cr" d="M126 24l8-14 16 10 16-10 8 14z" fill="${GM}"/><g fill="none" stroke="${TD}" stroke-width="2"><circle class="r1" cx="150" cy="70" r="12" opacity="0"/><circle class="r2" cx="150" cy="70" r="26" opacity="0"/><circle class="r3" cx="150" cy="70" r="44" opacity="0"/></g><circle cx="150" cy="70" r="6" fill="${CR}"/></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>the title</span><span>the lives he touched</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{A($(r,'.cr'),{opacity:1-t});['.r1','.r2','.r3'].forEach((s,i)=>A($(r,s),{opacity:Math.max(0,Math.min(1,t*3-i*.6))}));cp(r,t<.5?'He wanted to become Hokage. He wanted to be acknowledged.':'His influence reaches people he never expected to shape.')};
+
+V.v2=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="50" cy="60" r="10" fill="${DN}"/><path class="rc" d="M62 60H62" stroke="${GM}" stroke-width="2" stroke-dasharray="4 5"/><circle class="fr" cx="230" cy="60" r="10" fill="#6a5a7a"/></svg><button class="btn" data-b="v2" data-t="Reach out|Back">Reach out</button><small class="cp"></small></div>`;
+B.v2=(on,r)=>{const f=$(r,'.fr');f.style.transition='all 1.6s';A($(r,'.rc'),{d:on?'M62 60H170':'M62 60H62'});A(f,{cx:on?262:230});cp(r,on?'Recognising someone\'s humanity does not mean you can save them.':'Jiraiya recognised that something was changing.')};
+
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="st" cx="250" cy="22" r="8" fill="${GM}"/><path d="M20 100C80 100 140 90 200 78S250 56 262 40" fill="none" stroke="#2a3552" stroke-width="2" stroke-dasharray="3 4"/><g class="fp" fill="${TD}">${[[30,100],[62,100],[96,97],[130,93],[166,86],[200,78],[230,68],[252,52]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" opacity="0"/>`).join('')}</g></svg><input type="range" class="rng" data-s="v3" value="0"><div class="lab"><span>a prediction</span><span>a responsibility</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{r.querySelectorAll('.fp circle').forEach((c,i)=>A(c,{opacity:t*8>i?1:0}));A($(r,'.st'),{opacity:1-t*.55});cp(r,t<.5?'He begins searching for the individual who will bring peace to the world.':'It is Naruto choosing what kind of person he wants to become.')};
+
+V.v4=`<div class="viz"><svg viewBox="0 0 300 120"><g class="sd">${[[0,'#7fc06a'],[1,'#7fc06a'],[2,'#7fc06a'],[3,'#c0553a'],[4,'#7fc06a']].map(a=>`<circle class="s${a[0]}" cx="60" cy="60" r="5" fill="${a[1]}"/>`).join('')}</g><circle cx="40" cy="60" r="9" fill="${CR}"/></svg><button class="btn" data-b="v4" data-t="Hand over the tools|Gather them back">Hand over the tools</button><small class="cp"></small></div>`;
+B.v4=(on,r)=>{const E=[[250,20],[270,50],[245,84],[262,106],[222,64]];r.querySelectorAll('.sd circle').forEach((c,i)=>{c.style.transition='all 1.2s';A(c,{cx:on?E[i][0]:60,cy:on?E[i][1]:60})});cp(r,on?'No teacher can completely control what a student becomes.':'He believed that if they became strong enough, they might be able to change the world.')};
+
+V.v5=`<div class="viz"><svg viewBox="0 0 300 120"><circle class="te" cx="50" cy="80" r="11" fill="${DN}"/><circle class="su" cx="250" cy="80" r="11" fill="${DN}" opacity=".35"/><circle class="fm" cx="50" cy="52" r="7" fill="${GM}"/><circle class="fg" cx="50" cy="52" r="16" fill="${GM}" opacity=".25"/></svg><input type="range" class="rng" data-s="v5" value="0"><div class="lab"><span>teacher</span><span>student</span></div><small class="cp"></small></div>`;
+S.v5=(t,r)=>{const x=50+t*200,y=52-Math.sin(t*Math.PI)*28;A($(r,'.fm'),{cx:x,cy:y});A($(r,'.fg'),{cx:x,cy:y});A($(r,'.te'),{opacity:1-t*.55});A($(r,'.su'),{opacity:.35+t*.65});cp(r,t<.5?'He gives him an ideal: that hatred does not have to be answered with more hatred.':'It means that his work continued through someone else.')};
+
+V.v6=`<div class="viz"><svg viewBox="0 0 300 120"><path class="bb" d="M70 20H230Q242 20 242 32V68Q242 80 230 80H160L140 100L142 80H82Q70 80 70 68V32Q70 20 82 20z" fill="none" stroke="${CR}" stroke-width="2"/><g class="dt" fill="${CR}"><circle cx="130" cy="50" r="4"/><circle cx="150" cy="50" r="4"/><circle cx="170" cy="50" r="4"/></g></svg><button class="btn" data-b="v6" data-t="Wait for his return|Back">Wait for his return</button><small class="cp"></small></div>`;
+B.v6=(on,r)=>{A($(r,'.dt'),{opacity:on?.1:1});A($(r,'.bb'),{'stroke-dasharray':on?'5 6':'none',opacity:on?.4:1});cp(r,on?'He never gets the opportunity.':'Even when he prepares to confront Pain, he tells her that he has something to say to her when he returns.')};
+
+V.v7=`<div class="viz"><svg viewBox="0 0 300 120"><rect x="150" y="0" width="150" height="120" fill="#0a0f1c"/><g fill="${DN}">${[[30,40],[44,62],[30,80],[56,50],[56,74]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5"/>`).join('')}</g><path class="rt" d="M62 60H62" stroke="${GM}" stroke-width="1.5" stroke-dasharray="3 4"/><circle class="ln" cx="62" cy="60" r="6" fill="${GM}"/><circle class="lg" cx="62" cy="60" r="16" fill="${GM}" opacity=".25"/></svg><button class="btn" data-b="v7" data-t="Go alone|Wait for reinforcements">Go alone</button><small class="cp"></small></div>`;
+B.v7=(on,r)=>{['.ln','.lg'].forEach(s=>{const e=$(r,s);e.style.transition='all 1.6s';A(e,{cx:on?220:62})});A($(r,'.rt'),{d:on?'M62 60H220':'M62 60H62'});cp(r,on?'He chooses to accept the risk himself rather than casually impose it on others.':'He could have waited for reinforcements.')};
+
+V.v8=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="90" cy="60" r="18" fill="${DN}"/><circle cx="210" cy="60" r="18" fill="${DN}"/><circle class="fg" cx="210" cy="60" r="24" fill="#0a0f1c" opacity=".9"/><path d="M110 60H190" stroke="#3a4668" stroke-width="1" stroke-dasharray="3 4"/></svg><input type="range" class="rng" data-s="v8" value="0"><div class="lab"><span>an unknown face</span><span>a familiar one</span></div><small class="cp"></small></div>`;
+S.v8=(t,r)=>{A($(r,'.fg'),{opacity:.9-t*.9});cp(r,t<.5?'Then he recognises familiar faces.':'It is about confronting the possibility that his own teachings were not enough.')};
+
+V.v9=`<div class="viz"><svg viewBox="0 0 300 120"><path d="M20 90H150" stroke="${GM}" stroke-width="3"/><path class="cn" d="M150 90C190 90 230 80 280 60" fill="none" stroke="${TD}" stroke-width="2" stroke-dasharray="4 6" opacity="0"/><g class="sd" fill="${TD}">${[[176,86],[204,82],[232,76],[258,68],[278,60]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" opacity="0"/>`).join('')}</g><circle cx="150" cy="90" r="5" fill="${CR}"/></svg><input type="range" class="rng" data-s="v9" value="0"><div class="lab"><span>where it ends</span><span>where it goes on</span></div><small class="cp"></small></div>`;
+S.v9=(t,r)=>{A($(r,'.cn'),{opacity:t});r.querySelectorAll('.sd circle').forEach((c,i)=>A(c,{opacity:t*6>i+.3?1:0}));cp(r,t<.4?'He did not achieve peace himself.':'But he helped create the possibility of it.')};
+
+V.v10=`<div class="viz"><div class="tabs"><button class="on" data-m="A">The writer</button><button data-m="B">The student</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M20 70C60 50 90 90 130 66S190 54 200 62" fill="none" stroke="${GM}" stroke-width="3" stroke-linecap="round"/><circle cx="204" cy="62" r="3" fill="${GM}" opacity=".5"/><path d="M230 62H280" stroke="#2a3552" stroke-width="2" stroke-dasharray="3 6"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><path d="M20 70C60 50 90 90 130 66S190 54 200 62" fill="none" stroke="${GM}" stroke-width="3" stroke-linecap="round"/><path d="M214 62C236 50 256 78 284 54" fill="none" stroke="${TD}" stroke-width="3" stroke-linecap="round"/></svg></div></div><small>The writer does not get to finish his own story. His student does.</small></div>`;
+
+V.v11=`<div class="viz"><svg viewBox="0 0 300 120"><g class="am" fill="none" stroke="${RS}" stroke-width="2">${Array.from({length:6},(_,i)=>`<circle cx="${40+i*22}" cy="40" r="7"/>`).join('')}</g><g class="lv" fill="${TD}" opacity="0">${Array.from({length:18},(_,i)=>`<circle cx="${28+(i%9)*30}" cy="${78+Math.floor(i/9)*18}" r="5"/>`).join('')}</g></svg><button class="btn" data-b="v11" data-t="Measure by ambition|Measure by lives shaped">Measure by lives shaped</button><small class="cp"></small></div>`;
+B.v11=(on,r)=>{A($(r,'.lv'),{opacity:on?1:0});A($(r,'.am'),{opacity:on?.4:1});cp(r,on?'But this way of measuring his life assumes that greatness must be achieved personally.':'If we measure Jiraiya by his original ambitions, his life appears full of disappointment.')};
+
+V.v12=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Revenge</button><button data-m="B">Listening</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 120"><path d="M30 60H130M118 52l12 8-12 8" stroke="${RS}" stroke-width="3" fill="none"/><path d="M270 60H170M182 52l-12 8 12 8" stroke="${RS}" stroke-width="3" fill="none"/><path d="M150 40V80M138 50L162 70M138 70L162 50" stroke="#e9dfc6" stroke-width="1.5"/></svg></div><div class="B"><svg viewBox="0 0 300 120"><circle cx="60" cy="60" r="10" fill="${DN}"/><circle cx="240" cy="60" r="10" fill="${DN}"/><path d="M74 60H226" stroke="${GM}" stroke-width="2" stroke-dasharray="4 5"/><circle cx="150" cy="60" r="16" fill="${GM}" opacity=".18"/></svg></div></div><small>This is important because understanding an enemy is not the same as agreeing with them.</small></div>`;
+
+const Q=[
+{t:`The tragedy of unrealised potential. Was Jiraiya a failure?`,b:[
+`Jiraiya's early life is marked by a peculiar contradiction.`,
+`He possessed extraordinary potential, yet he was not the prodigy people expected him to be. Compared with Orochimaru, he was less naturally gifted. Compared with Tsunade, he was often less accomplished in certain areas. Even as a young shinobi, he struggled to receive the recognition he desired.`,
+`He wanted to become Hokage. He wanted to be acknowledged. He wanted to prove that he was capable of something extraordinary.`,
+`But life did not unfold according to his ambitions.`,
+`This raises an interesting philosophical question:`,
+`Does a person's worth depend on what they accomplish, or on what they do with the abilities they have?`,
+`Aristotle's concept of eudaimonia offers an interesting perspective.`,
+`Eudaimonia is often translated as happiness, but it is closer to human flourishing. It is not simply about pleasure, fame or achievement. It concerns living a life shaped by virtue, purpose and meaningful action.`,
+`Jiraiya initially measures himself through external recognition. He wants to become Hokage because he associates the position with greatness.`,
+`But his life eventually develops beyond that ambition.`,
+['v1'],
+`He becomes a teacher, a protector, a writer and a mentor. His influence reaches people he never expected to shape.`,
+`He may not have achieved the title he once desired, but he became something arguably more important.`,
+['deep',`We often measure ourselves by the achievements we failed to obtain, while overlooking the lives we have already influenced.`],
+`Jiraiya's life challenges the assumption that an extraordinary life must look extraordinary from the outside.`]},
+{t:`Orochimaru. The pain of watching someone you love lose themselves`,b:[
+`One of Jiraiya's greatest personal tragedies was Orochimaru.`,
+`They were teammates, students of Hiruzen Sarutobi and eventually two of the Legendary Sannin. They shared a history that connected them long before their ideals separated them.`,
+`Yet Orochimaru gradually became obsessed with immortality, forbidden techniques and the pursuit of knowledge without moral boundaries.`,
+`Jiraiya recognised that something was changing.`,
+`He tried to stop him, but Orochimaru eventually abandoned the village.`,
+`What makes this relationship tragic is not simply that Orochimaru became evil. It is that Jiraiya had to accept that someone he once considered a friend was becoming someone he could no longer follow.`,
+`This connects to the philosophy of Martin Buber, particularly his distinction between I-Thou and I-It relationships.`,
+`An I-Thou relationship recognises another person as an individual with their own inner world, dignity and freedom.`,
+`An I-It relationship treats another person as an object, something to use, control or possess.`,
+`Orochimaru's obsession increasingly turns people into instruments for his experiments. Their bodies, abilities and lives become resources for his ambitions.`,
+`Jiraiya, however, continues to see the person Orochimaru once was.`,
+['v2'],
+`But there is a painful truth here: recognising someone's humanity does not mean you can save them.`,
+`Jiraiya could care about Orochimaru, regret his departure and still be unable to bring him back.`,
+`This is one of the most difficult aspects of human relationships. Sometimes, the people we care about make choices that place them beyond our ability to help.`,
+['deep',`Love can make us want to save someone, but it cannot make their choices for them.`]]},
+{t:`The prophecy. The burden of believing in a better future`,b:[
+`Jiraiya's journey becomes increasingly shaped by the prophecy of the Great Toad Sage.`,
+`He is told that he will travel the world, encounter a child who will bring great change, and eventually face a decision that could determine the world's future.`,
+`This prophecy gives his life a direction, but it also creates a burden.`,
+`He begins searching for the individual who will bring peace to the world.`,
+`At different points, he believes that the child might be Nagato, Minato or eventually Naruto.`,
+`The philosophical question is:`,
+`If we believe that the future can be better, how much responsibility do we have to make it happen?`,
+`This connects to Albert Camus and absurdism.`,
+`Camus argues that human beings search for meaning in a world that does not guarantee that their hopes will be fulfilled.`,
+`There is no promise that goodness will win, that suffering will end or that our efforts will produce the results we desire.`,
+`Yet Camus does not conclude that we should surrender.`,
+`Instead, he emphasises rebellion: continuing to act meaningfully despite uncertainty.`,
+`Jiraiya embodies something close to this philosophy.`,
+`He witnesses war, betrayal, death and the repeated failure of political systems. Yet he continues believing that peace is possible.`,
+`His hope is not based on evidence that everything will eventually work out. It is based on his refusal to accept that the world must remain as it is.`,
+`There is also an important distinction between hope and blind faith.`,
+`Jiraiya's prophecy sometimes makes him search for a destined saviour. But the eventual answer is not simply a chosen individual appearing to solve everything.`,
+['v3'],
+`It is Naruto choosing what kind of person he wants to become.`,
+['deep',`Hope becomes meaningful when it stops being a prediction about the future and becomes a responsibility in the present.`]]},
+{t:`Nagato. The greatest failure of Jiraiya's teachings`,b:[
+`Perhaps no part of Jiraiya's life is more important than his relationship with the three children he trained during the Second Shinobi World War.`,
+`Nagato, Yahiko and Konan were war orphans. They had lost their parents and were surviving in a world that treated their lives as expendable.`,
+`Jiraiya chose to stay with them and teach them ninjutsu.`,
+`He did more than teach them how to fight. He gave them something they had almost entirely lost: the possibility of a different future.`,
+`He believed that if they became strong enough, they might be able to change the world.`,
+`But after leaving them, he eventually learned that Nagato had become Pain.`,
+`The boy who once dreamed of peace had become someone who believed that peace could only be achieved through overwhelming suffering.`,
+`This is where Jiraiya's tragedy becomes deeply philosophical.`,
+['h','The problem of suffering'],
+`Nagato's philosophy develops from an understandable observation:`,
+`People do not seem to understand the pain they inflict on others until they experience pain themselves.`,
+`He therefore proposes that the world can be forced into peace through fear of catastrophic destruction.`,
+`Jiraiya, however, believes that understanding must emerge through something other than the repetition of suffering.`,
+`This disagreement can be examined through Friedrich Nietzsche's concept of ressentiment.`,
+`Ressentiment describes a form of deeply rooted resentment that develops when people feel powerless and begin to define themselves through the injuries they have suffered.`,
+`Nagato's suffering becomes more than a memory. It becomes the foundation of his worldview.`,
+`He begins to see the world through the logic of revenge, punishment and retaliation.`,
+`The person who once wanted to end suffering now believes that suffering is the only language people understand.`,
+`But we must be careful here. Nietzsche's concept does not mean that everyone who experiences trauma becomes hateful. Nor does suffering automatically create resentment.`,
+`Nagato's transformation is the result of suffering combined with loss, political violence, manipulation and the choices he makes afterward.`,
+['h','Did Jiraiya fail Nagato?'],
+`In one sense, yes.`,
+`His teachings did not prevent Nagato from becoming Pain.`,
+`But that is not the whole story.`,
+`Jiraiya taught Nagato to believe in peace. He could not control how Nagato interpreted that lesson after experiencing further violence.`,
+`There is a difficult distinction between teaching someone a moral principle and ensuring they will live by it.`,
+['v4'],
+`No teacher can completely control what a student becomes.`,
+['deep',`We can give people the tools to build a better world, but we cannot guarantee that they will use those tools as we intended.`]]},
+{t:`Naruto. The student who became the answer`,b:[
+`Jiraiya's relationship with Naruto is perhaps the most emotionally significant part of his life.`,
+`Initially, Naruto is simply another student. A loud, reckless and inexperienced child who wants recognition and dreams of becoming Hokage.`,
+`But Jiraiya gradually recognises something familiar in him.`,
+`Naruto reminds him of the people he once believed could change the world.`,
+`There is a connection here to Aristotle's philosophy of friendship and moral development.`,
+`Aristotle distinguishes between friendships based on utility, pleasure and virtue.`,
+`A friendship of virtue is particularly meaningful because each person wishes the other to become better. It is not based merely on what the other person provides.`,
+`Jiraiya's relationship with Naruto grows into something like this.`,
+`He trains him, challenges him, protects him and gradually develops genuine affection for him.`,
+`But the relationship is not simply about Jiraiya making Naruto stronger.`,
+`Naruto also changes Jiraiya.`,
+`Through Naruto, Jiraiya begins to see that the future he has been searching for may not be a distant prophecy or a mythical saviour.`,
+`It may be someone standing right in front of him.`,
+`And there is an important difference between the two.`,
+`Jiraiya spent years searching for someone who could bring peace to the world.`,
+`Naruto demonstrates that peace cannot simply be handed to one person as a destiny. It must be pursued through difficult choices.`,
+['h','The inheritance of an ideal'],
+`Jiraiya gives Naruto more than techniques such as the Rasengan.`,
+`He gives him an ideal: that hatred does not have to be answered with more hatred.`,
+['v5'],
+`When Naruto eventually confronts Nagato, he remembers Jiraiya's teachings and refuses to abandon the possibility of peace.`,
+`In a sense, Naruto succeeds where Jiraiya could not.`,
+`But this does not make Jiraiya's life a failure.`,
+`It means that his work continued through someone else.`,
+['deep',`A teacher's greatest achievement is not creating someone who depends on them, but someone capable of carrying forward what they believed in.`]]},
+{t:`Tsunade. The love that remained unfulfilled`,b:[
+`Jiraiya's feelings for Tsunade add another layer to his tragedy.`,
+`He repeatedly expresses affection for her, often through humour, teasing and flirtation.`,
+`But beneath his exaggerated personality is a genuine attachment.`,
+`Tsunade, however, is carrying her own grief. She has lost people she deeply loved, including Dan and her younger brother Nawaki.`,
+`Her experiences have left her emotionally exhausted and distrustful of the world.`,
+`Jiraiya understands her pain, but he cannot make it disappear.`,
+`He never receives the romantic relationship he hopes for.`,
+`This raises a philosophical question:`,
+`Can love be meaningful even when it is never returned in the way we desire?`,
+`The philosopher Erich Fromm, in The Art of Loving, argues that mature love is not simply a feeling of attraction or possession. It involves care, responsibility, respect and knowledge.`,
+`Jiraiya's affection for Tsunade is often expressed through humour, but his deeper concern for her becomes evident through his actions.`,
+`He does not demand that she abandon her grief or reciprocate his feelings.`,
+`Even when he prepares to confront Pain, he tells her that he has something to say to her when he returns.`,
+['v6'],
+`He never gets the opportunity.`,
+`There is something painfully human about that unfinished conversation.`,
+`Not every meaningful relationship receives closure. Not every feeling gets expressed at the right moment. Sometimes, the things we assume we will have time to say remain unsaid.`,
+`But we should not romanticise unrequited love as automatically noble. Jiraiya's feelings matter, but Tsunade's freedom to choose her own emotional life matters equally.`,
+['deep',`Love is not made meaningless by the absence of a happy ending. But neither does genuine affection create an obligation for someone else to return it.`]]},
+{t:`His final mission. Why did Jiraiya choose to face Pain?`,b:[
+`When Jiraiya discovers that Pain is operating from the Hidden Rain Village, he understands that the mission is extraordinarily dangerous.`,
+`He could have waited for reinforcements. He could have approached the situation differently.`,
+`Instead, he enters the enemy territory alone to investigate Pain's identity and abilities.`,
+['v7'],
+`This is not simply an act of recklessness.`,
+`Jiraiya understands that the information he gathers could be essential to protecting the village and preventing further destruction.`,
+`His decision raises a question about sacrifice:`,
+`When does responsibility become a reason to risk your own life?`,
+`Here, we can examine the decision through Immanuel Kant's moral philosophy.`,
+`Kant argues that human beings possess inherent dignity and must never be treated merely as instruments for someone else's goals.`,
+`Jiraiya's decision is significant because he chooses to accept the risk himself rather than casually impose it on others.`,
+`However, sacrifice should not automatically be treated as the highest form of morality.`,
+`A person's life has value too. Self-sacrifice is not always necessary, justified or wise.`,
+`In Jiraiya's situation, his decision emerges from the immediate danger and the strategic importance of uncovering Pain's secrets.`,
+`He is not seeking death.`,
+`He is trying to complete a responsibility he believes others may not be able to fulfil.`,
+`And when he finally understands who Pain really is, the mission becomes even more personal.`,
+`He is no longer simply fighting an enemy.`,
+`He is facing one of his former students.`]},
+{t:`The final battle. A teacher confronting the consequences of his past`,b:[
+`Jiraiya's battle against the Six Paths of Pain is one of the most tragic confrontations in Naruto.`,
+`At first, he struggles to understand the abilities of his opponents.`,
+`He eventually discovers the connection between the different bodies and realises that the person controlling them is not simply a powerful enemy.`,
+`Then he recognises familiar faces.`,
+['v8'],
+`The bodies belong to people he encountered during his travels, including the young man he once knew as Yahiko.`,
+`But the most devastating revelation is that the person behind Pain is Nagato.`,
+`The child he trained.`,
+`The child he once believed could change the world.`,
+`The child whose future he had placed so much hope in.`,
+`Now, that same child is responsible for spreading suffering across the world.`,
+`Jiraiya's emotional conflict is not merely about fighting someone powerful.`,
+`It is about confronting the possibility that his own teachings were not enough.`,
+['h','The burden of a teacher'],
+`There is a connection here to Socrates and the examined life.`,
+`Socrates believed that wisdom requires questioning our assumptions and recognising the limits of our knowledge.`,
+`Jiraiya is forced to question one of the most important beliefs of his life: that he could recognise the person destined to bring peace.`,
+`He had believed in Nagato.`,
+`He had been wrong about what Nagato would become.`,
+`Yet he does not simply abandon his belief in peace.`,
+`Even while dying, he begins thinking about what his defeat can teach Naruto.`,
+`This is remarkable because his final thoughts are not entirely consumed by regret.`,
+`He asks himself whether his life has been meaningful.`,
+`And he reaches a conclusion.`,
+`His life was not meaningless, because he had helped prepare someone who might succeed where he failed.`,
+['deep',`Failure becomes especially painful when it involves someone we once believed in. But the failure of one attempt does not invalidate the ideal behind it.`]]},
+{t:`Jiraiya's death. The meaning of an unfinished life`,b:[
+`Jiraiya's death is devastating partly because he does not receive the ending he imagined.`,
+`He does not defeat Pain.`,
+`He does not return to Konoha.`,
+`He does not reunite with Tsunade.`,
+`He does not get to see Naruto become the person he hoped he would become.`,
+`His final moments are filled with memories of his life.`,
+`He remembers his failures, his ambitions, his students and the people who shaped him.`,
+`He even reflects on his own story, comparing himself to a protagonist who never quite managed to achieve greatness.`,
+`But then he recognises something.`,
+`His life has not been defined by his failures alone.`,
+`He trained Minato, helped shape Naruto, attempted to guide Nagato and spent his life searching for a way to end the cycle of hatred.`,
+`He did not achieve peace himself.`,
+['v9'],
+`But he helped create the possibility of it.`,
+`This connects to Viktor Frankl's philosophy of meaning.`,
+`Frankl argued that meaning can be found through purposeful work, relationships and the attitudes we adopt toward unavoidable suffering.`,
+`Importantly, this does not mean suffering is inherently meaningful or that people should accept preventable suffering.`,
+`Rather, meaning can emerge through what we choose to do with the circumstances we face.`,
+`Jiraiya's life is meaningful not because he suffered or died heroically, but because of what he devoted himself to.`,
+`His final realisation is that he does not need to be the person who completes the story.`,
+`He can be the person who makes its continuation possible.`,
+['deep',`Not every meaningful life reaches its intended destination. Sometimes its meaning lies in helping others travel further than we could.`]]},
+{t:`The book and the legacy. A story that outlived its author`,b:[
+`Jiraiya was not only a shinobi.`,
+`He was a writer.`,
+`His novels were often comedic and sometimes ridiculous, but writing was also a way for him to express his observations about the world.`,
+`His most important literary contribution, however, is connected to the name he gives Naruto.`,
+`Naruto is named after the protagonist of Jiraiya's novel, inspired by the story of Nagato and the ideals Jiraiya once hoped would transform the world.`,
+`This creates a beautiful connection between storytelling and legacy.`,
+`The philosopher Hannah Arendt, in her reflections on human action, explores how people reveal who they are through their actions and how those actions become part of a larger story.`,
+`We do not have complete control over the meaning of our lives.`,
+`Our actions enter a world shared with others, and those people continue the story in ways we cannot predict.`,
+`Jiraiya's story is a perfect illustration of this idea.`,
+`He writes about a hero who refuses to surrender to hatred.`,
+`Eventually, he meets a student who embodies that ideal.`,
+`And after Jiraiya dies, Naruto carries the story forward.`,
+['v10'],
+`The writer does not get to finish his own story.`,
+`His student does.`,
+['deep',`A legacy is not simply what we leave behind. It is what others choose to do with what we gave them.`]]},
+{t:`Was Jiraiya truly a failure?`,b:[
+`This is perhaps the most important question of his character.`,
+`If we measure Jiraiya by his original ambitions, his life appears full of disappointment.`,
+['ul',[`He never became Hokage.`,`He could not save Orochimaru.`,`He could not prevent Nagato's transformation.`,`He never achieved a relationship with Tsunade.`,`He did not bring peace to the shinobi world.`,`He died without seeing Naruto fulfil his potential.`]],
+`But this way of measuring his life assumes that greatness must be achieved personally.`,
+`That is a narrow definition of success.`,
+['v11'],
+`Consider the difference between Jiraiya and Nagato.`,
+`Both experienced war.`,
+`Both witnessed the suffering caused by the shinobi system.`,
+`Both wanted to change the world.`,
+`But Nagato eventually decided that peace required making people experience enough pain to fear war.`,
+`Jiraiya reached a different conclusion.`,
+`He believed that someone had to break the cycle rather than strengthen it.`,
+`And Naruto eventually inherited that responsibility.`,
+`This is where Aristotle's concept of virtue becomes relevant again.`,
+`Virtue is not simply about achieving a desired outcome. It is about developing a character capable of choosing what is right, even when the outcome is uncertain.`,
+`Jiraiya did not control the future.`,
+`He did, however, influence it through his decisions.`,
+`His life demonstrates that a person can fail to achieve their ambitions while still living according to something greater than those ambitions.`,
+`There is one important qualification: good intentions and admirable mentorship do not erase the consequences of his failures. His students' choices and the suffering they caused remain real.`,
+`But neither should those failures erase the good he accomplished.`,
+['deep',`A life should not be judged only by what it failed to accomplish, but by the values it upheld and the people it helped shape.`]]},
+{t:`Jiraiya and Naruto. The difference between finding peace and passing on hope`,b:[
+`Perhaps the most beautiful aspect of Jiraiya's character is that Naruto eventually understands what his teacher was trying to accomplish.`,
+`Jiraiya wanted to end hatred.`,
+`But he never discovered a reliable method of doing so.`,
+`Naruto inherits that question.`,
+`When he confronts Nagato, he is placed in a position similar to the one Jiraiya faced. He has every reason to seek revenge, yet he chooses to listen.`,
+`He does not immediately forgive Nagato or pretend that his actions are acceptable.`,
+`Instead, he tries to understand how someone who once wanted peace could become responsible for so much suffering.`,
+['v12'],
+`This is important because understanding an enemy is not the same as agreeing with them.`,
+`Naruto's decision represents a continuation of Jiraiya's ideals, but it is not a simple repetition of his teacher's beliefs.`,
+`Naruto takes those ideals further.`,
+`Jiraiya hoped that the next generation might find a solution.`,
+`Naruto actively attempts to create one.`,
+`This connects to Albert Camus's idea of rebellion once again.`,
+`The world may repeatedly produce violence, injustice and hatred. But people are not required to accept those conditions as permanent.`,
+`The meaningful response is to resist becoming what we oppose.`,
+`Jiraiya could not break the cycle himself.`,
+`But he helped raise the person who would try.`,
+`And perhaps that is the most fitting ending for his story.`]}
+];
+
+const box=document.getElementById('questions'),drawer=document.getElementById('drawer');
+let html='',nav='<h4>The questions</h4>';
+Q.forEach((q,i)=>{const n=i+1;let s='';
+q.b.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});
+html+=`<article class="q" id="q${n}" data-n="${n}"><h2><em>Part ${n} of ${Q.length}</em><br>${q.t}</h2>${s}</article>`;
+nav+=`<a href="#q${n}"><span>${String(n).padStart(2,'0')}</span>${q.t}</a>`});
+box.innerHTML=html;
+drawer.innerHTML=nav+'<h4>More</h4><a href="#sym"><span>13</span>Symbolism</a><a href="#port"><span>14</span>The portrait</a><a href="#finale"><span>✦</span>The man who never saw the ending</a>';
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+
+// teacher's ink stops, student's hand continues
+const p1=document.getElementById('p1'),p2=document.getElementById('p2'),pm=document.getElementById('pm'),fin=document.getElementById('finale');
+const l1=p1.getTotalLength(),l2=p2.getTotalLength();p1.style.strokeDasharray=l1;p2.style.strokeDasharray=l2;
+function onScroll(){const h=document.documentElement,max=h.scrollHeight-h.clientHeight,sp=max>0?h.scrollTop/max:0;
+const a=Math.min(1,sp/.92),b=Math.max(0,(sp-.94)/.06);
+p1.style.strokeDashoffset=l1*(1-a);p2.style.strokeDashoffset=l2*(1-Math.min(1,b));
+let pt,col;
+if(sp<=.92){pt=p1.getPointAtLength(l1*a);pt={x:pt.x,y:pt.y};col='#e2a02a'}else if(sp<.94){pt=p1.getPointAtLength(l1);col='#9a7a3a'}else{const q=p2.getPointAtLength(l2*Math.min(1,b));pt={x:q.x,y:q.y};col='#7fc06a'}
+pm.style.left=(pt.x/10)+'%';pm.style.top=pt.y+'px';pm.style.background=col;pm.style.boxShadow=`0 0 10px 3px ${col}aa`;
+const r=fin.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height*.7)));
+fin.style.setProperty('--lw',t.toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+</script>
+</body>
+</html>

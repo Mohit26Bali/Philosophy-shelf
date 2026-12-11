@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Er ist wieder da (Look Who's Back, 2015) — The Philosophy of Fascism, Manipulation, Power and Society's Capacity to Repeat History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1113;--bg2:#20252a;--card:#ecebe8;--ink:#17191b;--gold:#d93a2f;--goldd:#8e1d16;--ice:#e9eef2;--frost:#dfe3e6;--mt:#8a9096;--line:#d0d0cc;
+--head:'Libre Franklin',system-ui,sans-serif;--body:'Source Serif 4',Georgia,serif;--lab:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.66;-webkit-font-smoothing:antialiased;background:radial-gradient(900px 600px at 50% -5%,#262b30,transparent 65%),var(--bg);background-attachment:fixed}
+.pg{position:fixed;top:0;left:0;right:0;height:24px;z-index:60;background:#2b3438;border-bottom:2px solid #11171a}
+.pf{position:absolute;left:0;top:0;bottom:0;width:0;background-color:#3b474c;background-image:linear-gradient(90deg,#ff6a5f 0 10px,transparent 10px);background-size:24px 3px;background-repeat:repeat-x;background-position:0 11px}
+.pm{position:absolute;top:5px;width:26px;height:14px;margin-left:-13px}.pm i{position:absolute;left:0;top:2px;width:26px;height:5px;border-radius:2px;background:#ff8a3d}.pm b{position:absolute;top:8px;width:6px;height:6px;border-radius:50%;background:#e8f3ee}.pm b:nth-child(2){left:3px}.pm b:nth-child(3){right:3px}
+.pe{position:absolute;right:6px;top:5px;width:14px;height:14px;border-radius:50%;background:radial-gradient(#d8ffe9,#5ee0a0 60%,transparent 70%)}
+.pn{position:absolute;left:8px;top:4px;font:700 11px var(--lab);color:#e8f3ee;letter-spacing:.08em;z-index:2}
+.bar{position:fixed;top:24px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:rgba(15,17,19,.95);backdrop-filter:blur(8px);border-bottom:1px solid #2b4044}
+.brand{font:700 18px var(--head);letter-spacing:.06em;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{flex:none;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:5px 14px;font:700 12px var(--lab);cursor:pointer;letter-spacing:.06em}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(370px,88vw);background:#0a0b0c;border-left:2px solid var(--gold);z-index:70;transform:translateX(100%);transition:transform .3s;padding:100px 18px 30px;overflow:auto}
+.drawer.open{transform:none}
+.drawer a{display:block;text-decoration:none;color:#c3d6cc;padding:8px 10px;font-size:17px;line-height:1.35;border-radius:4px}
+.drawer a:hover{background:rgba(217,58,47,.14);color:#fff}
+.drawer a span{font:700 12px var(--lab);color:var(--gold);margin-right:8px}
+.drawer h4{font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);margin:14px 10px 4px}
+.scrim{position:fixed;inset:0;background:rgba(2,6,12,.7);z-index:65;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding:100px 20px 44px}
+.snow{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:sn linear infinite}
+@keyframes sn{to{transform:translate(30px,110vh)}}
+.ward{position:relative;z-index:1;max-width:340px;margin:0 auto 10px;width:100%;cursor:pointer}
+.ward svg{width:100%;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.dl,.dr{transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
+.hint{position:relative;z-index:1;text-align:center;font:700 11px var(--lab);letter-spacing:.2em;color:var(--ice);text-transform:uppercase;margin-bottom:8px}
+.hero .in{position:relative;z-index:1;max-width:760px;margin:0 auto;width:100%}
+.lt{display:inline-block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--gold);padding:3px 12px;border-radius:999px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(40px,12vw,76px);line-height:1;margin:14px 0 8px;color:#fff;animation:rs 1.6s ease-out both}
+.hero h1 small{display:block;font:italic 600 clamp(20px,5.2vw,30px)/1.2 var(--head);color:var(--gold);margin-top:8px}
+@keyframes rs{from{opacity:0;transform:translateY(18px)}}
+.hero .sub{display:block;font:italic 400 clamp(18px,4.6vw,23px)/1.4 var(--body);color:#d2e0ec;animation:rs 1.6s .4s ease-out both}
+.cq{margin-top:20px;padding:16px 18px;border-radius:6px;border-top:5px solid var(--gold);background:var(--card);font:600 clamp(18px,4.3vw,21px)/1.5 var(--body);max-width:700px;animation:rs 1.6s .8s ease-out both}
+.cq b{display:block;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.scroll{margin-top:14px;font:700 11px var(--lab);letter-spacing:.2em;text-transform:uppercase;color:var(--ice);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+main{position:relative;max-width:760px;margin:0 auto;padding:0 20px}
+.card{margin:36px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.card p{margin:0 0 15px}.card p:last-child{margin-bottom:0}
+.warn{margin:0 0 20px;padding:12px 16px;border:1px dashed var(--goldd);background:rgba(217,58,47,.14);font:15px/1.5 var(--lab);color:#5a1612}
+.big{font-family:var(--head);font-weight:700;font-size:clamp(23px,5.6vw,29px);line-height:1.25;color:#3c4248;border-left:4px solid var(--gold);padding-left:16px;margin:20px 0}
+.q{margin:40px 0;background:var(--card);border-radius:8px;border-top:6px solid var(--gold);padding:30px 24px;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(16px);transition:opacity .9s ease,transform .9s ease}
+.q.show{opacity:1;transform:none}
+.q::after{content:attr(data-n);position:absolute;right:12px;top:-14px;font-family:var(--head);font-weight:700;font-size:130px;color:var(--bg2);opacity:.08;line-height:1;pointer-events:none}
+.q>*{position:relative;z-index:1}
+.q h2{font-family:var(--head);font-weight:700;font-size:clamp(25px,6vw,32px);line-height:1.15;margin:0 0 20px}
+.q h2 em{display:inline-block;font:700 11px var(--lab);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--bg2);padding:3px 11px;border-radius:999px;margin-bottom:10px}
+.q h3{font-family:var(--head);font-weight:700;font-size:24px;margin:26px 0 10px;color:#3c4248}
+.q p{margin:0 0 15px}
+.q ul.l,.card ul.l{margin:0 0 16px;padding-left:20px}.q ul.l li,.card ul.l li{margin:6px 0}
+.deep{margin:24px 0 4px;padding:16px 18px;background:rgba(217,58,47,.16);border:1px solid #c9554b;border-radius:6px;font-style:italic;font-size:21px;line-height:1.5}
+.deep b{display:block;font:700 11px var(--lab);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:var(--goldd);margin-bottom:4px}
+.viz{margin:16px 0 20px;background:#14171a;color:#e8f3ee;padding:14px;border-radius:10px;border:1px solid #30363b}
+.viz svg{width:100%;height:auto;display:block}
+.viz small{display:block;text-align:center;color:#d6e8de;font-size:17px;margin-top:8px;line-height:1.45}
+.vt2{font:700 9.5px var(--lab);fill:#9fbdb0;text-anchor:middle}
+.vt3{font:700 10px var(--lab);fill:#9fbdb0}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button{flex:1;background:transparent;color:#d6e3ee;border:1px solid rgba(215,230,242,.35);border-radius:999px;padding:6px;font:700 12px var(--lab);cursor:pointer}
+.tabs button.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+.tb .A,.tb .B,.tb .C{display:none}
+.tb[data-m="A"] .A,.tb[data-m="B"] .B,.tb[data-m="C"] .C{display:block;animation:fi .7s both}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.btn{width:100%;margin-top:10px;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:10px;font:700 13px var(--lab);letter-spacing:.06em;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.rng{width:100%;accent-color:var(--gold);height:30px;margin-top:6px}
+.lab{display:flex;justify-content:space-between;font:700 10px var(--lab);letter-spacing:.1em;text-transform:uppercase;color:#9fbdb0}
+.sec{position:relative;margin:70px auto 20px;max-width:760px;padding:0 20px;color:#fff}
+.sec h2{font-family:var(--head);font-weight:700;font-size:clamp(27px,6.2vw,35px);margin:0 0 12px;line-height:1.15}
+.sec h2 em{font:700 12px var(--lab);font-style:normal;letter-spacing:.14em;color:var(--gold);margin-right:10px}
+.tw{overflow-x:auto;margin:14px 0 18px;border-radius:8px;background:var(--card);color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+table{border-collapse:collapse;width:100%;font-size:17.5px;min-width:480px}
+th{background:var(--bg2);color:#fff;text-align:left;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;white-space:nowrap}
+tbody tr:hover{background:rgba(217,58,47,.16)}
+.finale{position:relative;margin-top:70px;padding:150px 22px 340px;overflow:hidden;color:#e8f3ee;background:linear-gradient(180deg,rgba(15,17,19,0) 0,#0a0b0c 140px,#0a0b0c 100%)}
+.finale .fin-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+.thaw{position:absolute;left:0;right:0;bottom:0;height:290px;z-index:0}
+.thaw svg{width:100%;height:100%;display:block}
+.finale h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,36px);margin:0 0 20px;line-height:1.15;color:#fff}
+.finale p{margin:0 0 15px;font-size:21px}
+.finale .hl{font-family:var(--head);font-weight:700;font-size:clamp(24px,5.6vw,30px);line-height:1.25;color:#fff;border-left:4px solid rgba(217,58,47,.25);padding-left:16px;margin:26px 0;opacity:.4;transition:all 1.4s}
+.finale .hl.lit{opacity:1;border-color:var(--gold);text-shadow:0 0 22px rgba(217,58,47,.55)}
+.after{background:linear-gradient(180deg,#0a0b0c 0,rgba(15,17,19,0) 340px);padding:30px 0 20px}
+.after .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.after h2{font-family:var(--head);font-weight:700;font-size:clamp(26px,6vw,34px);margin:10px 0 12px;line-height:1.15;color:#fff}
+.fc{margin:10px 0;border-radius:8px;background:var(--card);box-shadow:0 8px 18px rgba(0,0,0,.4);overflow:hidden}
+.fc button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;color:var(--ink);padding:14px 16px;font:700 22px var(--head);text-align:left;cursor:pointer}
+.fc button i{font:700 20px var(--lab);font-style:normal;color:var(--goldd);transition:transform .3s}
+.fc.open button i{transform:rotate(45deg)}
+.fc .a{max-height:0;overflow:hidden;transition:max-height .5s,padding .5s;padding:0 16px}
+.fc.open .a{max-height:360px;padding:0 16px 16px}
+.note{margin:22px 0;padding:20px;border-radius:8px;border-top:6px solid var(--gold);background:var(--card);color:var(--ink);box-shadow:0 8px 18px rgba(0,0,0,.4)}
+.note b.t{display:block;font:700 11px var(--lab);letter-spacing:.14em;text-transform:uppercase;color:var(--goldd);margin-bottom:8px}
+.note p{margin:0 0 12px}.note p:last-child{margin-bottom:0}
+.note p.bg{font:700 clamp(22px,5.4vw,27px)/1.25 var(--head);color:#3c4248}
+footer{text-align:center;color:var(--ice);font:700 11px var(--lab);letter-spacing:.14em;padding:40px 20px 70px}
+@media(max-width:560px){body{font-size:19.5px}.q{padding:26px 16px 26px 18px}.q::after{font-size:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.q{opacity:1;transform:none}.finale .hl{opacity:1}}
+.pm{width:4px;margin-left:-2px;top:3px;height:18px}.pm i{left:0;top:0;width:4px;height:18px;background:#fff}.pm b{display:none}.pe{background:radial-gradient(#ffd0cc,#d93a2f 60%,transparent 70%)}.hero h1{font-weight:900;text-transform:none}.hero h1 small{font-family:var(--body)}</style>
+</head>
+<body>
+<div class="pg"><div class="pf" id="pf"></div><div class="pm" id="pm"><i></i><b></b><b></b></div><div class="pe"></div><span class="pn" id="pn">0%</span></div>
+<div class="bar"><div class="brand">Er ist wieder da</div><button id="menuBtn">INDEX ☰</button></div>
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer"></nav>
+
+<header class="hero" id="hero">
+<div class="snow" id="snow"></div>
+<div class="ward" id="ward" aria-label="An empty television studio under a spotlight. Tap to turn the attention up or down."><svg id="wsvg" viewBox="0 0 300 250"></svg></div>
+<div class="hint" id="hint">tap to turn the attention up</div>
+<div class="in">
+<span class="lt">A philosophical reading guide</span>
+<h1>Er ist wieder da<small>Look Who's Back (2015)</small></h1>
+<span class="sub">The Philosophy of Fascism, Manipulation, Power and Society's Capacity to Repeat History</span>
+<div class="cq"><b>Central philosophical question</b>If a dictator from history suddenly appeared in modern society, would people immediately recognise the danger, or could society once again become attracted to the very ideas that once led to catastrophe?</div>
+<div class="scroll">↓ read on</div>
+</div>
+</header>
+
+<main>
+<section class="card" id="intro"></section>
+<div id="questions"></div>
+</main>
+
+<section class="sec" id="chars"><h2><em>9</em>The philosophical portrait of the major characters</h2>
+<div class="tw"><table><thead><tr><th>Character</th><th>Central philosophical theme</th></tr></thead><tbody><tr><td>Adolf Hitler</td><td>Authoritarianism, propaganda, manipulation and the exploitation of social anxiety.</td></tr><tr><td>Fabian Sawatzki</td><td>Professional responsibility, ambition and the consequences of turning politics into entertainment.</td></tr><tr><td>Käthe Krömer</td><td>Public fascination, celebrity culture and the normalisation of political spectacle.</td></tr><tr><td>Christoph Sensenbrink</td><td>Commercial opportunism and the pursuit of attention and profit.</td></tr><tr><td>The ordinary German citizens</td><td>Collective responsibility, historical memory and the danger of uncritical participation.</td></tr></tbody></table></div>
+</section>
+<section class="sec" id="sym"><h2><em>10</em>Symbolism and cinematic techniques</h2>
+<div class="tw"><table><thead><tr><th>Element</th><th>Deeper meaning</th></tr></thead><tbody><tr><td>Hitler's uniform and appearance</td><td>The persistence of historical symbols and their power to provoke recognition.</td></tr><tr><td>Modern Berlin</td><td>The contrast between historical memory and contemporary complacency.</td></tr><tr><td>Television cameras</td><td>The power of media to turn political figures into spectacles.</td></tr><tr><td>Public interviews</td><td>The diversity of social attitudes and the persistence of prejudice.</td></tr><tr><td>Comedy</td><td>The uncomfortable gap between recognising evil historically and responding to it in the present.</td></tr><tr><td>The television studio</td><td>The commercialisation of political communication.</td></tr><tr><td>The final sequence</td><td>The possibility that dangerous political ideas can find new audiences in supposedly modern societies.</td></tr></tbody></table></div>
+</section>
+
+<section class="finale" id="finale">
+<div class="thaw" aria-hidden="true"><svg viewBox="0 0 600 290" preserveAspectRatio="xMidYMax meet"><polygon id="beam" points="300,0 150,260 450,260" fill="#fff" opacity=".25"/><g id="room"></g></svg></div>
+<div class="fin-in">
+<h2>Conclusion. Hitler's return is not the film's greatest horror. Society's reaction to him is.</h2>
+<p>The most disturbing aspect of Er ist wieder da is not that Hitler appears in modern Germany.</p>
+<div class="hl">It is that he discovers how easily he can become relevant again.</div>
+<p>He does not initially need to convince everyone that he is a dictator.</p>
+<p>He only needs people to watch him.</p>
+<p>To laugh at him.</p>
+<p>To invite him onto television.</p>
+<p>To treat his words as entertainment.</p>
+<p>And eventually, to take him seriously.</p>
+<p>The film exposes a dangerous assumption: that because society remembers the horrors of the past, it has become incapable of repeating them.</p>
+<div class="hl">That assumption is false.</div>
+<p>Historical knowledge does not automatically produce moral judgment.</p>
+<p>Democracy does not automatically produce responsible citizens.</p>
+<p>Modern technology does not automatically produce more intelligent political discussion.</p>
+<p>And entertainment does not automatically neutralise dangerous ideas.</p>
+<p>There is also a lesson about personal responsibility.</p>
+<p>It is easy to condemn a dictator.</p>
+<p>It is harder to examine the ordinary decisions that help authoritarianism become socially acceptable.</p>
+<p>The media executive who prioritises ratings.</p>
+<p>The politician who exploits fear.</p>
+<p>The citizen who repeats prejudice without questioning it.</p>
+<p>The audience member who mistakes cruelty for entertainment.</p>
+<p>These people do not all carry the same degree of responsibility. But their actions can contribute to an environment in which dangerous ideas flourish.</p>
+<div class="hl">The film's central warning is that evil does not always return looking like the past. Sometimes it returns speaking the language of the present.</div>
+
+</div>
+</section>
+
+<section class="after" id="fq">
+<div class="wrap">
+<h2>Questions worth thinking about</h2>
+<div class="fc"><button><span>History</span><i>+</i></button><div class="a">Is remembering historical atrocities enough to prevent them from happening again?</div></div>
+<div class="fc"><button><span>Propaganda</span><i>+</i></button><div class="a">Why are emotionally satisfying political explanations often more attractive than complicated but accurate ones?</div></div>
+<div class="fc"><button><span>Media</span><i>+</i></button><div class="a">Should television and social media platforms give dangerous political figures a platform in the name of entertainment or free expression?</div></div>
+<div class="fc"><button><span>Democracy</span><i>+</i></button><div class="a">Can a democratic society voluntarily create the conditions for its own destruction?</div></div>
+<div class="fc"><button><span>Responsibility</span><i>+</i></button><div class="a">Are people responsible for helping spread dangerous ideas even if they do not personally believe in them?</div></div>
+<div class="fc"><button><span>Scapegoating</span><i>+</i></button><div class="a">Why do societies repeatedly search for groups to blame when they experience uncertainty or crisis?</div></div>
+<div class="fc"><button><span>Satire</span><i>+</i></button><div class="a">Can making a dictator funny accidentally make him appear less dangerous?</div></div>
+<div class="fc"><button><span>Human nature</span><i>+</i></button><div class="a">Are authoritarian leaders successful because of their personal abilities, or because societies create opportunities for them?</div></div>
+<div class="fc"><button><span>Freedom</span><i>+</i></button><div class="a">Why might people willingly surrender democratic freedoms in exchange for promises of security and order?</div></div>
+<div class="fc"><button><span>Modern relevance</span><i>+</i></button><div class="a">What safeguards can prevent public frustration from being exploited by authoritarian movements?</div></div>
+
+<div class="note"><b class="t">My final thought</b>
+<p>There is one distinction I think captures the entire film.</p>
+<p>We often imagine that history's greatest villains were able to rise because ordinary people recognised their evil and consciously chose to support it.</p>
+<p>But history is rarely that psychologically simple.</p>
+<p>People have different motivations.</p>
+<p>Some are ideological supporters.</p>
+<p>Some are opportunists.</p>
+<p>Some are frightened.</p>
+<p>Some are indifferent.</p>
+<p>Some convince themselves that the consequences will not be serious.</p>
+<p>And some simply refuse to think critically about what they are helping to normalise.</p>
+<p>That is why the film is so uncomfortable.</p>
+<p>It does not allow us to place all responsibility on one historical figure and move on.</p>
+<p>It asks us to examine the society around him.</p>
+<p class="bg">A dangerous leader may exploit a society's weaknesses, but a society that refuses to recognise those weaknesses makes the exploitation easier.</p>
+<p class="bg">The real lesson is not simply to recognise Hitler if he returns.</p>
+<p>It is to recognise the political conditions, social attitudes and failures of judgment that could allow someone like him to become powerful in the first place.</p>
+</div>
+</div>
+</section>
+<footer>ER IST WIEDER DA · LOOK WHO'S BACK · A PHILOSOPHICAL READING GUIDE</footer>
+
+<script>
+const $=(r,s)=>r.querySelector(s);
+const A=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
+const cp=(r,t)=>{$(r,'.cp').textContent=t};
+const cl=x=>Math.max(0,Math.min(1,x));
+const W='#ecf0f3',GD='#d93a2f',IC='#ecf0f3',RS='#8a9096',MT='#6a7178';
+const S={},B={},V={};
+const NS='http://www.w3.org/2000/svg';
+
+const bar=(y,lab,cls,col)=>`<text class="vt3" x="14" y="${y+12}">${lab}</text><rect x="130" y="${y}" width="150" height="14" fill="#23282c"/><rect class="${cls}" x="130" y="${y}" height="14" fill="${col}"/>`;
+const dots=(n,cols,r0)=>Array.from({length:n},(_,i)=>`<circle class="d${i}" cx="${40+(i%cols)*(220/(cols-1))}" cy="${r0+Math.floor(i/cols)*28}" r="7" fill="${MT}" style="transition:all .7s"/>`).join('');
+/* 1 recognising appearance */
+V.v1=`<div class="viz"><svg viewBox="0 0 300 110"><circle cx="70" cy="55" r="34" fill="none" stroke="${MT}" stroke-dasharray="4 5"/><text class="vt2" x="70" y="104">what we watch for</text><path class="sh" d="" fill="${GD}" stroke="${W}" stroke-width="2"/><text class="vt2" x="230" y="104">what returns</text></svg><input type="range" class="rng" data-s="v1" value="0"><div class="lab"><span>the familiar form</span><span>a different form</span></div><small class="cp"></small></div>`;
+S.v1=(t,r)=>{const k=t,c=230,m=30,rr=m*(1-k)+m*k*1.1;A($(r,'.sh'),{d:`M${c-m} ${55-m+k*20}Q${c-m*(1-k)-m*k*0} ${55-m-k*10} ${c} ${55-m}Q${c+m} ${55-m+k*8} ${c+m} 55Q${c+m} ${55+m} ${c} ${55+m}Q${c-m} ${55+m} ${c-m} 55Z`.replace(/NaN/g,'0'),fill:t>.5?GD:MT});cp(r,t<.5?`Society believes that recognising the appearance of evil is enough to protect itself from evil.`:`But what happens when dangerous ideas return in a different form?`)};
+/* 1b remembering vs understanding */
+V.v1b=`<div class="viz"><svg viewBox="0 0 300 70">${bar(8,'remembering','a',W)}${bar(40,'understanding how','b',GD)}</svg><button class="btn" data-b="v1b" data-t="Add understanding|Remove it">Add understanding</button><small class="cp"></small></div>`;
+B.v1b=(on,r)=>{A($(r,'.a'),{width:140});A($(r,'.b'),{width:on?140:22});cp(r,on?`It must understand how ordinary behaviour, institutions and public attitudes helped make it possible.`:`Knowing that Hitler was evil is not the same as understanding the mechanisms through which authoritarian movements gain support.`)};
+/* 2 tailoring */
+V.v2=`<div class="viz"><svg viewBox="0 0 300 70">${bar(8,'repeating old slogans','a',MT)}${bar(40,'tailoring to anxieties','b',GD)}</svg><input type="range" class="rng" data-s="v2" value="0"><div class="lab"><span>repeating</span><span>listening, then tailoring</span></div><small class="cp"></small></div>`;
+S.v2=(t,r)=>{A($(r,'.a'),{width:140-120*t});A($(r,'.b'),{width:12+138*t});cp(r,t<.5?`He does not simply repeat speeches from the 1930s.`:`Effective political manipulation often involves understanding an audience and tailoring messages to its anxieties.`)};
+/* 2b redirected frustration */
+V.v2b=`<div class="viz"><svg viewBox="0 0 300 130">${dots(10,5,34)}<circle class="tg" cx="150" cy="108" r="9" fill="none" stroke="${GD}" stroke-width="2" opacity="0" style="transition:opacity .6s"/></svg><button class="btn" data-b="v2b" data-t="Redirect the frustration|Back">Redirect the frustration</button><small class="cp"></small></div>`;
+B.v2b=(on,r)=>{r.querySelectorAll('circle[class^=d]').forEach((c,i)=>{A(c,{fill:on?GD:MT,cx:on?150+(i-4.5)*12:40+(i%5)*55,cy:on?(i%2?66:56):34+Math.floor(i/5)*28})});A($(r,'.tg'),{opacity:on?1:0});cp(r,on?`The manipulation occurs when genuine frustrations are redirected toward scapegoats and authoritarian solutions.`:`Some of these concerns may be legitimate.`)};
+/* 3 attention */
+V.v3=`<div class="viz"><svg viewBox="0 0 300 120"><polygon class="cn" points="150,10 120,100 180,100" fill="#fff" opacity=".1"/><rect x="40" y="100" width="220" height="6" fill="#23282c"/><text class="vt2" x="150" y="118">attention</text></svg><input type="range" class="rng" data-s="v3" value="0"><div class="lab"><span>ignored</span><span>everyone watching</span></div><small class="cp"></small></div>`;
+S.v3=(t,r)=>{const w=30+t*110;A($(r,'.cn'),{points:`150,10 ${150-w},100 ${150+w},100`,opacity:.1+.4*t});cp(r,t<.5?`They see ratings.`:`Attention is a form of power.`)};
+/* 3b familiarity */
+V.v3b=`<div class="viz"><svg viewBox="0 0 300 120"><circle cx="150" cy="60" r="12" fill="${W}"/><circle class="ds" cx="150" cy="60" r="50" fill="none" stroke="${GD}" stroke-width="2" stroke-dasharray="5 4"/><text class="vt2" x="150" y="118">critical distance</text></svg><input type="range" class="rng" data-s="v3b" value="0"><div class="lab"><span>first exposure</span><span>repeated exposure</span></div><small class="cp"></small></div>`;
+S.v3b=(t,r)=>{A($(r,'.ds'),{r:52-36*t});cp(r,t<.5?`The audience may initially believe it is watching a joke.`:`And familiarity can gradually weaken critical distance.`)};
+/* 4 the cycle */
+const ST=['People become dissatisfied with existing institutions.','A leader promises decisive solutions.','Citizens accept increasing concentrations of authority.','Political opposition becomes framed as disloyalty.','Institutions lose their independence.','The leader becomes harder to challenge.'];
+V.v4=`<div class="viz"><svg viewBox="0 0 300 80">${ST.map((_,i)=>`<circle class="st" cx="${30+i*48}" cy="40" r="11" fill="#23282c" stroke="${MT}"/><text class="vt2" x="${30+i*48}" y="44">${i+1}</text>`).join('')}</svg><input type="range" class="rng" data-s="v4" value="0"><div class="lab"><span>step 1</span><span>step 6</span></div><small class="cp"></small></div>`;
+S.v4=(t,r)=>{const k=Math.min(5,Math.floor(t*6));r.querySelectorAll('.st').forEach((c,i)=>A(c,{fill:i<=k?GD:'#23282c',stroke:i<=k?GD:MT}));cp(r,ST[k])};
+/* 4b accountability */
+V.v4b=`<div class="viz"><svg viewBox="0 0 300 110">${['accountable','bound by law','open to criticism'].map((n,i)=>`<rect class="pl" x="${40+i*78}" y="30" width="56" height="50" fill="${W}" style="transition:all .5s"/><text class="vt2" x="${68+i*78}" y="100">${n}</text>`).join('')}<rect x="30" y="20" width="240" height="10" fill="${GD}"/></svg><input type="range" class="rng" data-s="v4b" value="0"><div class="lab"><span>authority held in check</span><span>authority concentrated</span></div><small class="cp"></small></div>`;
+S.v4b=(t,r)=>{r.querySelectorAll('.pl').forEach((p,i)=>{const h=50*(1-Math.max(0,Math.min(1,t*1.6-i*.3)));A(p,{height:h,y:80-h})});cp(r,t<.5?`The distinction is whether political authority remains accountable, constrained by law and open to criticism.`:`Institutions lose their independence.`)};
+/* 5 scapegoat */
+V.v5=`<div class="viz"><svg viewBox="0 0 300 130">${dots(9,5,34)}<circle class="out" cx="150" cy="116" r="8" fill="none" stroke="${MT}" stroke-dasharray="3 3"/></svg><button class="btn" data-b="v5" data-t="Name a scapegoat|Back">Name a scapegoat</button><small class="cp"></small></div>`;
+B.v5=(on,r)=>{r.querySelectorAll('circle[class^=d]').forEach((c,i)=>{const a=i/9*Math.PI*2;A(c,{fill:on?W:MT,cx:on?150+Math.cos(a)*46:40+(i%5)*55,cy:on?52+Math.sin(a)*30:34+Math.floor(i/5)*28})});A($(r,'.out'),{cy:on?116:116,stroke:on?GD:MT});cp(r,on?`By blaming that group, society creates an illusion of unity.`:`The underlying problems, however, remain unresolved.`)};
+/* 5b simple versus complex */
+V.v5b=`<div class="viz"><svg viewBox="0 0 300 120">${Array.from({length:7},(_,i)=>`<path class="ln" d="M${30+i*40} 20L150 100" stroke="${MT}" stroke-width="2" style="transition:all .4s"/>`).join('')}<circle cx="150" cy="100" r="9" fill="${GD}"/></svg><input type="range" class="rng" data-s="v5b" value="0"><div class="lab"><span>many causes</span><span>one blamed</span></div><small class="cp"></small></div>`;
+S.v5b=(t,r)=>{r.querySelectorAll('.ln').forEach((l,i)=>{A(l,{opacity:i===3?1:1-t*.85,'stroke-width':i===3?2+t*4:2,stroke:i===3&&t>.5?GD:MT})});cp(r,t<.5?`Economic crises, social change and political instability rarely have a single human target responsible for everything.`:`It simplifies complex problems.`)};
+/* 6 excuses */
+const EX=['I am just doing my job.','It is only entertainment.','People should know how to distinguish a joke from reality.','I am not responsible for what viewers believe.'];
+V.v6=`<div class="viz"><svg viewBox="0 0 300 100"><circle cx="40" cy="50" r="8" fill="${W}"/><path d="M50 50H250" stroke="${MT}" stroke-dasharray="4 6"/><circle class="rg" cx="260" cy="50" r="6" fill="${GD}" opacity=".8"/><text class="vt2" x="260" y="90">consequences</text></svg><input type="range" class="rng" data-s="v6" value="0"><div class="lab"><span>one excuse</span><span>all of them together</span></div><small class="cp"></small></div>`;
+S.v6=(t,r)=>{const k=Math.min(4,Math.floor(t*5));A($(r,'.rg'),{r:6+t*26});cp(r,k<4?EX[k]:`But collectively, they can become excuses for refusing to consider consequences.`)};
+/* 7 satire */
+V.v7=`<div class="viz"><div class="tabs"><button class="on" data-m="A">Laugh</button><button data-m="B">Question</button></div><div class="tb" data-m="A"><div class="A"><svg viewBox="0 0 300 100"><path d="M20 50Q50 20 80 50T140 50T200 50T260 50" fill="none" stroke="${GD}" stroke-width="3"/></svg><small>We begin laughing at the spectacle and may temporarily forget the historical reality represented by the character.</small></div><div class="B"><svg viewBox="0 0 300 100"><path d="M20 50Q50 20 80 50T140 50T200 50T260 50" fill="none" stroke="${GD}" stroke-width="3"/><circle cx="150" cy="50" r="44" fill="none" stroke="${W}" stroke-dasharray="4 5"/></svg><small>It is a method of exposing society's vulnerability to spectacle and manipulation.</small></div></div></div>`;
+/* 8 the conditions */
+const CD=['Political dissatisfaction.','Fear of social change.','Scapegoating.','The attraction of simplistic solutions.','Media sensationalism.','The failure of independent judgment.'];
+V.v8=`<div class="viz"><svg viewBox="0 0 300 80">${CD.map((_,i)=>`<rect class="cn2" x="${18+i*46}" y="22" width="36" height="36" fill="#23282c" stroke="${MT}"/>`).join('')}</svg><input type="range" class="rng" data-s="v8" value="0"><div class="lab"><span>one condition</span><span>all six together</span></div><small class="cp"></small></div>`;
+S.v8=(t,r)=>{const k=Math.min(5,Math.floor(t*6));r.querySelectorAll('.cn2').forEach((c,i)=>A(c,{fill:i<=k?GD:'#23282c'}));cp(r,k<5?CD[k]:`The point is that democratic societies are not automatically immune to authoritarian movements.`)};
+
+/* ---------- content ---------- */
+const INTRO=["Er ist wieder da, also known as Look Who's Back, is not simply a comedy about Adolf Hitler waking up in modern Germany.", "It is a disturbing social experiment disguised as satire.", "Hitler returns to a society that believes it has moved beyond Nazism. People initially consider him an impersonator, a comedian or an eccentric entertainer.", "But as he begins appearing on television and interacting with ordinary people, something uncomfortable happens.", "He attracts attention.", "People laugh at him.", "They invite him into conversations.", "Some even begin taking his political statements seriously.", "The film's central discomfort comes from the fact that Hitler does not initially need to seize power through violence. He finds opportunities through entertainment, public attention and the willingness of people to engage with him.", "The film asks us to examine something more disturbing than Hitler himself:", "What does the popularity of a dangerous political figure reveal about the society that gives him an audience?", "To understand the film, we need to explore propaganda, collective responsibility, political manipulation, conformity, media culture and the psychology of authoritarianism."];
+const Q1=[{"n": 1, "t": "The return of Hitler. Why does society mistake a dangerous idea for entertainment?", "b": ["When Hitler wakes up in modern Berlin, he initially struggles to understand the world around him.", "Germany has changed dramatically.", "The Nazi regime is gone.", "The country has a democratic political system, a different social culture and a population that regards Hitler as a historical villain.", "But Hitler discovers something interesting.", "People do not immediately treat him as a genuine political threat.", "They assume he is an actor or comedian.", "His appearance becomes a spectacle.", "People photograph him, talk to him and invite him into their social spaces.", "This is the film's first major philosophical observation.", "Society believes that recognising the appearance of evil is enough to protect itself from evil.", ["v1"], "But what happens when dangerous ideas return in a different form?", ["h", "Hannah Arendt and the normalisation of evil"], "Hannah Arendt's concept of the banality of evil is often misunderstood.", "She did not argue that evil is ordinary in the sense that it is harmless.", "Her argument, developed through her analysis of Adolf Eichmann, concerned how extraordinary wrongdoing can be facilitated by thoughtlessness, bureaucratic obedience and the failure to critically examine one's actions.", "This provides an important interpretive connection to the film.", "The people interacting with Hitler often fail to consider what their participation means.", "They see an entertaining personality.", "They focus on the spectacle.", "They overlook the political implications.", "The danger is not necessarily that everyone secretly agrees with Hitler.", "It is that people can help normalise something dangerous without examining the consequences.", ["h", "The distinction between remembering history and understanding it"], "Germany has formally confronted much of its Nazi history through education, remembrance and public institutions.", "But historical awareness does not automatically produce immunity to authoritarianism.", "Knowing that Hitler was evil is not the same as understanding the mechanisms through which authoritarian movements gain support.", ["v1b"], ["deep", "A society has not necessarily learned from history simply because it remembers what happened. It must understand how ordinary behaviour, institutions and public attitudes helped make it possible."]]}, {"n": 2, "t": "Propaganda. How does Hitler manipulate people without immediately appearing threatening?", "b": ["One of the film's most unsettling elements is how Hitler adapts to modern communication.", "He does not simply repeat speeches from the 1930s.", "He observes contemporary Germany.", "He learns how people speak, what frustrates them and which issues attract attention.", "He then presents himself as someone who understands their concerns.", "This is important because propaganda is not always a matter of repeating the same slogans.", "Effective political manipulation often involves understanding an audience and tailoring messages to its anxieties.", ["v2"], ["h", "Gustave Le Bon and crowd psychology"], "In The Crowd: A Study of the Popular Mind, Gustave Le Bon examined how individuals can behave differently when they become part of a crowd.", "He argued that crowds can be influenced by emotion, suggestion and simplified messages.", "Although some of Le Bon's theories are outdated and should not be treated as definitive modern psychology, the general question remains useful.", "Why do people sometimes accept arguments collectively that they might question individually?", "In the film, Hitler understands that emotional communication can be more powerful than detailed policy arguments.", "He uses theatrical confidence, repetition and the language of national frustration.", ["h", "The politics of emotional recognition"], "A dangerous political speaker does not necessarily begin by asking people to support an atrocity.", "They may begin by telling people:", ["ul", ["Your problems are real.", "Your frustrations have been ignored.", "The establishment does not understand you.", "Someone else is responsible for your difficulties.", "Only a strong leader can restore order."]], "Some of these concerns may be legitimate.", ["v2b"], "The manipulation occurs when genuine frustrations are redirected toward scapegoats and authoritarian solutions.", "This is a crucial distinction.", ["deep", "Propaganda becomes powerful when it takes real social anxieties and gives people a convenient enemy instead of a responsible explanation."]]}, {"n": 3, "t": "The media. Does society give dangerous people power by turning them into entertainment?", "b": ["The film's media industry is particularly important.", "Hitler becomes successful because television executives recognise his potential as an entertainer.", "They see ratings.", "They see controversy.", "They see a personality capable of attracting attention.", "His historical identity becomes part of the commercial attraction.", "This raises an uncomfortable question:", "Can the media become complicit in spreading dangerous ideas simply because those ideas attract an audience?", ["h", "Marshall McLuhan and the medium"], "Marshall McLuhan famously argued that \"the medium is the message.\"", "His broader point was that communication technologies do not merely transmit information. They shape how information is experienced and understood.", "Television turns political communication into a performance.", "A speaker's appearance, confidence, timing and entertainment value can become as important as the substance of their message.", "Hitler benefits from this transformation.", "He understands spectacle.", "He understands how to command attention.", "And the media environment rewards him for being controversial.", ["v3"], ["h", "Guy Debord and the society of the spectacle"], "Guy Debord, in The Society of the Spectacle, argues that modern social life increasingly becomes mediated through images and representations.", "People do not simply encounter reality directly.", "They encounter performances, images and representations of reality.", "Hitler's television persona becomes a spectacle.", "The audience may initially believe it is watching a joke.", "But the repeated exposure makes him familiar.", "And familiarity can gradually weaken critical distance.", ["v3b"], ["h", "The uncomfortable modern parallel"], "The film is particularly relevant to contemporary media environments where:", ["ul", ["Outrage generates engagement.", "Controversial personalities attract attention.", "Political messaging is packaged as entertainment.", "Short clips can circulate without meaningful context.", "Algorithms may reward emotionally provocative content."]], "However, it would be simplistic to conclude that all controversial media is propaganda.", "The important question is whether the media platform encourages critical examination or merely rewards attention.", ["deep", "Attention is a form of power. When media organisations reward dangerous political rhetoric simply because it attracts viewers, they can help normalise what should be critically examined."]]}, {"n": 4, "t": "Democracy and authoritarianism. Can people voluntarily surrender their freedom?", "b": ["One of the film's most important arguments is that authoritarianism does not always begin with the destruction of democratic institutions.", "Sometimes it begins with people becoming dissatisfied with democracy itself.", "People become frustrated with political disagreement, slow decision-making and institutions that seem incapable of solving their problems.", "A strong leader then presents himself as the solution.", "Someone who promises certainty, unity and decisive action.", ["h", "Erich Fromm and the fear of freedom"], "Erich Fromm explores this problem in Escape from Freedom.", "He argues that freedom can be psychologically difficult.", "It gives individuals independence, but it also creates uncertainty, responsibility and isolation.", "Some people respond by seeking security through submission to authority.", "They may prefer someone else to make decisions for them.", "This helps explain why authoritarian leadership can become attractive during periods of social anxiety.", "A leader who promises to eliminate uncertainty may appear comforting.", ["h", "The paradox"], "People may surrender freedom because they believe doing so will make them safer.", "But once political authority becomes concentrated, citizens can lose the ability to challenge the very power they helped establish.", "This creates a dangerous cycle.", ["ul", ["People become dissatisfied with existing institutions.", "A leader promises decisive solutions.", "Citizens accept increasing concentrations of authority.", "Political opposition becomes framed as disloyalty.", "Institutions lose their independence.", "The leader becomes harder to challenge."]], "The film uses Hitler as an extreme example of this danger.", ["v4"], ["h", "A distinction worth making"], "Not every demand for strong leadership is authoritarian.", "Democratic governments also need the ability to act decisively.", "The distinction is whether political authority remains accountable, constrained by law and open to criticism.", ["v4b"], ["deep", "Democracy requires more than elections. It requires citizens who are willing to defend institutions, tolerate disagreement and question those who hold power."]]}, {"n": 5, "t": "Scapegoating. Why do political movements need an enemy?", "b": ["One of the recurring features of Hitler's political strategy is his ability to identify social frustrations and redirect them toward particular groups.", "This is a familiar mechanism in authoritarian politics.", "When a society experiences economic problems, insecurity or cultural change, political movements may attempt to simplify complex problems by blaming a particular population.", "The appeal is psychological.", "It gives people a clear explanation for their difficulties.", "It also gives them someone to direct their anger toward.", ["h", "René Girard and the scapegoat mechanism"], "René Girard argued that human societies can respond to internal tensions by directing collective hostility toward a scapegoat.", "The targeted individual or group becomes the supposed source of social disorder.", "By blaming that group, society creates an illusion of unity.", "The underlying problems, however, remain unresolved.", ["v5"], "This is a useful lens for understanding Nazi ideology.", "The Nazis portrayed Jewish people and other targeted groups as enemies responsible for Germany's problems.", "These accusations were false, antisemitic and politically manufactured.", "They helped justify persecution and ultimately genocide.", ["h", "Why scapegoating is effective"], "Scapegoating offers three psychological advantages to those who promote it:", ["ul", ["It simplifies complex problems.", "It creates a shared enemy around which supporters can unite.", "It shifts responsibility away from political leaders and institutions."]], "But it is intellectually dishonest.", "Economic crises, social change and political instability rarely have a single human target responsible for everything.", ["v5b"], ["h", "The modern warning"], "Whenever a political movement suggests that an entire community is responsible for a nation's problems, its claims deserve intense scrutiny.", "Criticising an individual or institution is different from assigning collective guilt to an entire population.", ["deep", "When political leaders offer a simple enemy for every complicated problem, they may be selling emotional satisfaction instead of genuine solutions."]]}, {"n": 6, "t": "Ordinary people. Are individuals responsible when they help normalise something dangerous?", "b": ["This is arguably the most uncomfortable part of the film.", "Hitler does not exist in isolation.", "He requires people to interview him, film him, promote him, laugh at him and distribute his image.", "The film repeatedly places ordinary citizens in front of him.", "Some respond with hostility.", "Others participate in conversations.", "Some appear to enjoy the spectacle.", "These interactions raise a question about personal responsibility.", ["h", "Hannah Arendt and individual judgment"], "Arendt's work on political responsibility emphasises the importance of independent judgment.", "A person cannot always escape moral responsibility by claiming that they were simply following orders or performing an ordinary professional task.", "The question is not merely whether someone directly committed an atrocity.", "It is also whether they contributed to institutions and practices that enabled wrongdoing.", "In the film, this applies particularly to the media professionals who help Hitler become a successful public figure.", "They may initially regard their work as entertainment.", "But professional responsibility does not disappear simply because something is profitable.", ["h", "The danger of thoughtlessness"], "A person can contribute to a harmful political environment without considering themselves politically involved.", "They may say:", ["ul", ["I am just doing my job.", "It is only entertainment.", "People should know how to distinguish a joke from reality.", "I am not responsible for what viewers believe."]], "Each statement may contain a partial truth.", "But collectively, they can become excuses for refusing to consider consequences.", ["v6"], ["deep", "Responsibility does not begin only when someone commits an obvious act of violence. It also involves examining how our ordinary choices contribute to the world around us."]]}, {"n": 7, "t": "Satire. Why does the film make us laugh at something so horrifying?", "b": ["The film's use of comedy is deliberately uncomfortable.", "Hitler is portrayed in absurd modern situations.", "He struggles with contemporary technology, interacts with ordinary Germans and appears in entertainment settings.", "The audience is encouraged to laugh.", "But the humour is not meant to make Hitler harmless.", "It is designed to expose how easily people can become comfortable with the image of someone associated with historical evil.", ["h", "Henri Bergson and the function of laughter"], "In Laughter, Henri Bergson examines comedy as a social phenomenon.", "He argues that laughter can emerge when we recognise mechanical behaviour, rigidity or incongruity in human conduct.", "Comedy can expose habits that people normally fail to notice.", "The film uses incongruity to create humour.", "A historical dictator appears in modern society and attempts to understand contemporary life.", "The absurdity makes the situation entertaining.", "But the comedy also creates a trap.", "We begin laughing at the spectacle and may temporarily forget the historical reality represented by the character.", ["h", "The ethical danger of satire"], "Satire can challenge power.", "But it can also unintentionally soften the image of the person being satirised.", "There is a risk that the audience remembers the entertaining character more vividly than the crimes associated with him.", "This is why the film's comedy requires critical interpretation.", "Its humour is not an endorsement of Hitler.", "It is a method of exposing society's vulnerability to spectacle and manipulation.", ["v7"], ["deep", "Satire is most effective when it makes us question not only the person being mocked, but also the society that finds the situation entertaining."]]}, {"n": 8, "t": "The ending. Has Hitler changed, or has society changed around him?", "b": ["The ending is deliberately disturbing.", "The film reveals that Hitler's rise has not simply been an isolated entertainment phenomenon.", "He has become increasingly successful because the society around him has made room for his return.", "The final sequence blurs the boundary between the actor playing Hitler and the real-world political figure he represents.", "This is important because the film does not want us to conclude that Hitler is dangerous only because of his individual personality.", "His success depends on the environment that supports him.", ["h", "George Santayana and historical memory"], "George Santayana is often associated with the observation that those who cannot remember the past are condemned to repeat it.", "The quotation is frequently simplified, but its central warning is relevant.", "Historical memory must be active.", "It is not enough to remember the names of dictators, dates of wars or images of concentration camps.", "We must understand the political and social mechanisms that enabled authoritarian movements to gain legitimacy.", ["h", "Why the ending matters"], "The film suggests that the conditions allowing authoritarianism to return may exist even after the original regime has disappeared.", "These conditions include:", ["ul", ["Political dissatisfaction.", "Fear of social change.", "Scapegoating.", "The attraction of simplistic solutions.", "Media sensationalism.", "The failure of independent judgment."]], "This does not mean that modern Germany is identical to Nazi Germany.", "Historical circumstances differ, and the comparison must not erase those differences.", "The point is that democratic societies are not automatically immune to authoritarian movements.", ["v8"], ["deep", "History does not repeat itself in exactly the same form. But the human weaknesses that make authoritarianism possible can reappear in new political and technological environments."]]}];
+
+/* ---------- render ---------- */
+function rb(bs){let s='';bs.forEach(b=>{if(typeof b==='string')s+=`<p>${b}</p>`;else if(b[0]==='h')s+=`<h3>${b[1]}</h3>`;else if(b[0]==='big')s+=`<div class="big">${b[1]}</div>`;else if(b[0]==='ul')s+=`<ul class="l">${b[1].map(x=>`<li>${x}</li>`).join('')}</ul>`;else if(b[0]==='deep')s+=`<div class="deep"><b>Deeper idea</b>${b[1]}</div>`;else if(V[b[0]])s+=V[b[0]];});return s}
+document.getElementById('intro').innerHTML=`<div class="warn">Spoiler warning: This analysis covers the entire 2015 film, including its ending.</div>`+rb(INTRO);
+document.getElementById('questions').innerHTML=Q1.map(q=>`<article class="q" id="q${q.n}" data-n="${q.n}"><h2><em>Part ${q.n} of ${Q1.length}</em><br>${q.t}</h2>${rb(q.b)}</article>`).join('');
+const drawer=document.getElementById('drawer');
+drawer.innerHTML='<h4>The parts</h4>'+Q1.map(q=>`<a href="#q${q.n}"><span>${String(q.n).padStart(2,'0')}</span>${q.t}</a>`).join('')+`<h4>More</h4><a href="#chars"><span>09</span>The philosophical portrait</a><a href="#sym"><span>10</span>Symbolism and techniques</a><a href="#finale"><span>✦</span>Conclusion</a><a href="#fq"><span>?</span>Questions worth thinking about</a>`;
+const scrim=document.getElementById('scrim');
+function tog(o){drawer.classList.toggle('open',o);scrim.classList.toggle('open',o)}
+document.getElementById('menuBtn').onclick=()=>tog(!drawer.classList.contains('open'));
+scrim.onclick=()=>tog(false);
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))tog(false)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.05});
+document.querySelectorAll('.q').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('lit');io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.finale .hl').forEach(el=>io2.observe(el));
+
+/* interactive wiring */
+document.querySelectorAll('.viz .tabs').forEach(t=>{const tb=t.nextElementSibling,bs=t.querySelectorAll('button');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.toggle('on',x===b));tb.dataset.m=b.dataset.m})});
+document.querySelectorAll('.tb').forEach(t=>t.dataset.m='A');
+document.querySelectorAll('[data-s]').forEach(e=>{const r=e.closest('.viz'),f=()=>S[e.dataset.s](+e.value/100,r);e.oninput=f;f()});
+document.querySelectorAll('[data-b]').forEach(b=>{const r=b.closest('.viz'),l=b.dataset.t.split('|');let on=false;b.onclick=()=>{on=!on;b.textContent=l[on?1:0];B[b.dataset.b](on,r,b)};B[b.dataset.b](false,r,b)});
+document.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('open'));
+
+const ws=document.getElementById('wsvg'),hint=document.getElementById('hint');
+ws.innerHTML=`<rect x="20" y="10" width="260" height="230" rx="6" fill="#0a0c0e" stroke="#2a2f33" stroke-width="3"/><polygon id="cone" points="150,16 70,226 230,226" fill="#fff" opacity=".1"/><ellipse id="pool" cx="150" cy="226" rx="86" ry="12" fill="#fff" opacity=".12"/><rect x="30" y="226" width="240" height="8" fill="#15191c"/><g fill="#15191c" stroke="#2a2f33"><rect x="34" y="190" width="24" height="26" rx="3"/><rect x="242" y="190" width="24" height="26" rx="3"/></g><circle cx="46" cy="203" r="6" fill="#0a0c0e" stroke="#4a5258"/><circle cx="254" cy="203" r="6" fill="#0a0c0e" stroke="#4a5258"/><rect x="118" y="22" width="64" height="18" rx="3" fill="#15191c"/><text id="onair" x="150" y="35" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="11" fill="#d93a2f" opacity="0">ON AIR</text>`;
+let lvl=0;const cone=ws.querySelector('#cone'),pool=ws.querySelector('#pool'),oa=ws.querySelector('#onair');
+function setL(l){lvl=l;const w=36+l*54;cone.setAttribute('points',`150,16 ${150-w},226 ${150+w},226`);cone.setAttribute('opacity',.08+l*.4);pool.setAttribute('opacity',.1+l*.5);pool.setAttribute('rx',60+l*60);oa.setAttribute('opacity',l>.3?1:0);hint.textContent=l>=.9?'tap to turn the attention down':'tap to turn the attention up'}
+document.getElementById('ward').onclick=()=>setL(lvl>=.9?0:Math.min(1,lvl+.5));setTimeout(()=>setL(.5),1800);
+const snow=document.getElementById('snow');
+for(let i=0;i<26;i++){const f=document.createElement('i'),s=2+(i*7)%3;f.style.left=((i*29)%100)+'%';f.style.width=f.style.height=s+'px';f.style.background='#fff';f.style.opacity=.3;f.style.animationDuration=(12+(i*5)%9)+'s';f.style.animationDelay=-((i*3)%11)+'s';snow.appendChild(f)}
+const fin=document.getElementById('finale'),g=id=>document.getElementById(id);
+const room=g('room');let rd='';for(let i=0;i<84;i++){rd+=`<circle class="rd" cx="${176+(i%12)*22}" cy="${84+Math.floor(i/12)*24}" r="6" fill="#2d3338" style="transition:fill .6s"/>`}room.innerHTML=rd;
+const RD=[...room.children],ORD=RD.map((_,i)=>(i*37)%84);
+const pf=g('pf'),pm=g('pm'),pn=g('pn');
+function onScroll(){const hh=document.documentElement,max=hh.scrollHeight-hh.clientHeight,sp=max>0?hh.scrollTop/max:0;
+pf.style.width=(sp*100)+'%';pm.style.left=(sp*100)+'%';pn.textContent=Math.round(sp*100)+'%';
+const r=fin.getBoundingClientRect(),w=cl((innerHeight-r.top)/(r.height*.8));
+const k=Math.round(cl(w*1.6-.2)*84);ORD.forEach((o,i)=>RD[o].setAttribute('fill',i<k?'#f2f4f5':'#2d3338'));
+g('beam').setAttribute('opacity',(.5*(1-cl(w*1.5-.2))).toFixed(2))}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+</script>
+</body>
+</html>
