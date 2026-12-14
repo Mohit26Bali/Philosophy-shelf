@@ -65,13 +65,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;letter-spacing:.1em;p
 <div class="tools"><div class="row">
   <input id="q" type="search" placeholder="Search a title or theme…" aria-label="Search">
   <div class="chips" id="chips"><button class="on" data-f="">All</button><button data-f="Film">Films</button><button data-f="Anime">Anime</button></div>
-  <div class="chips" id="modes"><button data-m="offline">Offline copy</button><button data-m="online">Online</button></div>
 </div></div>
 <main>
   <div class="grid" id="grid"></div>
-  <div class="how" id="modenote" style="margin:0 0 18px;padding:10px 14px"></div>
   <div class="empty" id="empty">Nothing on the shelf matches that.</div>
-  <div class="how"><b>How to read:</b> open any page, scroll through its questions, tap the visuals and use the Index button in the top corner to jump around. If a page will not open from a folder on your phone, switch to Online above.</div>
+  <div class="how"><b>How to read:</b> open any page, scroll through its questions, tap the visuals and use the Index button in the top corner to jump around.</div>
 </main>
 <footer>The Philosophy Shelf</footer>
 <script>
@@ -110,48 +108,9 @@ const S=[
 ['erist','Er ist wieder da (Look Who\'s Back)','Film','2015','Fascism · Manipulation · Power · Repeating history','#d93a2f','#0f1113'],
 ['deathnote','Death Note','Anime','Series','Justice · Power · Morality · Corruption of human nature','#e0a93a','#0d0b14']
 ];
-const U={
-truman:'https://claude.ai/artifact/KVou35Gq5mFwpVEnNUp6J6',
-monster:'https://claude.ai/artifact/CdQbogfvdTDd5c8dhr4FEK',
-gwh:'https://claude.ai/artifact/8gmJBcnU1wNuJUeWuY1PGA',
-terabithia:'https://claude.ai/artifact/Hc9dFqDZA6LyfvXefj9QG7',
-toe:'https://claude.ai/artifact/R3Asic4sFQJzzvHkfQCcPa',
-eternal:'https://claude.ai/artifact/MTZaZ8wq3ALwEnqAH5Gaqm',
-liar:'https://claude.ai/artifact/AvWKLX3JYGgkJk8fu93zni',
-bruce:'https://claude.ai/artifact/SvWJcoFXm1dYjP9ikZoLRz',
-imitation:'https://claude.ai/artifact/9NpH7egA3Hf2e92tnCamux',
-wild:'https://claude.ai/artifact/ARzFBtMs3jdXV4ZxSCoyh4',
-fma:'https://claude.ai/artifact/Sv7yBiVTCPBRYRHKDBozFc',
-nagato:'https://claude.ai/artifact/YGitRuewu4S3g9BctBE1Ek',
-itachi:'https://claude.ai/artifact/QgLshx7ysmTMstTBTNjkMd',
-slumberland:'https://claude.ai/artifact/SpokZbrMbCedZd4u1BAqHF',
-fireflies:'https://claude.ai/artifact/3fy1NfsEPF93cn4hncW9dv',
-greenmile:'https://claude.ai/artifact/HQLJeCSCFtb4eKWhuq7Bar',
-happyness:'https://claude.ai/artifact/UoM41g82CF8dZDchweixnw',
-interstellar:'https://claude.ai/artifact/A2DRABc69HQ6jhiK57M3jg',
-dps:'https://claude.ai/artifact/3mh3bPe2GJQLUzsEpJsTGP',
-lotr:'https://claude.ai/artifact/2zchzUoih3sBPo5tVYGyac',
-starwars:'https://claude.ai/artifact/9p8FCo9b8J6WG8kuNLNmni',
-anakin:'https://claude.ai/artifact/TbVEkyQE8T3KrAeeMH2BmP',
-jiraiya:'https://claude.ai/artifact/3in84Tw4Hsq4JzWECbQSiv',
-matrix:'https://claude.ai/artifact/N35CM91QPgCqUMkCghQdf2',
-harry:'https://claude.ai/artifact/7NbA4SfyXk2XMXcK78U4NG',
-optimus:'https://claude.ai/artifact/Sn75tMVw7GHXgtNB9zJKaE',
-perks:'https://claude.ai/artifact/9amvdQ8KrpkjMWdQ7H2qTj',
-aot:'https://claude.ai/artifact/RLosk9YN4YcQ6j14omucn3',
-shawshank:'https://claude.ai/artifact/9VVQDZ7E8btND9Somvvyka',
-narnia:'https://claude.ai/artifact/TgdP18Mg5TPhp6B7aX14Z8',
-mitty:'https://claude.ai/artifact/5yvxVHmikYCQ44mVXXhjMy',
-erist:'https://claude.ai/artifact/ATwENae1JZzEq8n6919i7V',
-deathnote:'https://claude.ai/artifact/GvjDHdGQKTH4fJpdzR6V7Y'};
-let mode=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)?'online':'offline';
-const href=k=>mode==='online'?U[k]:'pages/'+k+'.html';
 const grid=document.getElementById('grid');
-grid.innerHTML=S.map(s=>`<a class="card" href="${href(s[0])}" data-key="${s[0]}" data-t="${(s[1]+' '+s[4]+' '+s[2]).toLowerCase()}" data-k="${s[2]}" style="--ac:${s[5]}"><div class="top" style="background:${s[6]}"><span class="badge">${s[2]} · ${s[3]}</span></div><div class="body"><h2>${s[1]}</h2><p class="tags">${s[4]}</p><div class="go"><span>Read</span><i>→</i></div></div></a>`).join('');
+grid.innerHTML=S.map(s=>`<a class="card" href="pages/${s[0]}.html" data-t="${(s[1]+' '+s[4]+' '+s[2]).toLowerCase()}" data-k="${s[2]}" style="--ac:${s[5]}"><div class="top" style="background:${s[6]}"><span class="badge">${s[2]} · ${s[3]}</span></div><div class="body"><h2>${s[1]}</h2><p class="tags">${s[4]}</p><div class="go"><span>Read</span><i>→</i></div></div></a>`).join('');
 const cards=[...grid.children];
-function setMode(m){mode=m;cards.forEach(c=>{c.href=href(c.dataset.key);if(m==='online'){c.target='_blank';c.rel='noopener'}else{c.removeAttribute('target');c.removeAttribute('rel')}});document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));document.getElementById('modenote').textContent=m==='online'?'Opens each page online (needs internet and your Claude sign-in).':'Opens the copy saved in the pages folder (extract the whole zip first).'}
-document.getElementById('modes').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.m)};
-setMode(mode);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}),{threshold:.1});
 cards.forEach((c,i)=>{c.style.transitionDelay=(i%3)*.08+'s';io.observe(c)});
 let kind='';const q=document.getElementById('q');

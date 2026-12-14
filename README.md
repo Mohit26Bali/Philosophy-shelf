@@ -14,7 +14,7 @@ Every page is a single file: no build step, no dependencies to install. All visu
 
 ## Run it locally
 
-Clone or download the repo, then open `index.html` in any browser. The Offline copy mode opens the files in `pages/`.
+Clone or download the repo, then open `index.html` in any browser. Each card opens its file in `pages/`. If you downloaded a zip, extract all of it first.
 
 ## Deploy with GitHub Pages
 
@@ -22,8 +22,6 @@ Clone or download the repo, then open `index.html` in any browser. The Offline c
 2. In the repo, open Settings, then Pages.
 3. Under Source choose "Deploy from a branch", then `main` and `/ (root)`, and save.
 4. After a minute or two the site is live at `https://<your-username>.github.io/<repo-name>/`.
-
-Note: the home page has an Offline/Online switch. "Online" links point to private Claude artifact URLs that only open for the original author, so a public site should use the Offline (relative `pages/...`) links. On phones the home page currently defaults to Online, so for a public deployment change `let mode=` in `index.html` to `'offline'` and hide the switch.
 
 ## Stories
 
