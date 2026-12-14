@@ -6,11 +6,12 @@ A small library of 33 philosophical reading pages on films and anime. Each story
 
 ```
 index.html      the home page (the shelf)
+shelf.js        back link, read tracking and reflections for story pages
 pages/          one HTML file per story
 README.md       this file
 ```
 
-Every page is a single file: no build step, no dependencies to install. All visuals are inline SVG, CSS and JavaScript. The only outside request is Google Fonts, and the pages fall back to system fonts without it.
+There is no build step and nothing to install. Each story is one HTML file, plus the shared `shelf.js`. Reading progress and reflections are stored only in the reader's browser. All visuals are inline SVG, CSS and JavaScript. The only outside request is Google Fonts, and the pages fall back to system fonts without it.
 
 ## Run it locally
 

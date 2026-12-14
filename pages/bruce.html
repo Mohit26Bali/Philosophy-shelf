@@ -566,5 +566,6 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 let sec=0;const tc=document.getElementById('tc');
 setInterval(()=>{if(document.hidden)return;sec++;const f=n=>String(n).padStart(2,'0');tc.textContent=`${f(Math.floor(sec/3600))}:${f(Math.floor(sec/60)%60)}:${f(sec%60)}`},1000);
 </script>
+<script src="../shelf.js" defer></script>
 </body>
 </html>
